@@ -28,7 +28,7 @@ typography:
     fontFeature: "tnum"
   headline:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 3rem)"
+    fontSize: "clamp(2rem, 3.2vw, 2.5rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.01em"
@@ -57,7 +57,7 @@ typography:
     letterSpacing: "0.03em"
   title:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "1.75rem"
+    fontSize: "clamp(1.75rem, 2.4vw, 2.25rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.05em"
@@ -189,12 +189,12 @@ A cool, almost colourless station palette (greys with a faint green-grey cast) b
 - **Display** (700, clamp(2.75rem, 7.2vw, 6rem), line-height 0.9, -0.01em): the name on the station sign only. 2.5rem below 360px.
 - **Close Mail** (700, clamp(2.25rem, 6.5vw, 5.5rem), line-height 1): the email address in the contact close, the page's second display moment. Set in its real lowercase (an address people copy, not a sign).
 - **Flap Code** (700, clamp(1.5rem, 2.3vw, 2.25rem), line-height 1, uppercase, tabular): service codes in Flap White, one character per flap cell. 1.125rem on phones.
-- **Headline** (700, clamp(2rem, 4vw, 3rem), line-height 1, 0.01em): concourse section titles ("How I work", "Service history").
+- **Headline** (700, clamp(2rem, 3.2vw, 2.5rem), line-height 1, 0.01em): concourse section titles ("How I work", "Experience"). Kept one step from the board Title so sibling h2s read as one level.
 - **Lede** (600, clamp(1.75rem, 3vw, 2.5rem), line-height 1.2, balanced, sentence case): the one first-person statement opening the notice. It is a voice, not a sign, so it is never uppercased.
 - **Board Row** (600, clamp(1.25rem, 2vw, 1.875rem), line-height 1.05, 0.01em): board cells, 1.25rem on phones; the service cell wraps balanced.
 - **Board Detail** (clamp(1.125rem, 1.6vw, 1.5rem)): the Tools column (500, Board Grey) and the Proven at column (600, Flap White); 1rem on phones.
-- **Group** (700, clamp(1.5rem, 2.4vw, 2rem), line-height 1, 0.03em): Timetable Group headings. The timetable prints the same voice smaller (clamp(1.25rem, 1.9vw, 1.75rem)).
-- **Title** (700, 1.75rem, 0.05em): board bar titles, with the Spanish half in 500 Board Grey.
+- **Group** (700, clamp(1.5rem, 2.4vw, 2rem), line-height 1, 0.03em): Timetable Group headings. The timetable prints the same voice smaller (clamp(1.125rem, 1.5vw, 1.375rem)).
+- **Title** (700, clamp(1.75rem, 2.4vw, 2.25rem), 0.05em): board bar titles, in the page language only.
 - **Ticket** (700, 1.5rem, 0.04em): ticket labels; 1.25rem on phones.
 - **Label** (600, 1.375rem, 0.06em): column heads (Board Grey) and the clock. The sign's role line uses 600 at clamp(1.25rem, 2.2vw, 1.875rem), 0.04em.
 - **Label Small** (600 to 700, 1.125rem, 0.06em): the footer and the status tag (700, 0.9375rem on phones).
@@ -234,7 +234,10 @@ Square corners everywhere (no `border-radius` in the system). Borders are a smal
 ## Components
 
 ### Station Sign
-The header, standing on the concourse. Display name over the role line ("Freelance DevOps Engineer · Málaga, Spain"), the **Status Tag** and the **action row** (3u below the tag, 2u on phones), language switch at the right, closed by a 10px Platform Yellow edge. Padding 4u top, 3u bottom (3u and 2.5u on phones). Since Dec 2026 the actions live in the sign, not on the board, so the CV and the client path are in the first viewport at any height: Download CV and Start a project as two equal primaries, then Email and LinkedIn as secondaries. On the ground, secondary tickets are outlined in Station Ink; every ticket hovers to a Station Ink fill with Flap White text.
+The header, standing on the concourse. Display name over the role line ("Freelance DevOps Engineer · Málaga, Spain"), the **Status Tag** and the **action row** (3u below the tag, 2u on phones), closed by a 10px Platform Yellow edge. Padding 4u top, 3u bottom (3u and 2.5u on phones). The actions live in the sign, not on the board, so the CV and the client path are in the first viewport at any height: Download CV and Start a project as two equal primaries, then GitHub and LinkedIn as secondaries (the email lives in the contact close). On the ground, secondary tickets are outlined in Station Ink; every ticket hovers to a Station Ink fill with Flap White text.
+
+The **Sign Side** comes first in the DOM (so the language switch is first in tab order on every size) and sits visually on the right: a **Staff-Card Portrait** on top and the language switch under it, aligned to the action row. The portrait is Antonio's GitHub photo, self-hosted greyscale (`img/antonio.jpg`, 320px), square, clamp(7rem, 10vw, 10rem), in a 3px Station Ink frame, no radius. On phones the side column sits beside the name and role (portrait as wide as the switch, with a 2px frame, switch under it); status and tickets run full width below.
+
 
 ### Status Tag
 A live state on the sign ("Available for new projects" / "Disponible para nuevos proyectos"): a solid Platform Yellow fill with Signal Ink text, Label 700 1.125rem (0.9375rem on phones), padding 0.5u 1.5u, square. Allowed on the concourse because it is a fill, never yellow text. Flips with the sign on language switch.
@@ -257,13 +260,16 @@ The actions. Inline-flex, min height 3.5rem (3rem on phones), padding 1u 3u, Tic
 - Colour transitions 160ms on the out-expo curve. Focus: 3px outline offset 3px, yellow on the board and close, Station Ink on the sign.
 
 ### Timetable
-The board's grammar printed on the concourse wall (`rows--light`). Station Ink column heads over a 3px rule, rows separated by 2px Station Ink rules, operator and platform in Wall Notice Grey. Periods sit in **When Flaps**: dark flap cells with Flap White text, the board's material carried onto the wall. The history is split into groups under the section title, each a **Timetable Group** heading (Display 700, clamp 1.5–2rem, uppercase, 6u above, 2u below) over its own table: Freelance (columns Period / Role / Client / Location; ongoing engagements first, then by most recent end), then Employment (Period / Role / Employer / Location), then Education (Period / Degree / Institution / Location). The groups are generated from `cv/cv.yaml` by `cv/build.py`; the section title is "Experience" / "Trayectoria".
+The board's grammar printed on the concourse wall (`rows--light`). Station Ink column heads over a 3px rule, rows separated by 2px Station Ink rules, the client or employer in Wall Notice Grey. Row type is lighter than the board: Display 600, clamp(1.125rem, 1.5vw, 1.375rem), uppercase. Periods sit in **When Flaps**: dark flap cells with Flap White text, the board's material carried onto the wall. Under the section title ("Experience" / "Trayectoria") one Public Sans line in Wall Notice Grey says all roles are remote unless a place is given; there is no Location column, and a place appears only beside the company when it is not remote ("ViewNext · Málaga"). Then the groups, each a **Timetable Group** heading (Display 700, clamp 1.5–2rem, uppercase, 6u above, 2u below) over its own three-column table (24 / 42 / 34%): Freelance (Period / Role / Client), Employment (Period / Role / Employer), Education (Period / Degree / Institution). Rows run newest start first. The groups are generated from `cv/cv.yaml` by `cv/build.py`. On phones each row is a card: when flap, role, company.
+
 
 ### Notice
-Concourse section, one column: Headline over the Lede, a one-line intro, the **Proof List** and a closing line linking the CV (page language first), at 64ch, the same grammar as the history. Proof rows are a two-column grid (deed, then employer right-aligned), stacking on phones.
+Concourse section. From 1000px it is a two-column grid (5fr / 7fr, 8u gap): the words on the left (Headline, sentence-case Lede, a one-line intro, and under them the closing line linking the CV, page language first, at 64ch) and the **Proof List** board on the right. Below 1000px it stacks: words, proof, CV line.
+
 
 ### Proof List
-Three CV-backed examples printed like a short timetable: a 2px Station Ink rule above the list and under each item, items padded 1.5u. The deed in Public Sans 600 Station Ink (prose voice, sentence case); the employer right-aligned in Label Small (Barlow Condensed 600, 1.125rem, uppercase, Wall Notice Grey), wrapping under the deed on narrow widths. No figures: each line names what was done and where, and must trace to a CV bullet.
+Three CV-backed examples posted on a small board: Board Graphite, padding 0.5u 4u (full bleed with gutter padding on phones), rows padded 2.5u and divided by 2px black rules, no outer rule. The deed in the Board Row voice (Display 600, clamp(1.25rem, 1.8vw, 1.625rem), line-height 1.1, uppercase, Flap White, balanced); the employer right-aligned in Label Small (Barlow Condensed 600, 1.125rem, uppercase, 0.06em, Board Grey) like a destination, stacking under the deed on phones. No figures: each line names what was done and where, and must trace to a CV bullet.
+
 
 ### Contact Close
 A second board: Board Graphite under a 10px yellow top edge, a Board Bar with a 2px rule, the email at Close Mail scale (turns yellow on hover) with a secondary **Copy email** ticket beside it (JS only; on success it fills Flap White and reads "Copied" for 2.5s with a polite status message; if the clipboard is refused it selects the address instead; on phones it takes one column of the ticket grid below it), a ticket row, and the location line in Public Sans Board Grey. The CV primaries carry a `download` name (`Antonio-Ruiz-de-la-Torre-CV-EN.pdf` / `-ES.pdf`); prose CV links open the PDF in the browser.

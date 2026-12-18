@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T12:03:42Z",
+  "generatedAt": "2026-12-18T12:26:52Z",
   "title": "Design System: aruizdlt.com",
   "extensions": {
     "colorMeta": {
@@ -278,7 +278,7 @@
       "name": "Secondary Ticket",
       "kind": "button",
       "refersTo": "ticket",
-      "description": "Outlined ticket for email, LinkedIn, GitHub: Flap White outline on the board (inverts on hover), Station Ink outline on the sign (fills Station Ink on hover).",
+      "description": "Outlined ticket for GitHub and LinkedIn on the sign; LinkedIn, GitHub and Copy email in the close: Flap White outline on the board (inverts on hover), Station Ink outline on the sign (fills Station Ink on hover).",
       "html": "<div class=\"ds-stage\"><a class=\"ds-ticket\" href=\"#\">mail@aruizdlt.com</a><a class=\"ds-ticket\" href=\"#\">LinkedIn</a></div>",
       "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-ticket { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; border: 3px solid var(--board-ink, #f3f3ee); background: transparent; color: var(--board-ink, #f3f3ee); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ticket:hover { background: var(--board-ink, #f3f3ee); color: var(--board, #16181b); } .ds-ticket:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-ticket:active { background: var(--board-muted, #a8ada6); border-color: var(--board-muted, #a8ada6); color: var(--board, #16181b); }"
     },
@@ -318,21 +318,21 @@
       "name": "Timetable",
       "kind": "custom",
       "refersTo": "when-flap",
-      "description": "The board's grammar printed on the concourse: groups Freelance, Employment and Education generated from cv/cv.yaml, columns Period / Role / Client or Employer / Location, ink rules, period in a dark flap.",
+      "description": "The board grammar printed on the concourse: groups Freelance, Employment and Education, three columns (period flap, role, client or employer), newest start first, one \"remote unless a place is given\" note instead of a Location column.",
       "html": "<div class=\"ds-wall\"><h3 class=\"ds-group\">Freelance</h3><table class=\"ds-tt\"><thead><tr><th>Period</th><th>Role</th><th>Client</th></tr></thead><tbody><tr><td><span class=\"ds-when\">Apr 2026 – now</span></td><td>DevOps Architect</td><td class=\"ds-muted\">El Corte Inglés</td></tr></tbody></table></div>",
       "css": ".ds-wall { background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 1.5rem; } .ds-tt { width: 100%; border-collapse: collapse; } .ds-tt th { text-align: left; padding: 0 1rem 0.75rem 0; border-bottom: 3px solid var(--ground-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-tt td { padding: 1rem 1rem 1rem 0; border-bottom: 2px solid var(--ground-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.75rem; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; } .ds-muted { color: var(--ground-muted, #474c47); } .ds-when { display: inline-block; padding: 0.375rem 0.5rem; color: var(--board-ink, #f3f3ee); background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-group { margin: 0 0 1rem; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; }"
     },
     {
       "name": "Notice",
       "kind": "card",
-      "description": "Concourse prose block, one column: headline over the condensed lede, a one-line intro, the Proof List, and a closing line linking the CV.",
+      "description": "Two-column concourse section from 1000px: headline, sentence-case lede, intro and the CV line on the left; the Proof List board on the right.",
       "html": "<section class=\"ds-notice\"><h2 class=\"ds-notice__title\">How I work</h2><div><p class=\"ds-lede\">I treat repetitive manual work as something to automate away.</p><p class=\"ds-prose\">The figures for each role are in the CV: <a href=\"#\">read it in English</a>.</p></div></section>",
       "css": ".ds-notice { display: grid; gap: 1.5rem; background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 2rem; } .ds-notice__title { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 3rem; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; } .ds-lede { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.1; text-transform: uppercase; text-wrap: balance; } .ds-prose { margin: 1rem 0 0; max-width: 64ch; font-family: var(--text, \"Public Sans\", system-ui, sans-serif); font-size: 1.0625rem; line-height: 1.6; color: var(--ground-muted, #474c47); } .ds-prose a { color: var(--ground-ink, #16181b); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-prose a:hover { text-decoration-thickness: 4px; } .ds-prose a:focus-visible { outline: 3px solid var(--ground-ink, #16181b); outline-offset: 3px; } .ds-prose a:active { background: var(--signal, #f2c12e); }"
     },
     {
       "name": "Proof List",
       "kind": "list",
-      "description": "Three CV-backed examples printed like a short timetable: deed in Public Sans 600 Station Ink, employer right-aligned in uppercase Barlow Condensed Wall Notice Grey, 2px ink rules. No figures.",
+      "description": "Three CV-backed examples posted on a small dark board beside the words (two columns from 1000px): deed in the board-row voice, employer right-aligned in Board Grey like a destination.",
       "html": "<div class=\"ds-wall\"><ul class=\"ds-proof\"><li><span class=\"ds-proof__what\">Built CI/CD pipelines from scratch in Jenkins</span> <span class=\"ds-proof__where\">Arelance – Indra</span></li><li><span class=\"ds-proof__what\">Automated Oracle database deployment and patching with Ansible</span> <span class=\"ds-proof__where\">Devoteam</span></li></ul></div>",
       "css": ".ds-wall { background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 1.5rem; } .ds-proof { list-style: none; margin: 0; padding: 0; max-width: 64ch; } .ds-proof li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1.5rem; row-gap: 0.25rem; padding: 0.75rem 0; border-bottom: 2px solid var(--ground-ink, #16181b); } .ds-proof li:first-child { border-top: 2px solid var(--ground-ink, #16181b); } .ds-proof__what { font-family: var(--text, \"Public Sans\", system-ui, sans-serif); font-weight: 600; font-size: 1.0625rem; line-height: 1.6; } .ds-proof__where { font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ground-muted, #474c47); white-space: nowrap; }"
     },
@@ -342,6 +342,14 @@
       "description": "A second board under a yellow platform edge, carrying the email at display scale. A secondary Copy email ticket sits beside the address (JS only; fills Flap White and reads Copied for 2.5s, announced politely; selects the address if the clipboard is refused). The same board, centred and bilingual, is the 404 page.",
       "html": "<section class=\"ds-close\"><p class=\"ds-close__title\">Contact <span>Contacto</span></p><a class=\"ds-close__mail\" href=\"#\">mail@aruizdlt.com</a></section>",
       "css": ".ds-close { background: var(--board, #16181b); color: var(--board-ink, #f3f3ee); border-top: 10px solid var(--signal, #f2c12e); padding: 1.5rem 2rem 2.5rem; } .ds-close__title { margin: 0 0 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--board-rule, #000); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.75rem; letter-spacing: 0.05em; text-transform: uppercase; } .ds-close__title span { margin-left: 0.4em; font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-close__mail { font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 4rem; line-height: 1; text-transform: uppercase; text-decoration: none; color: var(--board-ink, #f3f3ee); overflow-wrap: anywhere; } .ds-close__mail:hover { color: var(--signal, #f2c12e); } .ds-close__mail:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-close__mail:active { color: var(--board-muted, #a8ada6); }"
+    },
+    {
+      "name": "Staff-Card Portrait",
+      "kind": "image",
+      "refersTo": "sign-photo",
+      "description": "Greyscale square portrait (self-hosted, 320px) in a 3px Station Ink frame, no radius, at the top of the sign's side column over the language switch.",
+      "html": "<img class=\"ds-photo\" src=\"img/antonio.jpg\" width=\"160\" height=\"160\" alt=\"Antonio Ruiz de la Torre\">",
+      "css": ".ds-photo { display: block; width: 10rem; height: auto; aspect-ratio: 1; border: 3px solid var(--ground-ink, #16181b); background: var(--board, #16181b); }"
     }
   ],
   "narrative": {
