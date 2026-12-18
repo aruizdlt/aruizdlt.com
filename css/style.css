@@ -649,7 +649,7 @@ input {
     font-weight: 700;
     font-size: clamp(2.25rem, 6.5vw, 5.5rem);
     line-height: 1;
-    text-transform: uppercase;
+    text-transform: none;
     text-decoration: none;
     color: var(--board-ink);
     overflow-wrap: anywhere;

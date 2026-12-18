@@ -327,12 +327,32 @@ def history_html(cv, lang):
 MARK = re.compile(r"(<!-- cv:history -->\n).*?(\n\s*<!-- /cv:history -->)", re.S)
 
 
+MONTHS = {
+    "en": ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+           "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+}
+STAMP = re.compile(r"(<!-- cv:updated -->).*?(<!-- /cv:updated -->)", re.S)
+
+
+def updated_html(lang):
+    year, month = (int(x) for x in last_updated().split("-")[:2])
+    name = MONTHS[lang][month - 1]
+    when = f"{name} {year}" if lang == "en" else f"{name} de {year}"
+    label = "CV updated" if lang == "en" else "CV actualizado en"
+    return f'{label} <time datetime="{year:04d}-{month:02d}">{when}</time>'
+
+
 def write_history(cv):
     for lang, page in (("en", ROOT / "index.html"), ("es", ROOT / "es" / "index.html")):
         text = page.read_text(encoding="utf-8")
         new, n = MARK.subn(lambda m: m.group(1) + history_html(cv, lang) + m.group(2), text)
         if n != 1:
             sys.exit(f"{page.relative_to(ROOT)}: expected one <!-- cv:history --> block, found {n}")
+        new, n = STAMP.subn(lambda m: m.group(1) + updated_html(lang) + m.group(2), new)
+        if n != 1:
+            sys.exit(f"{page.relative_to(ROOT)}: expected one <!-- cv:updated --> stamp, found {n}")
         if new != text:
             page.write_text(new, encoding="utf-8")
             print(f"updated history in {page.relative_to(ROOT)}")
