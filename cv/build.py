@@ -29,7 +29,7 @@ CV_DIR = ROOT / "cv"
 WORK = CV_DIR / ".build"
 LANGS = ("en", "es")
 
-PUBLIC = ["index.html", "404.html", "es", "css", "js", "fonts", "favicon.svg", "CNAME"]
+PUBLIC = ["index.html", "404.html", "es", "img", "css", "js", "fonts", "favicon.svg", "CNAME"]
 
 TEXT = {
     "en": {
@@ -45,14 +45,15 @@ TEXT = {
         },
         "groups": {"freelance": "Freelance", "employed": "Employment", "education": "Education"},
         "degree_join": "in",
+        "note": "All roles remote unless a place is given.",
         "heads": {
-            "freelance": ["Period", "Role", "Client", "Location"],
-            "employed": ["Period", "Role", "Employer", "Location"],
-            "education": ["Period", "Degree", "Institution", "Location"],
+            "freelance": ["Period", "Role", "Client"],
+            "employed": ["Period", "Role", "Employer"],
+            "education": ["Period", "Degree", "Institution"],
         },
         "captions": {
-            "freelance": "Freelance work by period, client and where it was done.",
-            "employed": "Employed roles by period, employer and where the work was done.",
+            "freelance": "Freelance work by period, role and client. Remote unless a place is given.",
+            "employed": "Employed roles by period, role and employer. Remote unless a place is given.",
             "education": "Education by period, degree and institution.",
         },
         "locale": {
@@ -78,14 +79,15 @@ TEXT = {
         },
         "groups": {"freelance": "Freelance", "employed": "Por cuenta ajena", "education": "Formación"},
         "degree_join": "en",
+        "note": "Todos los puestos en remoto salvo que se indique un lugar.",
         "heads": {
-            "freelance": ["Periodo", "Puesto", "Cliente", "Ubicación"],
-            "employed": ["Periodo", "Puesto", "Empresa", "Ubicación"],
-            "education": ["Periodo", "Titulación", "Centro", "Ubicación"],
+            "freelance": ["Periodo", "Puesto", "Cliente"],
+            "employed": ["Periodo", "Puesto", "Empresa"],
+            "education": ["Periodo", "Titulación", "Centro"],
         },
         "captions": {
-            "freelance": "Trabajo freelance por periodo, cliente y lugar de trabajo.",
-            "employed": "Puestos por cuenta ajena por periodo, empresa y lugar de trabajo.",
+            "freelance": "Trabajo freelance por periodo, puesto y cliente. En remoto salvo que se indique un lugar.",
+            "employed": "Puestos por cuenta ajena por periodo, puesto y empresa. En remoto salvo que se indique un lugar.",
             "education": "Formación por periodo, titulación y centro.",
         },
         "locale": {
@@ -148,11 +150,9 @@ def validate(cv):
 
 
 def jobs(cv, kind):
-    """Jobs of one type: ongoing first, then by most recent end, then start."""
+    """Jobs of one type, newest start first (reads as a timeline)."""
     def key(j):
-        ongoing = str(j["end"]) == "present"
-        end = (9999, 12) if ongoing else ym(j["end"])
-        return (ongoing, end[0], end[1] or 0, *[(v or 0) for v in ym(j["start"])])
+        return tuple(v or 0 for v in ym(j["start"]))
     items = [j for j in cv["experience"] if j["type"] == kind]
     return sorted(items, key=key, reverse=True)
 
@@ -292,6 +292,7 @@ def education_rows(cv, lang):
 def history_html(cv, lang):
     T = TEXT[lang]
     out = []
+    out.append(f'            <p class="timetable__note">{T["note"]}</p>')
     for kind in ("freelance", "employed", "education"):
         items = education_rows(cv, lang) if kind == "education" else jobs(cv, kind)
         if not items:
@@ -308,11 +309,14 @@ def history_html(cv, lang):
             # English job titles on the Spanish page are marked as English.
             if lang != "en" and not translated(job["position"]):
                 role = f'<span lang="en">{role}</span>'
+            org = html.escape(str(t(job["company"], lang)))
+            where = str(job.get("location", "")).strip()
+            if kind != "education" and where and where.lower() != "remote":
+                org += f' <span class="where">· {html.escape(str(place(job["location"], lang)))}</span>'
             cells = [
                 f'<span class="when flip">{html.escape(period(job, lang))}</span>',
                 role,
-                html.escape(str(t(job["company"], lang))),
-                html.escape(str(place(job["location"], lang))),
+                org,
             ]
             out.append('                    <tr role="row">')
             out += [

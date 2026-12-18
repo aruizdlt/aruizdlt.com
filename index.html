@@ -40,6 +40,13 @@
 
     <header class="sign">
         <div class="sign__inner">
+            <div class="sign__side">
+                <img class="sign__photo" src="img/antonio.jpg" width="160" height="160" alt="Antonio Ruiz de la Torre" decoding="async">
+                <nav class="lang" aria-label="Language">
+                    <a class="lang__opt" href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+                    <a class="lang__opt" href="es/" hreflang="es" lang="es" data-switch>ES</a>
+                </nav>
+            </div>
             <div class="sign__id">
                 <h1 class="sign__name">Antonio Ruiz de la Torre</h1>
                 <p class="sign__role">Freelance DevOps Engineer <span class="sign__sep" aria-hidden="true">·</span> <span class="sign__place">Málaga, Spain</span></p>
@@ -47,14 +54,10 @@
                 <div class="tickets" role="group" aria-label="Actions">
                     <a class="ticket ticket--primary" href="cv/en.pdf" download="Antonio-Ruiz-de-la-Torre-CV-EN.pdf" type="application/pdf" hreflang="en"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Download CV</span><span class="ticket__short">CV</span> <span class="ticket__meta">PDF</span></span></a>
                     <a class="ticket ticket--primary" href="mailto:mail@aruizdlt.com?subject=Freelance%20project&amp;body=Scope%3A%0D%0AStack%3A%0D%0ATimeline%3A%0D%0A"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Start a project</span><span class="ticket__short">Hire me</span></span></a>
-                    <a class="ticket" href="mailto:mail@aruizdlt.com"><span class="ticket__long">mail@aruizdlt.com</span><span class="ticket__short">Email</span></a>
+                    <a class="ticket" href="https://github.com/aruizdlt" rel="noopener">GitHub</a>
                     <a class="ticket" href="https://linkedin.com/in/aruizdlt" rel="noopener">LinkedIn</a>
                 </div>
             </div>
-            <nav class="lang" aria-label="Language">
-                <a class="lang__opt" href="./" hreflang="en" lang="en" aria-current="page">EN</a>
-                <a class="lang__opt" href="es/" hreflang="es" lang="es" data-switch>ES</a>
-            </nav>
         </div>
     </header>
 
@@ -113,29 +116,31 @@
         <section class="notice" aria-labelledby="how-title">
             <h2 class="section-title" id="how-title">How I work</h2>
             <div class="notice__body">
-                <p class="lede">I treat repetitive manual work as something to automate away.</p>
-                <p>More than three years as a DevOps engineer. Three examples from the CV:</p>
-                <ul class="proof">
+                <div class="notice__words">
+                    <p class="lede">I treat repetitive manual work as something to automate away.</p>
+                    <p>More than three years as a DevOps engineer. Three examples from the CV:</p>
+                </div>
+                <ul class="proof" aria-label="Three examples from the CV">
                     <li><span class="proof__what">Built CI/CD pipelines from scratch in Jenkins</span> <span class="proof__where nowrap">Arelance – Indra</span></li>
                     <li><span class="proof__what">Automated Oracle database deployment and patching with Ansible</span> <span class="proof__where">Devoteam</span></li>
                     <li><span class="proof__what">Migrated projects to Kubernetes on OpenShift&nbsp;4</span> <span class="proof__where">Devoteam</span></li>
                 </ul>
-                <p>The figures for each role are in the CV: <a href="cv/en.pdf" type="application/pdf" hreflang="en">read it in English<span class="sr-only"> (PDF)</span></a> or <a href="cv/es.pdf" type="application/pdf" hreflang="es">in Spanish<span class="sr-only"> (PDF)</span></a>.</p>
+                <p class="notice__cv">The figures for each role are in the CV: <a href="cv/en.pdf" type="application/pdf" hreflang="en">read it in English<span class="sr-only"> (PDF)</span></a> or <a href="cv/es.pdf" type="application/pdf" hreflang="es">in Spanish<span class="sr-only"> (PDF)</span></a>.</p>
             </div>
         </section>
 
         <section class="timetable" aria-labelledby="history-title">
             <h2 class="section-title" id="history-title">Experience</h2>
             <!-- cv:history -->
+            <p class="timetable__note">All roles remote unless a place is given.</p>
             <h3 class="timetable__group" id="freelance-title">Freelance</h3>
             <table class="rows rows--light" role="table">
-                <caption class="sr-only">Freelance work by period, client and where it was done.</caption>
+                <caption class="sr-only">Freelance work by period, role and client. Remote unless a place is given.</caption>
                 <thead role="rowgroup">
                     <tr role="row">
                         <th scope="col" role="columnheader">Period</th>
                         <th scope="col" role="columnheader">Role</th>
                         <th scope="col" role="columnheader">Client</th>
-                        <th scope="col" role="columnheader">Location</th>
                     </tr>
                 </thead>
                 <tbody role="rowgroup">
@@ -143,31 +148,27 @@
                         <td role="cell" data-label="Period"><span class="when flip">Apr 2026 – now</span></td>
                         <td role="cell" data-label="Role">DevOps Architect</td>
                         <td role="cell" data-label="Client">El Corte Inglés</td>
-                        <td role="cell" data-label="Location">Remote</td>
-                    </tr>
-                    <tr role="row">
-                        <td role="cell" data-label="Period"><span class="when flip">Dec 2025 – now</span></td>
-                        <td role="cell" data-label="Role">Backend Developer</td>
-                        <td role="cell" data-label="Client">Various clients</td>
-                        <td role="cell" data-label="Location">Remote</td>
                     </tr>
                     <tr role="row">
                         <td role="cell" data-label="Period"><span class="when flip">Feb – Jul 2026</span></td>
                         <td role="cell" data-label="Role">Backend Developer</td>
                         <td role="cell" data-label="Client">Alquanto Digital</td>
-                        <td role="cell" data-label="Location">Remote</td>
+                    </tr>
+                    <tr role="row">
+                        <td role="cell" data-label="Period"><span class="when flip">Dec 2025 – now</span></td>
+                        <td role="cell" data-label="Role">Backend Developer</td>
+                        <td role="cell" data-label="Client">Various clients</td>
                     </tr>
                 </tbody>
             </table>
             <h3 class="timetable__group" id="employed-title">Employment</h3>
             <table class="rows rows--light" role="table">
-                <caption class="sr-only">Employed roles by period, employer and where the work was done.</caption>
+                <caption class="sr-only">Employed roles by period, role and employer. Remote unless a place is given.</caption>
                 <thead role="rowgroup">
                     <tr role="row">
                         <th scope="col" role="columnheader">Period</th>
                         <th scope="col" role="columnheader">Role</th>
                         <th scope="col" role="columnheader">Employer</th>
-                        <th scope="col" role="columnheader">Location</th>
                     </tr>
                 </thead>
                 <tbody role="rowgroup">
@@ -175,25 +176,21 @@
                         <td role="cell" data-label="Period"><span class="when flip">Mar – Aug 2025</span></td>
                         <td role="cell" data-label="Role">DevOps Engineer</td>
                         <td role="cell" data-label="Employer">Arelance – Indra</td>
-                        <td role="cell" data-label="Location">Remote</td>
                     </tr>
                     <tr role="row">
                         <td role="cell" data-label="Period"><span class="when flip">Jul 2023 – Jan 2025</span></td>
                         <td role="cell" data-label="Role">DevOps Engineer</td>
                         <td role="cell" data-label="Employer">Solardrone</td>
-                        <td role="cell" data-label="Location">Remote</td>
                     </tr>
                     <tr role="row">
                         <td role="cell" data-label="Period"><span class="when flip">Oct 2021 – Dec 2022</span></td>
                         <td role="cell" data-label="Role">Oracle DBA / DevOps Engineer</td>
                         <td role="cell" data-label="Employer">Devoteam</td>
-                        <td role="cell" data-label="Location">Remote</td>
                     </tr>
                     <tr role="row">
                         <td role="cell" data-label="Period"><span class="when flip">Nov 2018 – Aug 2019</span></td>
                         <td role="cell" data-label="Role">Junior Backend Developer</td>
-                        <td role="cell" data-label="Employer">ViewNext</td>
-                        <td role="cell" data-label="Location">Málaga</td>
+                        <td role="cell" data-label="Employer">ViewNext <span class="where">· Málaga</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -205,7 +202,6 @@
                         <th scope="col" role="columnheader">Period</th>
                         <th scope="col" role="columnheader">Degree</th>
                         <th scope="col" role="columnheader">Institution</th>
-                        <th scope="col" role="columnheader">Location</th>
                     </tr>
                 </thead>
                 <tbody role="rowgroup">
@@ -213,7 +209,6 @@
                         <td role="cell" data-label="Period"><span class="when flip">2014 – 2022</span></td>
                         <td role="cell" data-label="Degree">Bachelor in Computer Engineering</td>
                         <td role="cell" data-label="Institution">University of Málaga</td>
-                        <td role="cell" data-label="Location">Málaga</td>
                     </tr>
                 </tbody>
             </table>
