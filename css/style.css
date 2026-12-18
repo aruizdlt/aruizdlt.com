@@ -367,6 +367,10 @@ input {
 .board .rows th:nth-child(3) { width: 20%; }
 .board .rows th:nth-child(4) { width: 30%; }
 
+.nowrap {
+    white-space: nowrap;
+}
+
 .board .c-tools,
 .board .c-op {
     font-size: clamp(1.125rem, 1.6vw, 1.5rem);
@@ -793,8 +797,8 @@ input {
     .board .c-code { grid-area: code; align-self: start; width: 6rem; }
     .board .c-service { grid-area: service; }
     .board .c-tools { display: none; }
-    .board .c-op { grid-area: op; font-size: 1rem; color: var(--board-muted); }
-    .board .c-op::before { content: attr(data-label) " "; color: var(--board-ink); }
+    .board .c-op { grid-area: op; font-size: 1rem; color: var(--board-ink); }
+    .board .c-op::before { content: attr(data-label) " "; font-weight: 500; color: var(--board-muted); }
 
     .flaps {
         font-size: 1.125rem;
