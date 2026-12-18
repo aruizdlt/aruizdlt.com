@@ -43,14 +43,17 @@ TEXT = {
             "education": "Education",
             "skills": "Skills",
         },
-        "groups": {"freelance": "Freelance", "employed": "Employment"},
+        "groups": {"freelance": "Freelance", "employed": "Employment", "education": "Education"},
+        "degree_join": "in",
         "heads": {
-            "freelance": ["Period", "Role", "Client", "Platform"],
-            "employed": ["Period", "Role", "Employer", "Platform"],
+            "freelance": ["Period", "Role", "Client", "Location"],
+            "employed": ["Period", "Role", "Employer", "Location"],
+            "education": ["Period", "Degree", "Institution", "Location"],
         },
         "captions": {
             "freelance": "Freelance work by period, client and where it was done.",
             "employed": "Employed roles by period, employer and where the work was done.",
+            "education": "Education by period, degree and institution.",
         },
         "locale": {
             "language": "english",
@@ -73,14 +76,17 @@ TEXT = {
             "education": "Educación",
             "skills": "Habilidades",
         },
-        "groups": {"freelance": "Freelance", "employed": "Por cuenta ajena"},
+        "groups": {"freelance": "Freelance", "employed": "Por cuenta ajena", "education": "Formación"},
+        "degree_join": "en",
         "heads": {
-            "freelance": ["Periodo", "Puesto", "Cliente", "Vía"],
-            "employed": ["Periodo", "Puesto", "Empresa", "Vía"],
+            "freelance": ["Periodo", "Puesto", "Cliente", "Ubicación"],
+            "employed": ["Periodo", "Puesto", "Empresa", "Ubicación"],
+            "education": ["Periodo", "Titulación", "Centro", "Ubicación"],
         },
         "captions": {
             "freelance": "Trabajo freelance por periodo, cliente y lugar de trabajo.",
             "employed": "Puestos por cuenta ajena por periodo, empresa y lugar de trabajo.",
+            "education": "Formación por periodo, titulación y centro.",
         },
         "locale": {
             "language": "spanish",
@@ -142,9 +148,13 @@ def validate(cv):
 
 
 def jobs(cv, kind):
-    """Jobs of one type, newest start first."""
+    """Jobs of one type: ongoing first, then by most recent end, then start."""
+    def key(j):
+        ongoing = str(j["end"]) == "present"
+        end = (9999, 12) if ongoing else ym(j["end"])
+        return (ongoing, end[0], end[1] or 0, *[(v or 0) for v in ym(j["start"])])
     items = [j for j in cv["experience"] if j["type"] == kind]
-    return sorted(items, key=lambda j: ym(j["start"]), reverse=True)
+    return sorted(items, key=key, reverse=True)
 
 
 # ---------- 1. RenderCV ----------
@@ -264,11 +274,26 @@ def period(job, lang):
     return f"{start} – {end}"
 
 
+def education_rows(cv, lang):
+    """Education entries shaped like jobs, for the timetable."""
+    join = TEXT[lang]["degree_join"]
+    rows = []
+    for e in cv.get("education", []):
+        rows.append({
+            "start": e["start"],
+            "end": e.get("end", "present"),
+            "position": {lang: f'{t(e["degree"], lang)} {join} {t(e["area"], lang)}'},
+            "company": t(e["institution"], lang),
+            "location": str(t(e["location"], lang)).split(",")[0],
+        })
+    return rows
+
+
 def history_html(cv, lang):
     T = TEXT[lang]
     out = []
-    for kind in ("freelance", "employed"):
-        items = jobs(cv, kind)
+    for kind in ("freelance", "employed", "education"):
+        items = education_rows(cv, lang) if kind == "education" else jobs(cv, kind)
         if not items:
             continue
         heads = T["heads"][kind]

@@ -144,8 +144,7 @@ a:hover {
 }
 
 .board :focus-visible,
-.close :focus-visible,
-.sign :focus-visible {
+.close :focus-visible {
     outline-color: var(--signal);
 }
 
@@ -270,10 +269,6 @@ input {
 
 .lang__opt:not([aria-current]):hover {
     background: var(--signal);
-}
-
-.sign .lang__opt:focus-visible {
-    outline-color: var(--ground-ink);
 }
 
 /* ---------- the board ---------- */
@@ -434,15 +429,13 @@ input {
     text-align: center;
 }
 
-/* tickets */
+/* tickets: the actions. In the sign they stand on the ground; in the close, on the board */
 
 .tickets {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--u) * 2);
-    margin-top: calc(var(--u) * 2);
-    padding-top: calc(var(--u) * 2.5);
-    border-top: 2px solid var(--board-rule);
+    gap: calc(var(--u) * 1.5);
+    margin-top: calc(var(--u) * 3);
 }
 
 .ticket {
@@ -480,6 +473,21 @@ input {
     border-color: var(--board-ink);
 }
 
+.sign .ticket {
+    border-color: var(--ground-ink);
+    color: var(--ground-ink);
+}
+
+.sign .ticket--primary {
+    border-color: var(--signal);
+}
+
+.sign .ticket:hover {
+    background: var(--ground-ink);
+    border-color: var(--ground-ink);
+    color: var(--board-ink);
+}
+
 .ticket__icon {
     width: 1.5rem;
     height: 1.5rem;
@@ -512,17 +520,6 @@ input {
     padding: calc(var(--u) * 12) var(--gutter) 0;
 }
 
-.notice {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: calc(var(--u) * 4);
-    align-items: start;
-}
-
-.notice .section-title {
-    margin-bottom: 0;
-    padding-top: calc(var(--u) * 0.5);
-}
 
 .notice__body {
     max-width: var(--measure);
@@ -544,6 +541,46 @@ input {
 .notice__body p:not(.lede) {
     color: var(--ground-muted);
     text-wrap: pretty;
+}
+
+/* proof: three things from the CV, printed like a short timetable */
+.proof {
+    list-style: none;
+    margin-top: calc(var(--u) * 2);
+}
+
+.proof li:first-child {
+    border-top: 2px solid var(--ground-ink);
+}
+
+.proof li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: calc(var(--u) * 3);
+    row-gap: calc(var(--u) * 0.5);
+    padding-block: calc(var(--u) * 1.5);
+    border-bottom: 2px solid var(--ground-ink);
+}
+
+.proof__what {
+    font-weight: 600;
+    color: var(--ground-ink);
+    text-wrap: pretty;
+}
+
+.proof__where {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ground-muted);
+}
+
+.notice__body .proof + p {
+    margin-top: calc(var(--u) * 3);
 }
 
 .notice__body a {
@@ -651,6 +688,7 @@ input {
 .close__where {
     margin-top: calc(var(--u) * 4);
     color: var(--board-muted);
+    text-wrap: pretty;
 }
 
 .foot {
@@ -691,9 +729,10 @@ input {
     .is-flipping .board td:nth-child(2) .flip { --j: 1; }
     .is-flipping .board td:nth-child(3) .flip { --j: 2; }
     .is-flipping .board td:nth-child(4) .flip { --j: 3; }
-    .is-flipping .tickets .ticket { --i: 5; }
+    .is-flipping .tickets .ticket { --i: 1; }
     .is-flipping .tickets .ticket + .ticket { --j: 1; }
     .is-flipping .tickets .ticket + .ticket + .ticket { --j: 2; }
+    .is-flipping .tickets .ticket + .ticket + .ticket + .ticket { --j: 3; }
 
     .flap-cell.is-ticking {
         animation: flap-tick 70ms linear;
@@ -719,11 +758,26 @@ input {
 /* ---------- small screens: rows become flap cards ---------- */
 
 @media (max-width: 760px) {
+    /* the sign regrids so the action row can take the full width under the switch */
     .sign__inner {
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0 calc(var(--u) * 2);
+        align-items: start;
         padding-top: calc(var(--u) * 3);
         padding-bottom: calc(var(--u) * 2.5);
     }
+
+    .sign__id {
+        display: contents;
+    }
+
+    .sign__name { grid-column: 1; grid-row: 1; }
+    .lang { grid-column: 2; grid-row: 1; }
+    .sign__role,
+    .sign__status,
+    .tickets { grid-column: 1 / -1; justify-self: start; }
+    .tickets { justify-self: stretch; }
 
     .lang__opt {
         min-width: 2.75rem;
@@ -780,6 +834,7 @@ input {
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "code service"
+            "code tools"
             "code op";
         column-gap: calc(var(--u) * 1.5);
         row-gap: calc(var(--u) * 0.5);
@@ -796,7 +851,7 @@ input {
 
     .board .c-code { grid-area: code; align-self: start; width: 6rem; }
     .board .c-service { grid-area: service; }
-    .board .c-tools { display: none; }
+    .board .c-tools { grid-area: tools; font-size: 1rem; }
     .board .c-op { grid-area: op; font-size: 1rem; color: var(--board-ink); }
     .board .c-op::before { content: attr(data-label) " "; font-weight: 500; color: var(--board-muted); }
 
@@ -809,12 +864,7 @@ input {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: var(--u);
-        margin-top: var(--u);
-        padding-top: calc(var(--u) * 1.5);
-    }
-
-    .tickets .ticket--primary {
-        grid-column: 1 / -1;
+        margin-top: calc(var(--u) * 2);
     }
 
     .ticket {
@@ -829,11 +879,6 @@ input {
 
     .ticket__short {
         display: inline;
-    }
-
-    .notice {
-        grid-template-columns: 1fr;
-        gap: calc(var(--u) * 2);
     }
 
     .notice,
@@ -878,10 +923,6 @@ input {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: var(--u);
-    }
-
-    .close__links li:first-child {
-        grid-column: 1 / -1;
     }
 
     .close__links .ticket {

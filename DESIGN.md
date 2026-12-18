@@ -151,7 +151,7 @@ The world rejects the dev-portfolio default of hero-plus-stats, the terminal cos
 **Key Characteristics:**
 - Two surfaces only: the grey concourse ground and the graphite board.
 - Condensed uppercase station lettering for everything posted; a plain humanist sans only for prose.
-- One signal yellow, rationed to service codes, column heads, the status tag, the primary ticket, platform edges and focus on dark.
+- One signal yellow, rationed to service codes, column heads, the status tag, the two primary tickets (CV and Project), platform edges and focus on dark.
 - Square everything: no radius, no shadow, no glow.
 - Spacing counted in flap units (0.5rem).
 - Tabular figures wherever a number, code or date appears.
@@ -172,11 +172,11 @@ A cool, almost colourless station palette (greys with a faint green-grey cast) b
 - **Split Black** (#0b0c0d): the 2px split across the middle of every flap.
 - **Flap White** (#f3f3ee): primary text on the board, ticket outlines.
 - **Board Grey** (#a8ada6): secondary text on the board: the Spanish half of titles, column-head translations, clock label, the tools column, the "Proven at" label on phones (7.8:1 on board).
-- **Board Rule** (#000000): 2px rules between board rows and above the tickets.
+- **Board Rule** (#000000): 2px rules between board rows and under the board bars.
 - **Signal Ink** (#16181b): text on a yellow fill.
 
 ### Named Rules
-**The Rationed Signal Rule.** Yellow marks only what acts or changes: service-code flaps, the board's column heads, the status tag, the primary ticket, platform edges, focus on dark, selection. Never use it for prose, secondary ticket outlines, row rules or decoration.
+**The Rationed Signal Rule.** Yellow marks only what acts or changes: service-code flaps, the board's column heads, the status tag, the two primary tickets, platform edges, focus on dark, selection. Never use it for prose, secondary ticket outlines, row rules or decoration.
 
 **The Platform-Edge Rule.** On the grey ground yellow is a band or a fill, never text or a thin line: it measures 1.21:1 against Concourse Grey. On the concourse it appears only as the sign's 10px platform edge, the contact close's top edge, and solid fills carrying Signal Ink (status tag, skip link, language hover, selection). Link hover on the concourse is a thicker ink underline (4px), never a yellow one.
 
@@ -207,13 +207,13 @@ A cool, almost colourless station palette (greys with a faint green-grey cast) b
 
 ## Layout
 
-Single column, full width, edge padding by one fluid gutter (clamp(1rem, 4.5vw, 4rem)). The board and the contact close are inset blocks within the gutter on desktop and go full bleed on phones. The notice is a 1fr / 2fr grid (title left, body right, 4u gap) that stacks on phones with a 2u gap; prose holds a 64ch measure.
+Single column, full width, edge padding by one fluid gutter (clamp(1rem, 4.5vw, 4rem)). The board and the contact close are inset blocks within the gutter on desktop and go full bleed on phones. The notice is one column like the history: section title over the lede and body; prose holds a 64ch measure.
 
 Spacing counts in flap units of 0.5rem, written as `calc(var(--u) * n)`. Observed steps: 0.5u, 0.75u, 1u, 1.25u, 1.5u, 2u, 2.5u, 3u, 3.5u, 4u, 5u, 6u, 8u, 10u, 12u. Concourse sections are separated by 12u (8u on phones); the board sits 5u below the sign.
 
 Tables use `table-layout: fixed` with set column widths: board 13 / 37 / 20 / 30 percent, timetable 24 / 34 / 24 / 18 percent.
 
-Breakpoints: at 760px rows become flap cards (column heads move to screen readers; board rows regrid as the code beside service over "proven at" (6rem code column, tools hidden, "Proven at" label printed inline from `data-label`); timetable rows regrid as period and platform over role and operator), tickets become a two-column grid with the primary spanning both, and secondary ticket labels shorten (email address becomes "Email"). At 360px the display name drops to 2.5rem.
+Breakpoints: at 760px rows become flap cards (column heads move to screen readers; board rows regrid as the code beside three stacked lines, service, tools and "proven at" (6rem code column; tools in Board Grey 1rem; "Proven at" label printed inline from `data-label`); timetable rows regrid as period and platform over role and operator), the sign regrids (`.sign__id` becomes `display: contents`) so the name sits beside the language switch and the action row spans the full width; tickets become a two-column grid, the two primaries sharing the first row, and labels shorten to their `ticket__short` form ("CV", "Project"/"Proyecto", "Email"/"Correo"). At 360px the display name drops to 2.5rem.
 
 **The Flap Unit Rule.** Every margin, padding and gap is a multiple of the 0.5rem flap unit or the gutter; no free pixel values for spacing.
 
@@ -234,31 +234,36 @@ Square corners everywhere (no `border-radius` in the system). Borders are a smal
 ## Components
 
 ### Station Sign
-The header, standing on the concourse. Display name over the role line ("Freelance DevOps Engineer · Málaga, Spain") and the **Status Tag**, language switch at the right, closed by a 10px Platform Yellow edge. Padding 5u top, 3.5u bottom (3u and 2.5u on phones).
+The header, standing on the concourse. Display name over the role line ("Freelance DevOps Engineer · Málaga, Spain"), the **Status Tag** and the **action row** (3u below the tag, 2u on phones), language switch at the right, closed by a 10px Platform Yellow edge. Padding 4u top, 3u bottom (3u and 2.5u on phones). Since Dec 2026 the actions live in the sign, not on the board, so the CV and the client path are in the first viewport at any height: Download CV and Start a project as two equal primaries, then Email and LinkedIn as secondaries. On the ground, secondary tickets are outlined in Station Ink; every ticket hovers to a Station Ink fill with Flap White text.
 
 ### Status Tag
 A live state on the sign ("Available for new projects" / "Disponible para nuevos proyectos"): a solid Platform Yellow fill with Signal Ink text, Label 700 1.125rem (0.9375rem on phones), padding 0.5u 1.5u, square. Allowed on the concourse because it is a fill, never yellow text. Flips with the sign on language switch.
 
 ### Language Switch
-Two square outlined options (2px Station Ink, min 3rem by 2.75rem, Label 700 1.25rem). Current page: filled Station Ink with Flap White text. Others: yellow fill on hover. Focus ring stays Station Ink on the sign.
+Two square outlined options (2px Station Ink, min 3rem by 2.75rem, Label 700 1.25rem). Current page: filled Station Ink with Flap White text. Others: yellow fill on hover. Focus ring is Station Ink everywhere on the sign (yellow would be 1.21:1 on the ground).
 
 ### Board
-Board Graphite block, padding 3u 4u 4u. Opens with the **Board Bar**: a bilingual Title (English, then Spanish in Board Grey) and, when JS runs, a Málaga clock (Label, Board Grey with the time in Flap White). Then the **Board Rows**: bilingual column heads in Platform Yellow with Spanish translations beneath in Board Grey, 2px black rules between rows. Since Dec 2026 the board lists five **freelance services** (CI, K8S, CLOUD, IAC, API; rows padded 1.5u, 1u on phones, so the primary ticket stays in the first viewport), not measured results: columns Code / Service / Tools / Proven at. The service is in the Board Row voice; tools sit smaller in Board Grey 500; "proven at" names the employers from the CV where that work was done. On phones the tools are hidden and "proven at" carries its label inline: the label in Board Grey 500, the names in Flap White 600, matching the desktop column. Names never break inside themselves: "Arelance – Indra" sits in a `.nowrap` span, and list separators are glued to the preceding name (`&nbsp;· `) so a line never opens with a dot. The board shows no figures: measured results live only in the CV.
+Board Graphite block, padding 3u 4u 4u. Opens with the **Board Bar**: a bilingual Title (English, then Spanish in Board Grey) and, when JS runs, a Málaga clock (Label, Board Grey with the time in Flap White). Then the **Board Rows**: bilingual column heads in Platform Yellow with Spanish translations beneath in Board Grey, 2px black rules between rows. Since Dec 2026 the board lists five **freelance services** (CI, K8S, CLOUD, IAC, API; rows padded 1.5u, 1u on phones, so ), not measured results: columns Code / Service / Tools / Proven at. The service is in the Board Row voice; tools sit smaller in Board Grey 500; "proven at" names the employers from the CV where that work was done. On phones the tools drop to their own line under the service and "proven at" carries its label inline: the label in Board Grey 500, the names in Flap White 600, matching the desktop column. Names never break inside themselves: "Arelance – Indra" sits in a `.nowrap` span, and list separators are glued to the preceding name (`&nbsp;· `) so a line never opens with a dot. The board shows no figures: measured results live only in the CV.
 
 ### Service Code Flaps (signature)
 Each service opens with a short code ("CI", "K8S", "CLOUD", "IAC"), like a flight number: every character in its own flap cell (min 0.72em wide, 3px apart, 2px on phones) in Platform Yellow, uppercase. The codes are aria-hidden; the service name carries the meaning. Without JS the whole code sits in one flap. On load each cell steps forward through its set (digits from 0, letters from A) and stops on its character.
 
 ### Tickets
 The actions. Inline-flex, min height 3.5rem (3rem on phones), padding 1u 3u, Ticket type, square.
-- **Secondary ticket:** transparent with a 3px Flap White outline and Flap White text; hover inverts to Flap White fill with Board Graphite text.
-- **Primary ticket:** Platform Yellow fill and border, Signal Ink text, with a 1.5rem stroked download arrow (2.5 stroke, square caps) and a 500-weight "PDF" meta label; hover turns Flap White.
-- Colour transitions 160ms on the out-expo curve. Focus: 3px yellow outline offset 3px. One primary ticket per ticket row. Ticket rows sit under a 2px black rule.
+- **Secondary ticket:** transparent with a 3px outline: Flap White on the board (hover inverts to Flap White fill, Board Graphite text), Station Ink on the sign (hover fills Station Ink, Flap White text).
+- **Primary ticket:** Platform Yellow fill and border, Signal Ink text, with a 1.5rem stroked icon (2.5 stroke, square caps): a download arrow for the CV (with a 500-weight "PDF" meta label), a right arrow for Start a project (a `mailto` with a prefilled subject). Hover turns Flap White on the board, Station Ink on the sign.
+- **Two equal primaries.** The site serves recruiters (CV) and freelance clients (project) without hierarchy: every action row carries both primaries side by side, then the secondaries. No other ticket is ever yellow.
+- Labels carry a long and a short form (`ticket__long` / `ticket__short`); phones show the short one.
+- Colour transitions 160ms on the out-expo curve. Focus: 3px outline offset 3px, yellow on the board and close, Station Ink on the sign.
 
 ### Timetable
-The board's grammar printed on the concourse wall (`rows--light`). Station Ink column heads over a 3px rule, rows separated by 2px Station Ink rules, operator and platform in Wall Notice Grey. Periods sit in **When Flaps**: dark flap cells with Flap White text, the board's material carried onto the wall. The history is split into groups under the section title, each a **Timetable Group** heading (Display 700, clamp 1.5–2rem, uppercase, 6u above, 2u below) over its own table: Freelance (columns Period / Role / Client / Platform) first, then Employment (Period / Role / Employer / Platform).
+The board's grammar printed on the concourse wall (`rows--light`). Station Ink column heads over a 3px rule, rows separated by 2px Station Ink rules, operator and platform in Wall Notice Grey. Periods sit in **When Flaps**: dark flap cells with Flap White text, the board's material carried onto the wall. The history is split into groups under the section title, each a **Timetable Group** heading (Display 700, clamp 1.5–2rem, uppercase, 6u above, 2u below) over its own table: Freelance (columns Period / Role / Client / Location; ongoing engagements first, then by most recent end), then Employment (Period / Role / Employer / Location), then Education (Period / Degree / Institution / Location). The groups are generated from `cv/cv.yaml` by `cv/build.py`; the section title is "Experience" / "Trayectoria".
 
 ### Notice
-Concourse section: Headline left, Lede and Public Sans paragraphs right at 64ch.
+Concourse section, one column: Headline over the Lede, a one-line intro, the **Proof List** and a closing line linking the CV (page language first), at 64ch, the same grammar as the history.
+
+### Proof List
+Three CV-backed examples printed like a short timetable: a 2px Station Ink rule above the list and under each item, items padded 1.5u. The deed in Public Sans 600 Station Ink (prose voice, sentence case); the employer right-aligned in Label Small (Barlow Condensed 600, 1.125rem, uppercase, Wall Notice Grey), wrapping under the deed on narrow widths. No figures: each line names what was done and where, and must trace to a CV bullet.
 
 ### Contact Close
 A second board: Board Graphite under a 10px yellow top edge, a Board Bar with a 2px rule, the email at Close Mail scale (turns yellow on hover), a ticket row, and the location line in Public Sans Board Grey.
@@ -280,7 +285,7 @@ Motion belongs to the board and is never decorative.
 ### Do:
 - **Do** post services as board rows (code, service, tools, proven at) and roles as timetable rows (period, role, operator, platform) in their Freelance or Employment group, in Barlow Condensed uppercase.
 - **Do** put codes and periods in flap cells (#25282c on #16181b with the 2px #0b0c0d split) and set them with tabular figures.
-- **Do** make actions tickets: square, 3px outline, 1.5rem Barlow Condensed 700, with at most one yellow primary per row.
+- **Do** make actions tickets: square, 3px outline, 1.5rem Barlow Condensed 700, with the CV and Project primaries as the only yellow tickets.
 - **Do** give every board and section title its Spanish counterpart, in Board Grey (#a8ada6) on the board.
 - **Do** count spacing in 0.5rem flap units and edge it with the fluid gutter.
 - **Do** keep prose in Public Sans 1.0625rem / 1.6 at 64ch, Wall Notice Grey (#474c47) on the ground.

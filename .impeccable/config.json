@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T10:50:01.629Z",
+        "reason": "Agent: static scan ignores css/style.css; .proof li has 12px padding-block and the rendered URL scan of / and /es/ reports no cramped-padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "es/index.html"
+        ],
+        "createdAt": "2026-12-18T10:50:01.635Z",
+        "reason": "Agent: static scan ignores css/style.css; .proof li has 12px padding-block and the rendered URL scan of / and /es/ reports no cramped-padding"
+      }
+    ]
+  }
+}

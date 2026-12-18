@@ -41,6 +41,9 @@ Success means a recruiter can tell within seconds who he is and what he does, th
 
 - Name: **Antonio Ruiz de la Torre**. Handle: **aruizdlt** (GitHub, LinkedIn, domain).
 - Title: **Freelance DevOps Engineer** (changed Dec 2026). Current freelance engagement title: DevOps Architect (El Corte Inglés).
+- Job titles stay in English in both languages, on the site and in the CV (decided Dec 2026), as is usual in the Spanish tech market. Prose and degree names are translated.
+- Freelance terms that may be published: remote work on CET working hours. No response-time promise.
+- Proof without figures: "How I work" shows three CV-backed examples (what was done, where). Every example must trace to a CV bullet; the figures stay in the CV.
 - Contact: `mail@aruizdlt.com`, Málaga, Spain.
 - Profile photo: currently the GitHub avatar (`github.com/aruizdlt.png`). Not marked binding.
 - No logo, palette, or typography has been committed to.
