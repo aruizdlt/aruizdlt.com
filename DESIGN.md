@@ -187,7 +187,7 @@ A cool, almost colourless station palette (greys with a faint green-grey cast) b
 
 ### Hierarchy
 - **Display** (700, clamp(2.75rem, 7.2vw, 6rem), line-height 0.9, -0.01em): the name on the station sign only. 2.5rem below 360px.
-- **Close Mail** (700, clamp(2.25rem, 6.5vw, 5.5rem), line-height 1): the email address in the contact close, the page's second display moment.
+- **Close Mail** (700, clamp(2.25rem, 6.5vw, 5.5rem), line-height 1): the email address in the contact close, the page's second display moment. Set in its real lowercase (an address people copy, not a sign).
 - **Flap Code** (700, clamp(1.5rem, 2.3vw, 2.25rem), line-height 1, uppercase, tabular): service codes in Flap White, one character per flap cell. 1.125rem on phones.
 - **Headline** (700, clamp(2rem, 4vw, 3rem), line-height 1, 0.01em): concourse section titles ("How I work", "Service history").
 - **Lede** (600, clamp(1.75rem, 3vw, 2.5rem), line-height 1.2, balanced, sentence case): the one first-person statement opening the notice. It is a voice, not a sign, so it is never uppercased.
@@ -243,7 +243,7 @@ A live state on the sign ("Available for new projects" / "Disponible para nuevos
 Two square outlined options (2px Station Ink, min 3rem by 2.75rem, Label 700 1.25rem). Current page: filled Station Ink with Flap White text. Others: yellow fill on hover. Focus ring is Station Ink everywhere on the sign (yellow would be 1.21:1 on the ground).
 
 ### Board
-Board Graphite block, padding 3u 4u 4u. Opens with the **Board Bar**: a Title in the page's language only and, when JS runs, a Málaga clock (Label, Board Grey with the time in Flap White). Then the **Board Rows**: column heads in Board Grey, one language, 2px black rules between rows. Since Dec 2026 the board lists five **freelance services** (CI, K8S, CLOUD, IAC, API; rows padded 1.5u, 1u on phones, so ), not measured results: columns Code / Service / Tools / Proven at. The service is in the Board Row voice; tools sit smaller in Board Grey 500; "proven at" names the employers from the CV where that work was done. On phones the tools drop to their own line under the service and "proven at" carries its label on its own line above the names (always, so every row keeps the same rhythm): the label in Board Grey 500, the names in Flap White 600, matching the desktop column. Names never break inside themselves: "Arelance – Indra" sits in a `.nowrap` span, and list separators are glued to the preceding name (`&nbsp;· `) so a line never opens with a dot. The board shows no figures: measured results live only in the CV.
+Board Graphite block, padding 3u 4u 4u. Opens with the **Board Bar**: a Title in the page's language only and, when JS runs, a Málaga clock (Label, Board Grey with the time in Flap White). Then the **Board Rows**: column heads in Board Grey, one language, 2px black rules between rows. Since Dec 2026 the board lists five **freelance services** (CI, K8S, CLOUD, IAC, API; rows padded 1.5u, 1u on phones, so ), not measured results: columns Code / Service / Tools / Proven at; the Code head is screen-reader only ("Service code"), since the flaps are ornament, not a field. The service is in the Board Row voice; tools sit smaller in Board Grey 500; "proven at" names the employers from the CV where that work was done. On phones the tools drop to their own line under the service and "proven at" carries its label on its own line above the names (always, so every row keeps the same rhythm): the label in Board Grey 500, the names in Flap White 600, matching the desktop column. Names never break inside themselves: "Arelance – Indra" sits in a `.nowrap` span, and list separators are glued to the preceding name (`&nbsp;· `) so a line never opens with a dot. The board shows no figures: measured results live only in the CV.
 
 ### Service Code Flaps (signature)
 Each service opens with a short code ("CI", "K8S", "CLOUD", "IAC"), like a flight number: every character in its own flap cell (min 0.72em wide, 3px apart, 2px on phones) in Flap White, uppercase. The codes are aria-hidden; the service name carries the meaning. Without JS the whole code sits in one flap. On load each cell steps forward through its set (digits from 0, letters from A) and stops on its character.
@@ -252,8 +252,8 @@ Each service opens with a short code ("CI", "K8S", "CLOUD", "IAC"), like a fligh
 The actions. Inline-flex, min height 3.5rem (3rem on phones), padding 1u 3u, Ticket type, square.
 - **Secondary ticket:** transparent with a 3px outline: Flap White on the board (hover inverts to Flap White fill, Board Graphite text), Station Ink on the sign (hover fills Station Ink, Flap White text).
 - **Primary ticket:** Platform Yellow fill and border, Signal Ink text, with a 1.5rem stroked icon (2.5 stroke, square caps): a download arrow for the CV (with a 500-weight "PDF" meta label), a right arrow for Start a project (a `mailto` with a prefilled subject). Hover turns Flap White on the board, Station Ink on the sign.
-- **Two equal primaries.** The site serves recruiters (CV) and freelance clients (project) without hierarchy: every action row carries both primaries side by side, then the secondaries. No other ticket is ever yellow.
-- Labels carry a long and a short form (`ticket__long` / `ticket__short`); phones show the short one.
+- **Two equal primaries.** Freelance clients come first since Dec 2026, but both of their routes are kept equal (the CV to check, the project to start): every action row carries both primaries side by side, then the secondaries. No other ticket is ever yellow.
+- Labels carry a long and a short form (`ticket__long` / `ticket__short`); phones show the short one. A short label keeps its verb: "Hire me" / "Contrátame" for Start a project, never a bare noun.
 - Colour transitions 160ms on the out-expo curve. Focus: 3px outline offset 3px, yellow on the board and close, Station Ink on the sign.
 
 ### Timetable
@@ -272,7 +272,7 @@ A second board: Board Graphite under a 10px yellow top edge, a Board Bar with a 
 One Contact Close board centred on the concourse (max 60rem), both languages on the same board: the domain as Board Title, "404" at Close Mail scale, an English line then a Spanish line (lead phrase Flap White 600, rest Board Grey), then two equal primaries (Go to home / Ir al inicio) and two secondary CV tickets (EN, ES). Absolute paths, `noindex`.
 
 ### Footer
-Domain and the alternate-language link in Label Small 600, on the ground.
+The CV's last-update month ("CV updated December 2026" / "CV actualizado en diciembre de 2026", stamped by `cv/build.py` from the last commit to `cv.yaml`) and the alternate-language link in Label Small 600, on the ground.
 
 ### Language switch
 Both pages share section ids. Switching language from below the sign carries the heading in view as a hash (`/es/#employed-title`), so the reader lands where they were; from the top it goes to the page root.

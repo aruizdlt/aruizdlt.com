@@ -7,7 +7,7 @@ related_targets: ["es/index.html"]
 
 # Home (index.html, es/index.html)
 
-Mode: Persuade. Audience: recruiters first (phone, from LinkedIn), technical leads second (desktop), freelance clients alongside them since Dec 2026. Job: in one screen know who Antonio is (Freelance DevOps Engineer, Málaga, available for new projects), see what he offers and where he has done it, and get the CV or start a project. No figures on the page: measured results live only in the CV PDFs. Proof is three CV-backed examples in "How I work". Bilingual `/` and `/es/`, one language per page (no bilingual sub-labels), job titles in English in both. History (Freelance, Employment, Education) is generated from `cv/cv.yaml` by `cv/build.py`, which also renders the PDFs and assembles the site in GitHub Actions. Projects/Writing: room in the structure, hidden until real content exists.
+Mode: Persuade. Audience (decided Dec 2026): freelance clients first, technical leads second (often on the client side, desktop), recruiters third (phone, from LinkedIn). The site speaks freelance only. Job: in one screen know who Antonio is (Freelance DevOps Engineer, Málaga, available for new projects), see what he offers and where he has done it, and get the CV or start a project. No figures on the page: measured results live only in the CV PDFs. Proof is three CV-backed examples in "How I work". Bilingual `/` and `/es/`, one language per page (no bilingual sub-labels), job titles in English in both. History (Freelance, Employment, Education) is generated from `cv/cv.yaml` by `cv/build.py`, which also renders the PDFs and assembles the site in GitHub Actions. Projects/Writing: room in the structure, hidden until real content exists.
 
 ## Direction contract
 
