@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T20:33:26+00:00",
+  "title": "Design System: aruizdlt.com",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Concourse Grey",
+        "canonical": "#d8dbd5",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242523",
+          "#414340",
+          "#60625e",
+          "#81837f",
+          "#a3a6a1",
+          "#c7cac4",
+          "#edf0ea"
+        ]
+      },
+      "ground-ink": {
+        "role": "neutral",
+        "displayName": "Station Ink",
+        "canonical": "#16181b",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "ground-muted": {
+        "role": "neutral",
+        "displayName": "Wall Notice Grey",
+        "canonical": "#474c47",
+        "tonalRamp": [
+          "#090c09",
+          "#222622",
+          "#3f433f",
+          "#5e635e",
+          "#7f847f",
+          "#a2a6a2",
+          "#c6cac6",
+          "#ecf0ec"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Board Graphite",
+        "canonical": "#16181b",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "flap": {
+        "role": "neutral",
+        "displayName": "Flap Graphite",
+        "canonical": "#25282c",
+        "tonalRamp": [
+          "#090b0e",
+          "#222529",
+          "#3f4246",
+          "#5f6165",
+          "#808286",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#edeff1"
+        ]
+      },
+      "flap-split": {
+        "role": "neutral",
+        "displayName": "Split Black",
+        "canonical": "#0b0c0d",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "board-ink": {
+        "role": "neutral",
+        "displayName": "Flap White",
+        "canonical": "#f3f3ee",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#82827f",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefea"
+        ]
+      },
+      "board-muted": {
+        "role": "neutral",
+        "displayName": "Board Grey",
+        "canonical": "#a8ada6",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232622",
+          "#40433f",
+          "#5f625d",
+          "#80847e",
+          "#a2a7a0",
+          "#c6cbc4",
+          "#ecf0ea"
+        ]
+      },
+      "board-rule": {
+        "role": "neutral",
+        "displayName": "Board Rule",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Platform Yellow",
+        "canonical": "#f2c12e",
+        "tonalRamp": [
+          "#372000",
+          "#593d00",
+          "#7d5c00",
+          "#a37c00",
+          "#ca9f0a",
+          "#f2c12e",
+          "#f8d55c",
+          "#fdeeb0"
+        ]
+      },
+      "signal-ink": {
+        "role": "neutral",
+        "displayName": "Signal Ink",
+        "canonical": "#16181b",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the station sign only."
+      },
+      "flap-code": {
+        "displayName": "Flap Code",
+        "purpose": "Service codes in signal yellow, one character per flap cell."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Concourse section titles."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one statement opening the notice."
+      },
+      "board-row": {
+        "displayName": "Board Row",
+        "purpose": "Board service cells, balanced; the timetable prints the same voice smaller."
+      },
+      "board-detail": {
+        "displayName": "Board Detail",
+        "purpose": "Tools (500 Board Grey) and Proven at (600 Flap White) columns."
+      },
+      "group": {
+        "displayName": "Group",
+        "purpose": "Timetable Group headings: Freelance, Employment."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Board bar titles, with the Spanish half in 500 Board Grey."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column heads and the clock."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "The footer and the status tag."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose only, Public Sans. Link hover thickens the ink underline to 4px; yellow underline only on the board and close."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one curve: flap-in and ticket colour transitions."
+      },
+      {
+        "name": "ticket-color",
+        "value": "160ms",
+        "purpose": "Ticket background, text and border transitions."
+      },
+      {
+        "name": "flap-in",
+        "value": "520ms; perspective(600px) rotateX(-88deg) + brightness(0.5) to none; transform-origin 50% 0",
+        "purpose": "Language-switch arrival only: role line, status tag, board title, heads, cells, code flaps and tickets flip down from the top edge."
+      },
+      {
+        "name": "flap-in-stagger",
+        "value": "70ms per row (--i) + 40ms per column (--j)",
+        "purpose": "Row-then-column cascade of the flip-in."
+      },
+      {
+        "name": "flap-tick",
+        "value": "70ms linear; scaleY(0.82) to none",
+        "purpose": "Each step while service codes settle."
+      },
+      {
+        "name": "settle-step",
+        "value": "45ms per digit step (from 0); 22ms per letter step (from A); 90ms per code group; 30ms per cell",
+        "purpose": "Service-code cells step through their set and stop on their character on load."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "No settle, no flip-in; codes split into flaps showing final characters. All CSS animation is inside no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "cards",
+        "value": "760px"
+      },
+      {
+        "name": "narrow",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Ticket",
+      "kind": "button",
+      "refersTo": "ticket-primary",
+      "description": "The one yellow action per ticket row: Download CV.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-ticket ds-ticket--primary\" href=\"#\"><svg class=\"ds-ticket__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12m0 0-5-5m5 5 5-5M4 20h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg><span>Download CV <span class=\"ds-ticket__meta\">PDF</span></span></a></div>",
+      "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-ticket { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; border: 3px solid var(--board-ink, #f3f3ee); background: transparent; color: var(--board-ink, #f3f3ee); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ticket:hover { background: var(--board-ink, #f3f3ee); color: var(--board, #16181b); } .ds-ticket:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-ticket:active { background: var(--board-muted, #a8ada6); border-color: var(--board-muted, #a8ada6); color: var(--board, #16181b); } .ds-ticket--primary { background: var(--signal, #f2c12e); border-color: var(--signal, #f2c12e); color: var(--signal-ink, #16181b); } .ds-ticket--primary:hover { background: var(--board-ink, #f3f3ee); border-color: var(--board-ink, #f3f3ee); color: var(--signal-ink, #16181b); } .ds-ticket__icon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; } .ds-ticket__meta { font-weight: 500; margin-left: 0.25em; }"
+    },
+    {
+      "name": "Secondary Ticket",
+      "kind": "button",
+      "refersTo": "ticket",
+      "description": "Outlined flap-white ticket for email, LinkedIn, GitHub; inverts on hover.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-ticket\" href=\"#\">mail@aruizdlt.com</a><a class=\"ds-ticket\" href=\"#\">LinkedIn</a></div>",
+      "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-ticket { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; border: 3px solid var(--board-ink, #f3f3ee); background: transparent; color: var(--board-ink, #f3f3ee); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ticket:hover { background: var(--board-ink, #f3f3ee); color: var(--board, #16181b); } .ds-ticket:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-ticket:active { background: var(--board-muted, #a8ada6); border-color: var(--board-muted, #a8ada6); color: var(--board, #16181b); }"
+    },
+    {
+      "name": "Service Code Flaps",
+      "kind": "custom",
+      "refersTo": "flap-cell",
+      "description": "Signature: a service code split into yellow flap cells, like a flight number.",
+      "html": "<div class=\"ds-stage\"><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"ds-flap\">K</span><span class=\"ds-flap\">8</span><span class=\"ds-flap\">S</span></span></div>",
+      "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-flaps { display: inline-flex; gap: 3px; color: var(--signal, #f2c12e); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2.25rem; line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-flap { display: inline-block; min-width: 0.72em; padding: 0.25rem 0.06em; text-align: center; background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); }"
+    },
+    {
+      "name": "Board",
+      "kind": "card",
+      "refersTo": "board",
+      "description": "The departures board: bilingual bar, clock, yellow column heads, one service row.",
+      "html": "<section class=\"ds-board\"><div class=\"ds-board__bar\"><h2 class=\"ds-board__title\">Services <span class=\"ds-board__alt\">Servicios</span></h2><p class=\"ds-board__clock\">Málaga <time>21:12</time></p></div><table class=\"ds-rows\"><thead><tr><th>Code <span>Código</span></th><th>Service <span>Servicio</span></th><th>Tools <span>Herramientas</span></th><th>Proven at <span>Experiencia en</span></th></tr></thead><tbody><tr><td><span class=\"ds-flaps\"><span class=\"ds-flap\">C</span><span class=\"ds-flap\">I</span></span></td><td class=\"ds-service\">CI/CD pipelines from scratch</td><td class=\"ds-detail ds-tools\">Jenkins · GitHub Actions</td><td class=\"ds-detail\">Arelance – Indra · Devoteam</td></tr></tbody></table></section>",
+      "css": ".ds-board { background: var(--board, #16181b); color: var(--board-ink, #f3f3ee); padding: 1.5rem 2rem 2rem; } .ds-board__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; } .ds-board__title { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.75rem; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; } .ds-board__alt { margin-left: 0.4em; font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-board__clock { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--board-muted, #a8ada6); font-variant-numeric: tabular-nums; } .ds-board__clock time { color: var(--board-ink, #f3f3ee); margin-left: 0.3em; } .ds-rows { width: 100%; border-collapse: collapse; } .ds-rows th { text-align: left; vertical-align: bottom; padding: 0 1rem 0.75rem 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal, #f2c12e); } .ds-rows th span { display: block; font-weight: 500; font-size: 1rem; color: var(--board-muted, #a8ada6); } .ds-rows td { vertical-align: middle; padding: 1rem 1rem 1rem 0; border-top: 2px solid var(--board-rule, #000); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.875rem; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; } .ds-service { text-wrap: balance; } .ds-detail { font-size: 1.5rem; } .ds-tools { font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-flaps { display: inline-flex; gap: 3px; color: var(--signal, #f2c12e); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-flap { display: inline-block; min-width: 0.72em; padding: 0.25rem 0.06em; text-align: center; background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "refersTo": "lang-option",
+      "description": "Two square outlined options on the station sign; current filled ink, others go yellow on hover.",
+      "html": "<div class=\"ds-sign\"><nav class=\"ds-lang\" aria-label=\"Language\"><a class=\"ds-lang__opt\" href=\"#\" aria-current=\"page\">EN</a><a class=\"ds-lang__opt\" href=\"#\">ES</a></nav></div>",
+      "css": ".ds-sign { background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 1.5rem; border-bottom: 10px solid var(--signal, #f2c12e); } .ds-lang { display: flex; } .ds-lang__opt { display: grid; place-items: center; min-width: 3rem; min-height: 2.75rem; padding-inline: 0.75rem; border: 2px solid var(--ground-ink, #16181b); color: var(--ground-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.06em; text-decoration: none; } .ds-lang__opt + .ds-lang__opt { border-left: 0; } .ds-lang__opt[aria-current=\"page\"] { background: var(--ground-ink, #16181b); color: var(--board-ink, #f3f3ee); } .ds-lang__opt:not([aria-current]):hover { background: var(--signal, #f2c12e); } .ds-lang__opt:focus-visible { outline: 3px solid var(--ground-ink, #16181b); outline-offset: 3px; } .ds-lang__opt:not([aria-current]):active { background: var(--ground-ink, #16181b); color: var(--board-ink, #f3f3ee); }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "status-tag",
+      "description": "A live state on the sign: solid yellow fill, ink text, square.",
+      "html": "<div class=\"ds-ground\"><p class=\"ds-status\">Available for new projects</p></div>",
+      "css": ".ds-ground { background: var(--ground, #d8dbd5); padding: 1.5rem; } .ds-status { display: inline-block; margin: 0; padding: 0.25rem 0.75rem; background: var(--signal, #f2c12e); color: var(--signal-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.125rem; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Timetable",
+      "kind": "custom",
+      "refersTo": "when-flap",
+      "description": "The board's grammar printed on the concourse: group heading, ink rules, period in a dark flap.",
+      "html": "<div class=\"ds-wall\"><h3 class=\"ds-group\">Freelance</h3><table class=\"ds-tt\"><thead><tr><th>Period</th><th>Role</th><th>Client</th></tr></thead><tbody><tr><td><span class=\"ds-when\">Apr 2026 – now</span></td><td>DevOps Architect</td><td class=\"ds-muted\">El Corte Inglés</td></tr></tbody></table></div>",
+      "css": ".ds-wall { background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 1.5rem; } .ds-tt { width: 100%; border-collapse: collapse; } .ds-tt th { text-align: left; padding: 0 1rem 0.75rem 0; border-bottom: 3px solid var(--ground-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-tt td { padding: 1rem 1rem 1rem 0; border-bottom: 2px solid var(--ground-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.75rem; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; } .ds-muted { color: var(--ground-muted, #474c47); } .ds-when { display: inline-block; padding: 0.375rem 0.5rem; color: var(--board-ink, #f3f3ee); background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-group { margin: 0 0 1rem; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "description": "Concourse prose block: headline, condensed lede, Public Sans paragraph with an ink link.",
+      "html": "<section class=\"ds-notice\"><h2 class=\"ds-notice__title\">How I work</h2><div><p class=\"ds-lede\">I treat repetitive manual work as something to automate away.</p><p class=\"ds-prose\">Every role, tool and figure is in the CV. <a href=\"#\">Read it in Spanish</a>.</p></div></section>",
+      "css": ".ds-notice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 2rem; } .ds-notice__title { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 3rem; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; } .ds-lede { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.1; text-transform: uppercase; text-wrap: balance; } .ds-prose { margin: 1rem 0 0; max-width: 64ch; font-family: var(--text, \"Public Sans\", system-ui, sans-serif); font-size: 1.0625rem; line-height: 1.6; color: var(--ground-muted, #474c47); } .ds-prose a { color: var(--ground-ink, #16181b); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-prose a:hover { text-decoration-thickness: 4px; } .ds-prose a:focus-visible { outline: 3px solid var(--ground-ink, #16181b); outline-offset: 3px; } .ds-prose a:active { background: var(--signal, #f2c12e); }"
+    },
+    {
+      "name": "Contact Close",
+      "kind": "card",
+      "description": "A second board under a yellow platform edge, carrying the email at display scale.",
+      "html": "<section class=\"ds-close\"><p class=\"ds-close__title\">Contact <span>Contacto</span></p><a class=\"ds-close__mail\" href=\"#\">mail@aruizdlt.com</a></section>",
+      "css": ".ds-close { background: var(--board, #16181b); color: var(--board-ink, #f3f3ee); border-top: 10px solid var(--signal, #f2c12e); padding: 1.5rem 2rem 2.5rem; } .ds-close__title { margin: 0 0 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--board-rule, #000); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.75rem; letter-spacing: 0.05em; text-transform: uppercase; } .ds-close__title span { margin-left: 0.4em; font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-close__mail { font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 4rem; line-height: 1; text-transform: uppercase; text-decoration: none; color: var(--board-ink, #f3f3ee); overflow-wrap: anywhere; } .ds-close__mail:hover { color: var(--signal, #f2c12e); } .ds-close__mail:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-close__mail:active { color: var(--board-muted, #a8ada6); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departures Board",
+    "overview": "The site is a Spanish station departures board standing on a daylit concourse. Every freelance service is a departure posted on a flat graphite board, its code in split-flap cells; every action is a ticket you take from the board's foot. Outside the board, the concourse wall carries the station sign, a short printed notice, and the service history, freelance and employment, as timetables printed in the board's grammar. The visitor reads the sign, scans the board, takes a ticket.\n\nThe material is flat and literal: grey ground, graphite board, darker flap cells cut through the middle by a black split line, flap-white condensed lettering, and one platform-edge yellow that marks only what acts or changes. Depth comes from cells set into the board, never from light. Motion belongs to the board alone: service codes settle like real flaps, and a language switch flips the destination board in row by row.\n\nThe world rejects the dev-portfolio default of hero-plus-stats, the terminal costume, and the purple-gradient card template it replaced.",
+    "keyCharacteristics": [
+      "Two surfaces only: the grey concourse ground and the graphite board.",
+      "Condensed uppercase station lettering for everything posted; a plain humanist sans only for prose.",
+      "One signal yellow, rationed to service codes, column heads, the status tag, the primary ticket, platform edges and focus on dark.",
+      "Square everything: no radius, no shadow, no glow.",
+      "Spacing counted in flap units (0.5rem).",
+      "Tabular figures wherever a number, code or date appears."
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Signal Rule",
+        "body": "Yellow marks only what acts or changes: service-code flaps, the board's column heads, the status tag, the primary ticket, platform edges, focus on dark, selection. Never use it for prose, secondary ticket outlines, row rules or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Platform-Edge Rule",
+        "body": "On the grey ground yellow is a band or a fill, never text or a thin line: it measures 1.21:1 against Concourse Grey. On the concourse it appears only as the sign's 10px platform edge, the contact close's top edge, and solid fills carrying Signal Ink (status tag, skip link, language hover, selection). Link hover on the concourse is a thicker ink underline (4px), never a yellow one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "The station posts in Barlow Condensed uppercase; the person speaks in Public Sans sentence case. A paragraph of reading is never condensed or uppercase, and a label, cell or button is never Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Periods, the clock and the service-code flaps always set `font-variant-numeric: tabular-nums` so flaps and columns hold their width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flap Unit Rule",
+        "body": "Every margin, padding and gap is a multiple of the 0.5rem flap unit or the gutter; no free pixel values for spacing.",
+        "section": "layout"
+      },
+      {
+        "name": "The Overlap Not Shadow Rule",
+        "body": "If something needs to read as raised or set in, make it a flap cell on the board; never a shadow, glow, blur or soft gradient.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Zero radius on every element, including tickets, flaps, focus rings and the favicon.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do post services as board rows (code, service, tools, proven at) and roles as timetable rows (period, role, operator, platform) in their Freelance or Employment group, in Barlow Condensed uppercase.",
+      "Do put codes and periods in flap cells (#25282c on #16181b with the 2px #0b0c0d split) and set them with tabular figures.",
+      "Do make actions tickets: square, 3px outline, 1.5rem Barlow Condensed 700, with at most one yellow primary per row.",
+      "Do give every board and section title its Spanish counterpart, in Board Grey (#a8ada6) on the board.",
+      "Do count spacing in 0.5rem flap units and edge it with the fluid gutter.",
+      "Do keep prose in Public Sans 1.0625rem / 1.6 at 64ch, Wall Notice Grey (#474c47) on the ground.",
+      "Do gate every animation behind `prefers-reduced-motion: no-preference` and keep the page whole without JS."
+    ],
+    "donts": [
+      "Don't use #f2c12e as text, a thin rule or an underline on the #d8dbd5 ground; it is 1.21:1 there. Concourse link hover thickens the ink underline to 4px instead.",
+      "Don't post measured results or percentages on the board; they stay in the CV.",
+      "Don't spend yellow on decoration, secondary tickets, prose links or row rules.",
+      "Don't add `box-shadow`, glow, blur or soft gradient fills; the only gradient in the system is the flap's hard 2px split.",
+      "Don't round any corner.",
+      "Don't introduce a third surface colour or a second accent.",
+      "Don't set prose in Barlow Condensed or uppercase, or labels and buttons in Public Sans.",
+      "Don't animate anything outside the board's settle and the language flip-in.",
+      "Don't fall back to the replaced template's moves: hero-plus-stats, terminal styling, gradient cards, avatar rings."
+    ]
+  }
+}

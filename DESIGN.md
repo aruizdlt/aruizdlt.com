@@ -1,0 +1,298 @@
+---
+name: aruizdlt.com
+description: Antonio Ruiz de la Torre, DevOps Engineer, posted as a Spanish station departures board.
+colors:
+  ground: "#d8dbd5"
+  ground-ink: "#16181b"
+  ground-muted: "#474c47"
+  board: "#16181b"
+  flap: "#25282c"
+  flap-split: "#0b0c0d"
+  board-ink: "#f3f3ee"
+  board-muted: "#a8ada6"
+  board-rule: "#000000"
+  signal: "#f2c12e"
+  signal-ink: "#16181b"
+typography:
+  display:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.75rem, 7.2vw, 6rem)"
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: "-0.01em"
+  flap-code:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.5rem, 2.3vw, 2.25rem)"
+    fontWeight: 700
+    lineHeight: 1
+    fontFeature: "tnum"
+  headline:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 3rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.01em"
+  lede:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+  board-row:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.25rem, 2vw, 1.875rem)"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "0.01em"
+  board-detail:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.125rem, 1.6vw, 1.5rem)"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "0.01em"
+  group:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.5rem, 2.4vw, 2rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.03em"
+  title:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.05em"
+  label:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "0.06em"
+  label-small:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 500
+    letterSpacing: "0.05em"
+  body:
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.6
+spacing:
+  u: "0.5rem"
+  2u: "1rem"
+  3u: "1.5rem"
+  4u: "2rem"
+  5u: "2.5rem"
+  12u: "6rem"
+  gutter: "clamp(1rem, 4.5vw, 4rem)"
+  measure: "64ch"
+components:
+  ticket:
+    backgroundColor: "transparent"
+    textColor: "{colors.board-ink}"
+    typography: "Barlow Condensed 700 1.5rem, 0.04em, uppercase"
+    padding: "0.5rem 1.5rem"
+    height: "3.5rem"
+  ticket-hover:
+    backgroundColor: "{colors.board-ink}"
+    textColor: "{colors.board}"
+  ticket-primary:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+    padding: "0.5rem 1.5rem"
+    height: "3.5rem"
+  ticket-primary-hover:
+    backgroundColor: "{colors.board-ink}"
+    textColor: "{colors.signal-ink}"
+  flap-cell:
+    backgroundColor: "{colors.flap}"
+    textColor: "{colors.signal}"
+    typography: "{typography.flap-code}"
+    padding: "0.25rem 0.06em"
+    width: "0.72em"
+  when-flap:
+    backgroundColor: "{colors.flap}"
+    textColor: "{colors.board-ink}"
+    padding: "0.375rem 0.5rem"
+  status-tag:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+    padding: "0.25rem 0.75rem"
+  board:
+    backgroundColor: "{colors.board}"
+    textColor: "{colors.board-ink}"
+    padding: "1.5rem 2rem 2rem"
+  lang-option:
+    backgroundColor: "transparent"
+    textColor: "{colors.ground-ink}"
+    padding: "0 0.75rem"
+    height: "2.75rem"
+    width: "3rem"
+  lang-option-current:
+    backgroundColor: "{colors.ground-ink}"
+    textColor: "{colors.board-ink}"
+  lang-option-hover:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.ground-ink}"
+---
+
+# Design System: aruizdlt.com
+
+## Overview
+
+**Creative North Star: "The Departures Board"**
+
+The site is a Spanish station departures board standing on a daylit concourse. Every freelance service is a departure posted on a flat graphite board, its code in split-flap cells; every action is a ticket you take from the board's foot. Outside the board, the concourse wall carries the station sign, a short printed notice, and the service history, freelance and employment, as timetables printed in the board's grammar. The visitor reads the sign, scans the board, takes a ticket.
+
+The material is flat and literal: grey ground, graphite board, darker flap cells cut through the middle by a black split line, flap-white condensed lettering, and one platform-edge yellow that marks only what acts or changes. Depth comes from cells set into the board, never from light. Motion belongs to the board alone: service codes settle like real flaps, and a language switch flips the destination board in row by row.
+
+The world rejects the dev-portfolio default of hero-plus-stats, the terminal costume, and the purple-gradient card template it replaced.
+
+**Key Characteristics:**
+- Two surfaces only: the grey concourse ground and the graphite board.
+- Condensed uppercase station lettering for everything posted; a plain humanist sans only for prose.
+- One signal yellow, rationed to service codes, column heads, the status tag, the primary ticket, platform edges and focus on dark.
+- Square everything: no radius, no shadow, no glow.
+- Spacing counted in flap units (0.5rem).
+- Tabular figures wherever a number, code or date appears.
+
+## Colors
+
+A cool, almost colourless station palette (greys with a faint green-grey cast) broken by one saturated platform yellow.
+
+### Primary
+- **Platform Yellow** (#f2c12e): the signal. Service-code flaps, board column heads, the status tag fill, the primary ticket fill, the sign's platform-edge band and the contact close's top edge, text selection, the skip link, the language option hover fill, focus rings on the board.
+
+### Neutral
+- **Concourse Grey** (#d8dbd5): the page ground.
+- **Station Ink** (#16181b): text and rules on the concourse, the current language option fill, focus rings on the ground. Same value as the board, so ink and board read as one material.
+- **Wall Notice Grey** (#474c47): prose paragraphs and secondary timetable columns on the concourse (6.3:1 on ground).
+- **Board Graphite** (#16181b): the board and the contact close.
+- **Flap Graphite** (#25282c): flap cells set into the board, and the period flaps in the timetable.
+- **Split Black** (#0b0c0d): the 2px split across the middle of every flap.
+- **Flap White** (#f3f3ee): primary text on the board, ticket outlines.
+- **Board Grey** (#a8ada6): secondary text on the board: the Spanish half of titles, column-head translations, clock label, the tools column, the "proven at" line on phones (7.8:1 on board).
+- **Board Rule** (#000000): 2px rules between board rows and above the tickets.
+- **Signal Ink** (#16181b): text on a yellow fill.
+
+### Named Rules
+**The Rationed Signal Rule.** Yellow marks only what acts or changes: service-code flaps, the board's column heads, the status tag, the primary ticket, platform edges, focus on dark, selection. Never use it for prose, secondary ticket outlines, row rules or decoration.
+
+**The Platform-Edge Rule.** On the grey ground yellow is a band or a fill, never text or a thin line: it measures 1.21:1 against Concourse Grey. On the concourse it appears only as the sign's 10px platform edge, the contact close's top edge, and solid fills carrying Signal Ink (status tag, skip link, language hover, selection). Link hover on the concourse is a thicker ink underline (4px), never a yellow one.
+
+## Typography
+
+**Display Font:** Barlow Condensed (500, 600, 700; self-hosted, latin and latin-ext subsets), fallback Arial Narrow. The station's lettering: every sign, board cell, ticket, table and label, always uppercase.
+**Body Font:** Public Sans (variable 100 to 900, self-hosted), fallback system-ui. Used only for running prose: the notice paragraphs and the close's location line.
+
+### Hierarchy
+- **Display** (700, clamp(2.75rem, 7.2vw, 6rem), line-height 0.9, -0.01em): the name on the station sign only. 2.5rem below 360px.
+- **Close Mail** (700, clamp(2.25rem, 6.5vw, 5.5rem), line-height 1): the email address in the contact close, the page's second display moment.
+- **Flap Code** (700, clamp(1.5rem, 2.3vw, 2.25rem), line-height 1, uppercase, tabular): service codes in signal yellow, one character per flap cell. 1.125rem on phones.
+- **Headline** (700, clamp(2rem, 4vw, 3rem), line-height 1, 0.01em): concourse section titles ("How I work", "Service history").
+- **Lede** (600, clamp(1.75rem, 3vw, 2.5rem), line-height 1.1, balanced): the one statement opening the notice.
+- **Board Row** (600, clamp(1.25rem, 2vw, 1.875rem), line-height 1.05, 0.01em): board cells, 1.25rem on phones; the service cell wraps balanced.
+- **Board Detail** (clamp(1.125rem, 1.6vw, 1.5rem)): the Tools column (500, Board Grey) and the Proven at column (600, Flap White); 1rem on phones.
+- **Group** (700, clamp(1.5rem, 2.4vw, 2rem), line-height 1, 0.03em): Timetable Group headings. The timetable prints the same voice smaller (clamp(1.25rem, 1.9vw, 1.75rem)).
+- **Title** (700, 1.75rem, 0.05em): board bar titles, with the Spanish half in 500 Board Grey.
+- **Ticket** (700, 1.5rem, 0.04em): ticket labels; 1.25rem on phones.
+- **Label** (600, 1.375rem, 0.06em): column heads and the clock; translations beneath in 500 at 1rem. The sign's role line uses 600 at clamp(1.25rem, 2.2vw, 1.875rem), 0.04em.
+- **Label Small** (600 to 700, 1.125rem, 0.06em): the footer and the status tag (700, 0.9375rem on phones).
+- **Body** (Public Sans 400, 1.0625rem, line-height 1.6, max 64ch, pretty wrapping): prose. Links in prose are 600, Station Ink, 2px underline offset 0.2em; on hover the underline thickens to 4px and keeps its colour. Only links on the board and the contact close turn their hover underline Platform Yellow.
+
+### Named Rules
+**The Two Voices Rule.** The station posts in Barlow Condensed uppercase; the person speaks in Public Sans sentence case. A paragraph of reading is never condensed or uppercase, and a label, cell or button is never Public Sans.
+
+**The Tabular Figures Rule.** Periods, the clock and the service-code flaps always set `font-variant-numeric: tabular-nums` so flaps and columns hold their width.
+
+## Layout
+
+Single column, full width, edge padding by one fluid gutter (clamp(1rem, 4.5vw, 4rem)). The board and the contact close are inset blocks within the gutter on desktop and go full bleed on phones. The notice is a 1fr / 2fr grid (title left, body right, 4u gap) that stacks on phones with a 2u gap; prose holds a 64ch measure.
+
+Spacing counts in flap units of 0.5rem, written as `calc(var(--u) * n)`. Observed steps: 0.5u, 0.75u, 1u, 1.25u, 1.5u, 2u, 2.5u, 3u, 3.5u, 4u, 5u, 6u, 8u, 10u, 12u. Concourse sections are separated by 12u (8u on phones); the board sits 5u below the sign.
+
+Tables use `table-layout: fixed` with set column widths: board 13 / 37 / 20 / 30 percent, timetable 24 / 34 / 24 / 18 percent.
+
+Breakpoints: at 760px rows become flap cards (column heads move to screen readers; board rows regrid as the code beside service over "proven at" (6rem code column, tools hidden, "Proven at" label printed inline from `data-label`); timetable rows regrid as period and platform over role and operator), tickets become a two-column grid with the primary spanning both, and secondary ticket labels shorten (email address becomes "Email"). At 360px the display name drops to 2.5rem.
+
+**The Flap Unit Rule.** Every margin, padding and gap is a multiple of the 0.5rem flap unit or the gutter; no free pixel values for spacing.
+
+## Elevation & Depth
+
+Flat. No `box-shadow` anywhere. Depth is made by overlap: a Flap Graphite cell set into Board Graphite, cut through the middle by a hard-stopped 2px Split Black line (`linear-gradient(to bottom, transparent calc(50% - 1px), #0b0c0d calc(50% - 1px), #0b0c0d calc(50% + 1px), transparent calc(50% + 1px))` over the flap colour). The only darkening is transient: the flap-in animation starts at `brightness(0.5)` and returns to none.
+
+**Shadow Vocabulary:** none.
+
+**The Overlap Not Shadow Rule.** If something needs to read as raised or set in, make it a flap cell on the board; never a shadow, glow, blur or soft gradient.
+
+## Shapes
+
+Square corners everywhere (no `border-radius` in the system). Borders are a small fixed set: 2px for rules between rows, language options and the timetable rows; 3px for ticket outlines and the timetable's head rule; 1.25u (10px) for platform edges (the sign's bottom edge and the contact close's top edge). Flap cells sit 3px apart. The language switch is two outlined boxes sharing one border.
+
+**The Square Corner Rule.** Zero radius on every element, including tickets, flaps, focus rings and the favicon.
+
+## Components
+
+### Station Sign
+The header, standing on the concourse. Display name over the role line ("Freelance DevOps Engineer · Málaga, Spain") and the **Status Tag**, language switch at the right, closed by a 10px Platform Yellow edge. Padding 5u top, 3.5u bottom (3u and 2.5u on phones).
+
+### Status Tag
+A live state on the sign ("Available for new projects" / "Disponible para nuevos proyectos"): a solid Platform Yellow fill with Signal Ink text, Label 700 1.125rem (0.9375rem on phones), padding 0.5u 1.5u, square. Allowed on the concourse because it is a fill, never yellow text. Flips with the sign on language switch.
+
+### Language Switch
+Two square outlined options (2px Station Ink, min 3rem by 2.75rem, Label 700 1.25rem). Current page: filled Station Ink with Flap White text. Others: yellow fill on hover. Focus ring stays Station Ink on the sign.
+
+### Board
+Board Graphite block, padding 3u 4u 4u. Opens with the **Board Bar**: a bilingual Title (English, then Spanish in Board Grey) and, when JS runs, a Málaga clock (Label, Board Grey with the time in Flap White). Then the **Board Rows**: bilingual column heads in Platform Yellow with Spanish translations beneath in Board Grey, 2px black rules between rows. Since Dec 2026 the board lists five **freelance services** (CI, K8S, CLOUD, IAC, API; rows padded 1.5u, 1u on phones, so the primary ticket stays in the first viewport), not measured results: columns Code / Service / Tools / Proven at. The service is in the Board Row voice; tools sit smaller in Board Grey 500; "proven at" names the employers from the CV where that work was done. On phones the tools are hidden and "proven at" carries its label inline. The board shows no figures: measured results live only in the CV.
+
+### Service Code Flaps (signature)
+Each service opens with a short code ("CI", "K8S", "CLOUD", "IAC"), like a flight number: every character in its own flap cell (min 0.72em wide, 3px apart, 2px on phones) in Platform Yellow, uppercase. The codes are aria-hidden; the service name carries the meaning. Without JS the whole code sits in one flap. On load each cell steps forward through its set (digits from 0, letters from A) and stops on its character.
+
+### Tickets
+The actions. Inline-flex, min height 3.5rem (3rem on phones), padding 1u 3u, Ticket type, square.
+- **Secondary ticket:** transparent with a 3px Flap White outline and Flap White text; hover inverts to Flap White fill with Board Graphite text.
+- **Primary ticket:** Platform Yellow fill and border, Signal Ink text, with a 1.5rem stroked download arrow (2.5 stroke, square caps) and a 500-weight "PDF" meta label; hover turns Flap White.
+- Colour transitions 160ms on the out-expo curve. Focus: 3px yellow outline offset 3px. One primary ticket per ticket row. Ticket rows sit under a 2px black rule.
+
+### Timetable
+The board's grammar printed on the concourse wall (`rows--light`). Station Ink column heads over a 3px rule, rows separated by 2px Station Ink rules, operator and platform in Wall Notice Grey. Periods sit in **When Flaps**: dark flap cells with Flap White text, the board's material carried onto the wall. The history is split into groups under the section title, each a **Timetable Group** heading (Display 700, clamp 1.5–2rem, uppercase, 6u above, 2u below) over its own table: Freelance (columns Period / Role / Client / Platform) first, then Employment (Period / Role / Employer / Platform).
+
+### Notice
+Concourse section: Headline left, Lede and Public Sans paragraphs right at 64ch.
+
+### Contact Close
+A second board: Board Graphite under a 10px yellow top edge, a Board Bar with a 2px rule, the email at Close Mail scale (turns yellow on hover), a ticket row, and the location line in Public Sans Board Grey.
+
+### Footer
+Domain and the alternate-language link in Label Small 600, on the ground.
+
+### Focus and keyboard
+`:focus-visible` is a 3px solid outline offset 3px: Station Ink on the concourse, Platform Yellow on the board and close. A yellow skip link drops in from the top on focus.
+
+### Motion grammar
+Motion belongs to the board and is never decorative.
+- **Settle:** on load, each service-code cell steps forward through its set and stops on its character: digits from 0 in 45ms steps, letters from A in 22ms steps, symbols already in place (groups staggered 90ms, cells 30ms), each step a 70ms flap tick (scaleY 0.82 to 1).
+- **Flip-in:** only when arriving by the language switch, the destination's role line, status tag, board title, column heads, cells, code flaps and tickets flip down from the top edge (perspective 600px, rotateX -88deg to 0, brightness 0.5 to 1, 520ms out-expo), staggered 70ms per row and 40ms per column.
+- **Reduced motion:** all animation sits inside `prefers-reduced-motion: no-preference`; with reduce, codes are split into flaps but show their final characters at once and no flip runs. The page is complete without JS.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** post services as board rows (code, service, tools, proven at) and roles as timetable rows (period, role, operator, platform) in their Freelance or Employment group, in Barlow Condensed uppercase.
+- **Do** put codes and periods in flap cells (#25282c on #16181b with the 2px #0b0c0d split) and set them with tabular figures.
+- **Do** make actions tickets: square, 3px outline, 1.5rem Barlow Condensed 700, with at most one yellow primary per row.
+- **Do** give every board and section title its Spanish counterpart, in Board Grey (#a8ada6) on the board.
+- **Do** count spacing in 0.5rem flap units and edge it with the fluid gutter.
+- **Do** keep prose in Public Sans 1.0625rem / 1.6 at 64ch, Wall Notice Grey (#474c47) on the ground.
+- **Do** gate every animation behind `prefers-reduced-motion: no-preference` and keep the page whole without JS.
+
+### Don't:
+- **Don't** use #f2c12e as text, a thin rule or an underline on the #d8dbd5 ground; it is 1.21:1 there. Concourse link hover thickens the ink underline to 4px instead.
+- **Don't** post measured results or percentages on the board; they stay in the CV.
+- **Don't** spend yellow on decoration, secondary tickets, prose links or row rules.
+- **Don't** add `box-shadow`, glow, blur or soft gradient fills; the only gradient in the system is the flap's hard 2px split.
+- **Don't** round any corner.
+- **Don't** introduce a third surface colour or a second accent.
+- **Don't** set prose in Barlow Condensed or uppercase, or labels and buttons in Public Sans.
+- **Don't** animate anything outside the board's settle and the language flip-in.
+- **Don't** fall back to the replaced template's moves: hero-plus-stats, terminal styling, gradient cards, avatar rings.

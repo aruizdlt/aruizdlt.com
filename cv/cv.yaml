@@ -1,0 +1,172 @@
+# Antonio Ruiz de la Torre: CV, single source.
+#
+# This one file produces both PDFs (cv/en.pdf, cv/es.pdf) and the
+# "Service history" lists on aruizdlt.com. Edit it, push, and GitHub
+# Actions publishes everything in a couple of minutes.
+#
+# Rules:
+#   - Facts are written once: dates, companies, tools, links.
+#   - Text that needs translating is written as {en: ..., es: ...}.
+#     A plain value is used for both languages.
+#   - Dates are YYYY-MM. Use `present` for ongoing work.
+#   - type: freelance | employed  -> which list it goes in, on the site and in the PDF.
+#   - location: remote, or a place name.
+
+person:
+  name: Antonio Ruiz de la Torre
+  location: {en: "Málaga, Spain", es: "Málaga, España"}
+  email: mail@aruizdlt.com
+  website: https://aruizdlt.com
+  social_networks:
+    - {network: LinkedIn, username: aruizdlt}
+    - {network: GitHub, username: aruizdlt}
+
+summary:
+  en: >-
+    DevOps Engineer with over 3 years of experience optimizing processes and
+    promoting continuous improvement. I have expertise in GCP, CI/CD,
+    Kubernetes, Bash, Python, and Docker. I have demonstrated my ability to
+    implement efficient pipelines and leverage automation to increase
+    productivity. I have experience orchestrating cloud environments and
+    optimizing deployment processes.
+  es: >-
+    DevOps Engineer con más de 3 años de experiencia optimizando procesos y
+    promoviendo la mejora continua. Tengo habilidades en GCP, CI/CD,
+    Kubernetes, Bash, Python y Docker. He demostrado mi capacidad para
+    implementar pipelines eficientes y aprovechar la automatización para
+    aumentar la productividad. Tengo experiencia en la orquestación de entornos
+    en la nube y la optimización de los procesos de despliegue.
+
+experience:
+  # ---------- freelance ----------
+  - type: freelance
+    company: El Corte Inglés
+    position: {en: DevOps Architect, es: Arquitecto DevOps}
+    location: remote
+    start: 2026-04
+    end: present
+    highlights: []  # TODO: add what you do here, in {en, es}
+
+  - type: freelance
+    company: Alquanto Digital
+    position: Backend Developer
+    location: remote
+    start: 2026-02
+    end: 2026-07
+    highlights: []  # TODO: add highlights (e.g. your AWS work), in {en, es}
+
+  - type: freelance
+    company: {en: Various clients, es: Varios clientes}
+    position: Backend Developer
+    location: remote
+    start: 2025-12
+    end: present
+    highlights:
+      - en: Development of backend applications using Python and Node.js, improving data processing efficiency by 30%.
+        es: Desarrollo de aplicaciones backend utilizando Python y Node.js, mejorando la eficiencia del procesamiento de datos en un 30%.
+      - en: Implementation of SQL and NoSQL databases to optimize data storage and retrieval.
+        es: Implementación de bases de datos SQL y NoSQL para optimizar el almacenamiento y recuperación de datos.
+      - en: Collaboration with frontend teams to integrate RESTful APIs, improving end-user experience.
+        es: Colaboración con equipos frontend para integrar APIs RESTful, mejorando la experiencia del usuario final.
+
+  # ---------- employed ----------
+  - type: employed
+    company: Arelance – Indra
+    position: DevOps Engineer
+    location: remote
+    start: 2025-03
+    end: 2025-08
+    highlights:
+      - en: Development of CI/CD pipelines from scratch using Jenkins, optimizing software delivery by over 95%.
+        es: Desarrollo de pipelines de CI/CD desde cero utilizando Jenkins, optimizando la entrega de software en más del 95%.
+      - en: Design and implementation of a development environment for testing, improving team efficiency and facilitating software validation before production.
+        es: Diseño e implementación de un entorno de desarrollo para pruebas, mejorando la eficiencia del equipo y facilitando la validación de software antes de la producción.
+      - en: Reduction of deployment times for applications on OpenShift 4 by 10% through the use of Helm.
+        es: Reducción de los tiempos de despliegue de aplicaciones en OpenShift 4 en un 10% gracias al uso de Helm.
+
+  - type: employed
+    company: Solardrone
+    position: DevOps Engineer
+    location: remote
+    start: 2023-07
+    end: 2025-01
+    highlights:
+      - en: Implementation of CI/CD practices to improve software delivery efficiency, reducing errors and delivery times by over 90%.
+        es: Implementación de prácticas CI/CD para mejorar la eficiencia en la entrega de software, reduciendo errores y tiempos de entrega en más de un 90%.
+      - en: Optimization of resources on Google Cloud, reducing operational costs by 15%.
+        es: Optimización de recursos en Google Cloud, reduciendo los costos operativos en un 15%.
+      - en: Creation, deployment and maintenance of APIs using Python and Docker, increasing development speed by 70%.
+        es: Creación, despliegue y mantenimiento de APIs usando Python y Docker, aumentando la velocidad de desarrollo en un 70%.
+      - en: Use of Ansible and Terraform to improve service scalability by 60%.
+        es: Utilización de Ansible y Terraform para mejorar la escalabilidad de los servicios en un 60%.
+
+  - type: employed
+    company: Devoteam
+    position: Oracle DBA / DevOps Engineer
+    location: remote
+    start: 2021-10
+    end: 2022-12
+    highlights:
+      - en: Design and optimization of CI/CD processes in Jenkins, reducing application deployment times by 30%.
+        es: Diseño y optimización de procesos de CI/CD en Jenkins, reduciendo los tiempos de despliegue de aplicaciones en un 30%.
+      - en: Automation of Oracle Database deployment and patching using Ansible, reducing maintenance time by 70%.
+        es: Automatización del despliegue y parcheo de Bases de Datos Oracle utilizando Ansible, reduciendo el tiempo de mantenimiento en un 70%.
+      - en: Configuration and maintenance of Oracle Database backups, ensuring data availability at 99.9%.
+        es: Configuración y mantenimiento de copias de seguridad de Bases de Datos Oracle, garantizando la disponibilidad de datos en el 99,9% de las mismas.
+      - en: Migration of projects to Kubernetes OpenShift 4.
+        es: Migración de proyectos a Kubernetes OpenShift 4.
+
+  - type: employed
+    company: ViewNext
+    position: Junior Backend Developer
+    location: Málaga
+    start: 2018-11
+    end: 2019-08
+    highlights:
+      - en: Design and implementation in JavaScript of BPMN workflow diagrams.
+        es: Diseño e implementación en JavaScript de diagramas de flujo BPMN.
+      - en: Monitoring of Oracle Databases and PL/SQL programming.
+        es: Monitorización Bases de Datos Oracle y programación PL/SQL de las mismas.
+      - en: Correction of Bash processes.
+        es: Corrección de procesos Bash.
+
+education:
+  - institution: {en: University of Málaga, es: Universidad de Málaga}
+    area: {en: Computer Engineering, es: Ingeniería Informática}
+    degree: {en: Bachelor, es: Grado}
+    start: 2014
+    end: 2022
+    location: {en: "Málaga, Spain", es: "Málaga, España"}
+    highlights:
+      - en: Honors in Systems Information for Internet
+        es: Matrículas de Honor en Sistemas de Información para Internet
+      - en: Honors in Project Planning and Risk Analysis
+        es: Matrículas de Honor en Planificación de Proyectos y Análisis de Riesgos
+
+skills:
+  - label: {en: Programming Languages, es: Lenguajes de Programación}
+    details: Python, JavaScript, SQL, Bash, PL/SQL
+  - label: {en: Frameworks and Libraries, es: Frameworks y Librerías}
+    details: Node.js, Django, Express, FastAPI
+  - label: {en: Databases, es: Bases de Datos}
+    details: MySQL, PostgreSQL, MongoDB, Oracle, Firebase
+  - label: {en: DevOps and Tools, es: DevOps y Herramientas}
+    details: Docker, Kubernetes, Git, CI/CD, AWS, GCP, Jenkins, Ansible, Terraform, GitHub Actions
+  - label: {en: Languages, es: Idiomas}
+    details: {en: "Spanish (Native), English (Fluent - B2 APTIS)", es: "Español (Nativo), Inglés (Fluido - B2 APTIS)"}
+
+# PDF look (RenderCV). Shared by both languages.
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 2cm
+    bottom_margin: 2cm
+    left_margin: 2cm
+    right_margin: 2cm
+  colors:
+    name: rgb(0, 79, 144)
+    section_titles: rgb(0, 79, 144)
+    links: rgb(0, 79, 144)
+  typography:
+    font_family: Source Sans 3

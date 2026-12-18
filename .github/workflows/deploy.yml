@@ -1,0 +1,59 @@
+name: Build CV and deploy site
+
+# Every push to main renders both CV PDFs from cv/cv.yaml, regenerates the
+# service history in the pages, and publishes the site to GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the CV's "last updated" date comes from git history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cv/requirements.txt
+
+      - name: Install RenderCV
+        run: pip install -r cv/requirements.txt
+
+      - name: Build CV and site
+        run: python cv/build.py --site _site
+
+      - name: Check the history in the repo is current
+        run: |
+          if ! git diff --quiet -- index.html es/index.html; then
+            echo "::warning::index.html or es/index.html differ from cv/cv.yaml. The deployed site uses the regenerated version; run 'python cv/build.py --no-pdf' locally and commit to keep the repo in sync."
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

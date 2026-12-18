@@ -1,0 +1,2 @@
+rendercv[full]==2.5
+pyyaml>=6
