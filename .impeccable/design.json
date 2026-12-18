@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T10:50:23Z",
+  "generatedAt": "2026-12-18T12:03:42Z",
   "title": "Design System: aruizdlt.com",
   "extensions": {
     "colorMeta": {
@@ -177,7 +177,7 @@
       },
       "flap-code": {
         "displayName": "Flap Code",
-        "purpose": "Service codes in signal yellow, one character per flap cell."
+        "purpose": "Service codes in Flap White, one character per flap cell."
       },
       "headline": {
         "displayName": "Headline",
@@ -270,7 +270,7 @@
       "name": "Primary Ticket",
       "kind": "button",
       "refersTo": "ticket-primary",
-      "description": "Two equal yellow actions per ticket row, without hierarchy: Download CV (download arrow, PDF meta) and Start a project (right arrow, mailto with prefilled subject and body). On the sign they stand on the ground and hover to Station Ink.",
+      "description": "Two equal yellow actions per ticket row, without hierarchy: Download CV (download arrow, PDF meta) and Start a project (right arrow, mailto with prefilled subject and body). On the sign they stand on the ground and hover to Station Ink. The CV primary downloads as Antonio-Ruiz-de-la-Torre-CV-EN.pdf / -ES.pdf.",
       "html": "<div class=\"ds-stage\"><a class=\"ds-ticket ds-ticket--primary\" href=\"#\"><svg class=\"ds-ticket__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12m0 0-5-5m5 5 5-5M4 20h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg><span>Download CV <span class=\"ds-ticket__meta\">PDF</span></span></a><a class=\"ds-ticket ds-ticket--primary\" href=\"#\"><svg class=\"ds-ticket__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h16m0 0-6-6m6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg><span>Start a project</span></a></div>",
       "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-ticket { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; border: 3px solid var(--board-ink, #f3f3ee); background: transparent; color: var(--board-ink, #f3f3ee); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ticket:hover { background: var(--board-ink, #f3f3ee); color: var(--board, #16181b); } .ds-ticket:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-ticket:active { background: var(--board-muted, #a8ada6); border-color: var(--board-muted, #a8ada6); color: var(--board, #16181b); } .ds-ticket--primary { background: var(--signal, #f2c12e); border-color: var(--signal, #f2c12e); color: var(--signal-ink, #16181b); } .ds-ticket--primary:hover { background: var(--board-ink, #f3f3ee); border-color: var(--board-ink, #f3f3ee); color: var(--signal-ink, #16181b); } .ds-ticket__icon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; } .ds-ticket__meta { font-weight: 500; margin-left: 0.25em; }"
     },
@@ -286,23 +286,23 @@
       "name": "Service Code Flaps",
       "kind": "custom",
       "refersTo": "flap-cell",
-      "description": "Signature: a service code split into yellow flap cells, like a flight number.",
+      "description": "Signature: a service code split into flap cells, like a flight number.",
       "html": "<div class=\"ds-stage\"><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"ds-flap\">K</span><span class=\"ds-flap\">8</span><span class=\"ds-flap\">S</span></span></div>",
-      "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-flaps { display: inline-flex; gap: 3px; color: var(--signal, #f2c12e); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2.25rem; line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-flap { display: inline-block; min-width: 0.72em; padding: 0.25rem 0.06em; text-align: center; background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); }"
+      "css": ".ds-stage { background: var(--board, #16181b); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; } .ds-flaps { display: inline-flex; gap: 3px; color: var(--board-ink, #f3f3ee); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2.25rem; line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-flap { display: inline-block; min-width: 0.72em; padding: 0.25rem 0.06em; text-align: center; background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); }"
     },
     {
       "name": "Board",
       "kind": "card",
       "refersTo": "board",
-      "description": "The departures board: bilingual bar, clock, yellow column heads, one service row.",
-      "html": "<section class=\"ds-board\"><div class=\"ds-board__bar\"><h2 class=\"ds-board__title\">Services <span class=\"ds-board__alt\">Servicios</span></h2><p class=\"ds-board__clock\">Málaga <time>21:12</time></p></div><table class=\"ds-rows\"><thead><tr><th>Code <span>Código</span></th><th>Service <span>Servicio</span></th><th>Tools <span>Herramientas</span></th><th>Proven at <span>Experiencia en</span></th></tr></thead><tbody><tr><td><span class=\"ds-flaps\"><span class=\"ds-flap\">C</span><span class=\"ds-flap\">I</span></span></td><td class=\"ds-service\">CI/CD pipelines from scratch</td><td class=\"ds-detail ds-tools\">Jenkins · GitHub Actions</td><td class=\"ds-detail\">Arelance – Indra · Devoteam</td></tr></tbody></table></section>",
-      "css": ".ds-board { background: var(--board, #16181b); color: var(--board-ink, #f3f3ee); padding: 1.5rem 2rem 2rem; } .ds-board__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; } .ds-board__title { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.75rem; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; } .ds-board__alt { margin-left: 0.4em; font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-board__clock { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--board-muted, #a8ada6); font-variant-numeric: tabular-nums; } .ds-board__clock time { color: var(--board-ink, #f3f3ee); margin-left: 0.3em; } .ds-rows { width: 100%; border-collapse: collapse; } .ds-rows th { text-align: left; vertical-align: bottom; padding: 0 1rem 0.75rem 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal, #f2c12e); } .ds-rows th span { display: block; font-weight: 500; font-size: 1rem; color: var(--board-muted, #a8ada6); } .ds-rows td { vertical-align: middle; padding: 1rem 1rem 1rem 0; border-top: 2px solid var(--board-rule, #000); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.875rem; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; } .ds-service { text-wrap: balance; } .ds-detail { font-size: 1.5rem; } .ds-tools { font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-flaps { display: inline-flex; gap: 3px; color: var(--signal, #f2c12e); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-flap { display: inline-block; min-width: 0.72em; padding: 0.25rem 0.06em; text-align: center; background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); }"
+      "description": "The departures board: title bar, clock, grey column heads, one service row.",
+      "html": "<section class=\"ds-board\"><div class=\"ds-board__bar\"><h2 class=\"ds-board__title\">Services</h2><p class=\"ds-board__clock\">Málaga <time>21:12</time></p></div><table class=\"ds-rows\"><thead><tr><th>Code</th><th>Service</th><th>Tools</th><th>Proven at</th></tr></thead><tbody><tr><td><span class=\"ds-flaps\"><span class=\"ds-flap\">C</span><span class=\"ds-flap\">I</span></span></td><td class=\"ds-service\">CI/CD pipelines from scratch</td><td class=\"ds-detail ds-tools\">Jenkins · GitHub Actions</td><td class=\"ds-detail\">Arelance – Indra · Devoteam</td></tr></tbody></table></section>",
+      "css": ".ds-board { background: var(--board, #16181b); color: var(--board-ink, #f3f3ee); padding: 1.5rem 2rem 2rem; } .ds-board__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; } .ds-board__title { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.75rem; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; } .ds-board__clock { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--board-muted, #a8ada6); font-variant-numeric: tabular-nums; } .ds-board__clock time { color: var(--board-ink, #f3f3ee); margin-left: 0.3em; } .ds-rows { width: 100%; border-collapse: collapse; } .ds-rows th { text-align: left; vertical-align: bottom; padding: 0 1rem 0.75rem 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.375rem; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: var(--board-muted, #a8ada6); } .ds-rows td { vertical-align: middle; padding: 1rem 1rem 1rem 0; border-top: 2px solid var(--board-rule, #000); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.875rem; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; } .ds-service { text-wrap: balance; } .ds-detail { font-size: 1.5rem; } .ds-tools { font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-flaps { display: inline-flex; gap: 3px; color: var(--board-ink, #f3f3ee); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-flap { display: inline-block; min-width: 0.72em; padding: 0.25rem 0.06em; text-align: center; background: linear-gradient(to bottom, transparent calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% - 1px), var(--flap-split, #0b0c0d) calc(50% + 1px), transparent calc(50% + 1px)), var(--flap, #25282c); }"
     },
     {
       "name": "Language Switch",
       "kind": "nav",
       "refersTo": "lang-option",
-      "description": "Two square outlined options on the station sign; current filled ink, others go yellow on hover.",
+      "description": "Two square outlined options on the station sign; current filled ink, others go yellow on hover. Switching from below the sign carries the section in view as a hash, so the reader lands at the same place.",
       "html": "<div class=\"ds-sign\"><nav class=\"ds-lang\" aria-label=\"Language\"><a class=\"ds-lang__opt\" href=\"#\" aria-current=\"page\">EN</a><a class=\"ds-lang__opt\" href=\"#\">ES</a></nav></div>",
       "css": ".ds-sign { background: var(--ground, #d8dbd5); color: var(--ground-ink, #16181b); padding: 1.5rem; border-bottom: 10px solid var(--signal, #f2c12e); } .ds-lang { display: flex; } .ds-lang__opt { display: grid; place-items: center; min-width: 3rem; min-height: 2.75rem; padding-inline: 0.75rem; border: 2px solid var(--ground-ink, #16181b); color: var(--ground-ink, #16181b); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.06em; text-decoration: none; } .ds-lang__opt + .ds-lang__opt { border-left: 0; } .ds-lang__opt[aria-current=\"page\"] { background: var(--ground-ink, #16181b); color: var(--board-ink, #f3f3ee); } .ds-lang__opt:not([aria-current]):hover { background: var(--signal, #f2c12e); } .ds-lang__opt:focus-visible { outline: 3px solid var(--ground-ink, #16181b); outline-offset: 3px; } .ds-lang__opt:not([aria-current]):active { background: var(--ground-ink, #16181b); color: var(--board-ink, #f3f3ee); }"
     },
@@ -339,7 +339,7 @@
     {
       "name": "Contact Close",
       "kind": "card",
-      "description": "A second board under a yellow platform edge, carrying the email at display scale.",
+      "description": "A second board under a yellow platform edge, carrying the email at display scale. A secondary Copy email ticket sits beside the address (JS only; fills Flap White and reads Copied for 2.5s, announced politely; selects the address if the clipboard is refused). The same board, centred and bilingual, is the 404 page.",
       "html": "<section class=\"ds-close\"><p class=\"ds-close__title\">Contact <span>Contacto</span></p><a class=\"ds-close__mail\" href=\"#\">mail@aruizdlt.com</a></section>",
       "css": ".ds-close { background: var(--board, #16181b); color: var(--board-ink, #f3f3ee); border-top: 10px solid var(--signal, #f2c12e); padding: 1.5rem 2rem 2.5rem; } .ds-close__title { margin: 0 0 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--board-rule, #000); font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 1.75rem; letter-spacing: 0.05em; text-transform: uppercase; } .ds-close__title span { margin-left: 0.4em; font-weight: 500; color: var(--board-muted, #a8ada6); } .ds-close__mail { font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 4rem; line-height: 1; text-transform: uppercase; text-decoration: none; color: var(--board-ink, #f3f3ee); overflow-wrap: anywhere; } .ds-close__mail:hover { color: var(--signal, #f2c12e); } .ds-close__mail:focus-visible { outline: 3px solid var(--signal, #f2c12e); outline-offset: 3px; } .ds-close__mail:active { color: var(--board-muted, #a8ada6); }"
     }
@@ -350,7 +350,7 @@
     "keyCharacteristics": [
       "Two surfaces only: the grey concourse ground and the graphite board.",
       "Condensed uppercase station lettering for everything posted; a plain humanist sans only for prose.",
-      "One signal yellow, rationed to service codes, column heads, the status tag, the two primary tickets (CV and Project), platform edges and focus on dark.",
+      "One signal yellow, rationed to the status tag, the two primary tickets (CV and Project), platform edges and focus on dark.",
       "Square everything: no radius, no shadow, no glow.",
       "Spacing counted in flap units (0.5rem).",
       "Tabular figures wherever a number, code or date appears."
@@ -358,7 +358,7 @@
     "rules": [
       {
         "name": "The Rationed Signal Rule",
-        "body": "Yellow marks only what acts or changes: service-code flaps, the board's column heads, the status tag, the two primary tickets, platform edges, focus on dark, selection. Never use it for prose, secondary ticket outlines, row rules or decoration.",
+        "body": "Yellow marks only what acts or changes: the status tag, the two primary tickets, platform edges, focus on dark, selection. Never use it for prose, secondary ticket outlines, row rules or decoration.",
         "section": "colors"
       },
       {
