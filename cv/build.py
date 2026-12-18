@@ -18,6 +18,7 @@ import datetime as dt
 import html
 import re
 import shutil
+import unicodedata
 import subprocess
 import sys
 from pathlib import Path
@@ -318,7 +319,9 @@ def history_html(cv, lang):
                 role,
                 org,
             ]
-            out.append('                    <tr role="row">')
+            name = unicodedata.normalize("NFKD", str(t(job["company"], "en")))
+            slug = re.sub(r"[^a-z0-9]+", "-", name.encode("ascii", "ignore").decode().lower()).strip("-")
+            out.append(f'                    <tr role="row" id="{kind[:3]}-{slug}">')
             out += [
                 f'                        <td role="cell" data-label="{h}">{c}</td>'
                 for h, c in zip(heads, cells)

@@ -30,34 +30,36 @@
     }
 
     // ---- copy email: mailto fails silently without a mail app ----
-    var copyBtn = document.querySelector('[data-copy]');
+    // Each [data-copy] button copies its address; the shared status announces it.
     var copyStatus = document.querySelector('[data-copy-status]');
-    if (copyBtn && navigator.clipboard && window.isSecureContext) {
-        var copyLabel = copyBtn.textContent;
-        var copyTimer;
-        copyBtn.hidden = false;
-        copyBtn.addEventListener('click', function () {
-            navigator.clipboard.writeText(copyBtn.dataset.copy).then(function () {
-                copyBtn.textContent = copyBtn.dataset.copied;
-                copyBtn.dataset.state = 'done';
-                if (copyStatus) {
-                    copyStatus.textContent = '';
-                    setTimeout(function () { copyStatus.textContent = copyStatus.dataset.message; }, 50);
-                }
-                clearTimeout(copyTimer);
-                copyTimer = setTimeout(function () {
-                    copyBtn.textContent = copyLabel;
-                    delete copyBtn.dataset.state;
-                }, 2500);
-            }, function () {
-                // clipboard denied: select the address so Ctrl/Cmd+C copies it
-                var mail = document.querySelector('.close__mail');
-                if (!mail || !window.getSelection) return;
-                var range = document.createRange();
-                range.selectNodeContents(mail);
-                var sel = window.getSelection();
-                sel.removeAllRanges();
-                sel.addRange(range);
+    if (navigator.clipboard && window.isSecureContext) {
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+            var label = btn.textContent;
+            var timer;
+            var source = btn.parentNode.querySelector('[data-copy-source]');
+            btn.hidden = false;
+            btn.addEventListener('click', function () {
+                navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+                    btn.textContent = btn.dataset.copied;
+                    btn.dataset.state = 'done';
+                    if (copyStatus) {
+                        copyStatus.textContent = '';
+                        setTimeout(function () { copyStatus.textContent = copyStatus.dataset.message; }, 50);
+                    }
+                    clearTimeout(timer);
+                    timer = setTimeout(function () {
+                        btn.textContent = label;
+                        delete btn.dataset.state;
+                    }, 2500);
+                }, function () {
+                    // clipboard denied: select the address so Ctrl/Cmd+C copies it
+                    if (!source || !window.getSelection) return;
+                    var range = document.createRange();
+                    range.selectNodeContents(source);
+                    var sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                });
             });
         });
     }

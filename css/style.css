@@ -244,6 +244,46 @@ input {
     flex-shrink: 0;
 }
 
+/* the address under the actions: visible, and copyable when mailto has no app */
+.sign__mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--u) calc(var(--u) * 1.5);
+    margin-top: calc(var(--u) * 1.5);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+}
+
+.sign__mail a {
+    color: var(--ground-ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+
+.sign__copy {
+    min-height: 2rem;
+    padding: 0 var(--u);
+    border: 2px solid var(--ground-ink);
+    background: transparent;
+    color: var(--ground-ink);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.sign__copy:hover,
+.sign__copy[data-state="done"] {
+    background: var(--ground-ink);
+    color: var(--board-ink);
+}
+
 /* the side column: language switch over a staff-card portrait */
 .sign__side {
     order: 2;
@@ -857,6 +897,7 @@ input {
     .sign__side .lang__opt { flex: 1; min-width: 0; }
     .sign__role { grid-column: 1; grid-row: 2; justify-self: start; }
     .sign__status,
+    .sign__mail,
     .tickets { grid-column: 1 / -1; justify-self: start; }
     .tickets { justify-self: stretch; }
 
@@ -1038,9 +1079,32 @@ input {
     margin-inline: auto;
 }
 
-.lost__code {
-    margin: calc(var(--u) * 2) 0 0;
-    cursor: default;
+.lost__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--u) * 2) calc(var(--u) * 3);
+    margin-top: calc(var(--u) * 3);
+}
+
+.lost__flaps {
+    font-size: clamp(3rem, 8vw, 5rem);
+}
+
+.lost__sign {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.lost__alt {
+    display: block;
+    margin-top: calc(var(--u) * 0.75);
+    font-weight: 500;
+    color: var(--board-muted);
 }
 
 .lost__langs {
@@ -1059,5 +1123,51 @@ input {
 @media (max-width: 760px) {
     .lost .close {
         width: 100%;
+    }
+}
+
+/* ---------- proven-at names link to their history row ---------- */
+
+.board .op-link {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--board-muted);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+
+.board .op-link:hover {
+    text-decoration-style: solid;
+    text-decoration-color: var(--signal);
+}
+
+.rows--light tr[id] {
+    scroll-margin-top: calc(var(--u) * 12);
+}
+
+.rows--light tr:target {
+    outline: 3px solid var(--ground-ink);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rows--light tr:target td {
+        animation: row-arrive 1800ms var(--ease-out);
+    }
+}
+
+/* the row you jumped to lights up like a platform edge, then settles */
+@keyframes row-arrive {
+    from { background: var(--signal); }
+    to { background: transparent; }
+}
+
+.lost .ticket--mail {
+    text-transform: none;
+}
+
+@media (max-width: 760px) {
+    .lost .close__links li:last-child {
+        grid-column: 1 / -1;
     }
 }
