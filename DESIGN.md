@@ -278,7 +278,7 @@ A second board: Board Graphite under a 10px yellow top edge, a Board Bar with a 
 One Contact Close board centred on the concourse (max 60rem), both languages on the same board: the domain as Board Title, an English line then a Spanish line (lead phrase Flap White 600, rest Board Grey), then two equal primaries (Go to home / Ir al inicio), two secondary CV tickets (EN, ES) and the email as a lowercase ticket (full width on phones). The heading is its own component, not a reused link style: "404" as three flap cells (clamp 3–5rem, aria-hidden, with a screen-reader "404:") beside the station sign "Not in service" over "Servicio suprimido" in Board Grey. Absolute paths, `noindex`.
 
 ### Footer
-The CV's last-update month ("CV updated December 2026" / "CV actualizado en diciembre de 2026", stamped by `cv/build.py` from the last commit to `cv.yaml`) and the alternate-language link in Label Small 600, on the ground.
+The CV's last-update month ("CV updated December 2026" / "CV actualizado en diciembre de 2026", stamped by `cv/build.py` from the last commit to `cv.yaml`) and the alternate-language link in Label Small 600, on the ground: one row on wider screens, stacked on phones, and the language link never wraps.
 
 ### Language switch
 Both pages share section ids. Switching language from below the sign carries the heading in view as a hash (`/es/#employed-title`), so the reader lands where they were; from the top it goes to the page root.
