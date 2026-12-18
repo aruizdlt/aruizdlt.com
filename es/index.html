@@ -45,7 +45,7 @@
                 <p class="sign__role"><span lang="en">Freelance DevOps Engineer</span> <span class="sign__sep" aria-hidden="true">·</span> <span class="sign__place">Málaga, España</span></p>
                 <p class="sign__status">Disponible para nuevos proyectos</p>
                 <div class="tickets" role="group" aria-label="Acciones">
-                    <a class="ticket ticket--primary" href="../cv/es.pdf" type="application/pdf" hreflang="es"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Descargar CV</span><span class="ticket__short">CV</span> <span class="ticket__meta">PDF</span></span></a>
+                    <a class="ticket ticket--primary" href="../cv/es.pdf" download="Antonio-Ruiz-de-la-Torre-CV-ES.pdf" type="application/pdf" hreflang="es"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Descargar CV</span><span class="ticket__short">CV</span> <span class="ticket__meta">PDF</span></span></a>
                     <a class="ticket ticket--primary" href="mailto:mail@aruizdlt.com?subject=Proyecto%20freelance&amp;body=Alcance%3A%0D%0AStack%3A%0D%0APlazos%3A%0D%0A"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Empezar un proyecto</span><span class="ticket__short">Proyecto</span></span></a>
                     <a class="ticket" href="mailto:mail@aruizdlt.com"><span class="ticket__long">mail@aruizdlt.com</span><span class="ticket__short">Correo</span></a>
                     <a class="ticket" href="https://linkedin.com/in/aruizdlt" rel="noopener">LinkedIn</a>
@@ -61,50 +61,50 @@
     <main id="main">
         <section class="board" aria-labelledby="board-title" data-board>
             <div class="board__bar">
-                <h2 class="board__title" id="board-title">Servicios <span class="board__alt" lang="en">Services</span></h2>
+                <h2 class="board__title" id="board-title">Servicios</h2>
                 <p class="board__clock" data-clock hidden>Málaga <time data-clock-time></time></p>
             </div>
 
-            <table class="rows">
+            <table class="rows" role="table">
                 <caption class="sr-only">Servicios freelance que ofrece Antonio: el trabajo, las herramientas principales, dónde lo ha hecho antes con un código corto para cada uno.</caption>
-                <thead>
-                    <tr>
-                        <th scope="col"><span class="sr-only">Servicio, </span>Código <span lang="en">Code</span></th>
-                        <th scope="col">Servicio <span lang="en">Service</span></th>
-                        <th scope="col">Herramientas <span lang="en">Tools</span></th>
-                        <th scope="col">Experiencia en <span lang="en">Proven at</span></th>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader"><span class="sr-only">Servicio, </span>Código</th>
+                        <th scope="col" role="columnheader">Servicio</th>
+                        <th scope="col" role="columnheader">Herramientas</th>
+                        <th scope="col" role="columnheader">Experiencia en</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr style="--i:0">
-                        <td class="c-code" aria-hidden="true"><span class="flaps" data-flaps>CI</span></td>
-                        <td class="c-service" data-label="Servicio"><span class="flip">Pipelines CI/CD desde cero</span></td>
-                        <td class="c-tools" data-label="Herramientas"><span class="flip">Jenkins&nbsp;· GitHub&nbsp;Actions</span></td>
-                        <td class="c-op" data-label="Experiencia en"><span class="flip"><span class="nowrap">Arelance – Indra</span>&nbsp;· Devoteam&nbsp;· Solardrone&nbsp;· <span class="nowrap">Alquanto Digital</span></span></td>
+                <tbody role="rowgroup">
+                    <tr role="row" style="--i:1">
+                        <td role="cell" class="c-code" aria-hidden="true"><span class="flaps" data-flaps>CI</span></td>
+                        <td role="cell" class="c-service" data-label="Servicio"><span class="flip">Pipelines CI/CD desde cero</span></td>
+                        <td role="cell" class="c-tools" data-label="Herramientas"><span class="flip">Jenkins&nbsp;· GitHub&nbsp;Actions</span></td>
+                        <td role="cell" class="c-op" data-label="Experiencia en"><span class="flip"><span class="nowrap">Arelance – Indra</span>&nbsp;· Devoteam&nbsp;· Solardrone&nbsp;· <span class="nowrap">Alquanto Digital</span></span></td>
                     </tr>
-                    <tr style="--i:1">
-                        <td class="c-code" aria-hidden="true"><span class="flaps" data-flaps>K8S</span></td>
-                        <td class="c-service" data-label="Servicio"><span class="flip">Despliegues en Kubernetes y OpenShift</span></td>
-                        <td class="c-tools" data-label="Herramientas"><span class="flip">Helm&nbsp;· Docker</span></td>
-                        <td class="c-op" data-label="Experiencia en"><span class="flip"><span class="nowrap">Arelance – Indra</span>&nbsp;· Devoteam</span></td>
+                    <tr role="row" style="--i:2">
+                        <td role="cell" class="c-code" aria-hidden="true"><span class="flaps" data-flaps>K8S</span></td>
+                        <td role="cell" class="c-service" data-label="Servicio"><span class="flip">Despliegues en Kubernetes y OpenShift</span></td>
+                        <td role="cell" class="c-tools" data-label="Herramientas"><span class="flip">Helm&nbsp;· Docker</span></td>
+                        <td role="cell" class="c-op" data-label="Experiencia en"><span class="flip"><span class="nowrap">Arelance – Indra</span>&nbsp;· Devoteam</span></td>
                     </tr>
-                    <tr style="--i:2">
-                        <td class="c-code" aria-hidden="true"><span class="flaps" data-flaps>CLOUD</span></td>
-                        <td class="c-service" data-label="Servicio"><span class="flip">Infraestructura cloud</span></td>
-                        <td class="c-tools" data-label="Herramientas"><span class="flip">GCP&nbsp;· AWS</span></td>
-                        <td class="c-op" data-label="Experiencia en"><span class="flip">Solardrone&nbsp;· Alquanto Digital</span></td>
+                    <tr role="row" style="--i:3">
+                        <td role="cell" class="c-code" aria-hidden="true"><span class="flaps" data-flaps>CLOUD</span></td>
+                        <td role="cell" class="c-service" data-label="Servicio"><span class="flip">Infraestructura cloud</span></td>
+                        <td role="cell" class="c-tools" data-label="Herramientas"><span class="flip">GCP&nbsp;· AWS</span></td>
+                        <td role="cell" class="c-op" data-label="Experiencia en"><span class="flip">Solardrone&nbsp;· Alquanto Digital</span></td>
                     </tr>
-                    <tr style="--i:3">
-                        <td class="c-code" aria-hidden="true"><span class="flaps" data-flaps>IAC</span></td>
-                        <td class="c-service" data-label="Servicio"><span class="flip">Automatización e infraestructura como código</span></td>
-                        <td class="c-tools" data-label="Herramientas"><span class="flip">Ansible&nbsp;· Terraform</span></td>
-                        <td class="c-op" data-label="Experiencia en"><span class="flip">Devoteam&nbsp;· Solardrone</span></td>
+                    <tr role="row" style="--i:4">
+                        <td role="cell" class="c-code" aria-hidden="true"><span class="flaps" data-flaps>IAC</span></td>
+                        <td role="cell" class="c-service" data-label="Servicio"><span class="flip">Automatización e infraestructura como código</span></td>
+                        <td role="cell" class="c-tools" data-label="Herramientas"><span class="flip">Ansible&nbsp;· Terraform</span></td>
+                        <td role="cell" class="c-op" data-label="Experiencia en"><span class="flip">Devoteam&nbsp;· Solardrone</span></td>
                     </tr>
-                    <tr style="--i:4">
-                        <td class="c-code" aria-hidden="true"><span class="flaps" data-flaps>API</span></td>
-                        <td class="c-service" data-label="Servicio"><span class="flip">Backend y APIs</span></td>
-                        <td class="c-tools" data-label="Herramientas"><span class="flip">Python&nbsp;· Node.js</span></td>
-                        <td class="c-op" data-label="Experiencia en"><span class="flip">Solardrone&nbsp;· Alquanto Digital</span></td>
+                    <tr role="row" style="--i:5">
+                        <td role="cell" class="c-code" aria-hidden="true"><span class="flaps" data-flaps>API</span></td>
+                        <td role="cell" class="c-service" data-label="Servicio"><span class="flip">Backend y APIs</span></td>
+                        <td role="cell" class="c-tools" data-label="Herramientas"><span class="flip">Python&nbsp;· Node.js</span></td>
+                        <td role="cell" class="c-op" data-label="Experiencia en"><span class="flip">Solardrone&nbsp;· Alquanto Digital</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -128,92 +128,92 @@
             <h2 class="section-title" id="history-title">Trayectoria</h2>
             <!-- cv:history -->
             <h3 class="timetable__group" id="freelance-title">Freelance</h3>
-            <table class="rows rows--light">
+            <table class="rows rows--light" role="table">
                 <caption class="sr-only">Trabajo freelance por periodo, cliente y lugar de trabajo.</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Periodo</th>
-                        <th scope="col">Puesto</th>
-                        <th scope="col">Cliente</th>
-                        <th scope="col">Ubicación</th>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Periodo</th>
+                        <th scope="col" role="columnheader">Puesto</th>
+                        <th scope="col" role="columnheader">Cliente</th>
+                        <th scope="col" role="columnheader">Ubicación</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Abr 2026 – hoy</span></td>
-                        <td data-label="Puesto"><span lang="en">DevOps Architect</span></td>
-                        <td data-label="Cliente">El Corte Inglés</td>
-                        <td data-label="Ubicación">Remoto</td>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Abr 2026 – hoy</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">DevOps Architect</span></td>
+                        <td role="cell" data-label="Cliente">El Corte Inglés</td>
+                        <td role="cell" data-label="Ubicación">Remoto</td>
                     </tr>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Dic 2025 – hoy</span></td>
-                        <td data-label="Puesto"><span lang="en">Backend Developer</span></td>
-                        <td data-label="Cliente">Varios clientes</td>
-                        <td data-label="Ubicación">Remoto</td>
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Dic 2025 – hoy</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">Backend Developer</span></td>
+                        <td role="cell" data-label="Cliente">Varios clientes</td>
+                        <td role="cell" data-label="Ubicación">Remoto</td>
                     </tr>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Feb – Jul 2026</span></td>
-                        <td data-label="Puesto"><span lang="en">Backend Developer</span></td>
-                        <td data-label="Cliente">Alquanto Digital</td>
-                        <td data-label="Ubicación">Remoto</td>
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Feb – Jul 2026</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">Backend Developer</span></td>
+                        <td role="cell" data-label="Cliente">Alquanto Digital</td>
+                        <td role="cell" data-label="Ubicación">Remoto</td>
                     </tr>
                 </tbody>
             </table>
             <h3 class="timetable__group" id="employed-title">Por cuenta ajena</h3>
-            <table class="rows rows--light">
+            <table class="rows rows--light" role="table">
                 <caption class="sr-only">Puestos por cuenta ajena por periodo, empresa y lugar de trabajo.</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Periodo</th>
-                        <th scope="col">Puesto</th>
-                        <th scope="col">Empresa</th>
-                        <th scope="col">Ubicación</th>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Periodo</th>
+                        <th scope="col" role="columnheader">Puesto</th>
+                        <th scope="col" role="columnheader">Empresa</th>
+                        <th scope="col" role="columnheader">Ubicación</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Mar – Ago 2025</span></td>
-                        <td data-label="Puesto"><span lang="en">DevOps Engineer</span></td>
-                        <td data-label="Empresa">Arelance – Indra</td>
-                        <td data-label="Ubicación">Remoto</td>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Mar – Ago 2025</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">DevOps Engineer</span></td>
+                        <td role="cell" data-label="Empresa">Arelance – Indra</td>
+                        <td role="cell" data-label="Ubicación">Remoto</td>
                     </tr>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Jul 2023 – Ene 2025</span></td>
-                        <td data-label="Puesto"><span lang="en">DevOps Engineer</span></td>
-                        <td data-label="Empresa">Solardrone</td>
-                        <td data-label="Ubicación">Remoto</td>
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Jul 2023 – Ene 2025</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">DevOps Engineer</span></td>
+                        <td role="cell" data-label="Empresa">Solardrone</td>
+                        <td role="cell" data-label="Ubicación">Remoto</td>
                     </tr>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Oct 2021 – Dic 2022</span></td>
-                        <td data-label="Puesto"><span lang="en">Oracle DBA / DevOps Engineer</span></td>
-                        <td data-label="Empresa">Devoteam</td>
-                        <td data-label="Ubicación">Remoto</td>
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Oct 2021 – Dic 2022</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">Oracle DBA / DevOps Engineer</span></td>
+                        <td role="cell" data-label="Empresa">Devoteam</td>
+                        <td role="cell" data-label="Ubicación">Remoto</td>
                     </tr>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">Nov 2018 – Ago 2019</span></td>
-                        <td data-label="Puesto"><span lang="en">Junior Backend Developer</span></td>
-                        <td data-label="Empresa">ViewNext</td>
-                        <td data-label="Ubicación">Málaga</td>
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">Nov 2018 – Ago 2019</span></td>
+                        <td role="cell" data-label="Puesto"><span lang="en">Junior Backend Developer</span></td>
+                        <td role="cell" data-label="Empresa">ViewNext</td>
+                        <td role="cell" data-label="Ubicación">Málaga</td>
                     </tr>
                 </tbody>
             </table>
             <h3 class="timetable__group" id="education-title">Formación</h3>
-            <table class="rows rows--light">
+            <table class="rows rows--light" role="table">
                 <caption class="sr-only">Formación por periodo, titulación y centro.</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Periodo</th>
-                        <th scope="col">Titulación</th>
-                        <th scope="col">Centro</th>
-                        <th scope="col">Ubicación</th>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Periodo</th>
+                        <th scope="col" role="columnheader">Titulación</th>
+                        <th scope="col" role="columnheader">Centro</th>
+                        <th scope="col" role="columnheader">Ubicación</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td data-label="Periodo"><span class="when flip">2014 – 2022</span></td>
-                        <td data-label="Titulación">Grado en Ingeniería Informática</td>
-                        <td data-label="Centro">Universidad de Málaga</td>
-                        <td data-label="Ubicación">Málaga</td>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <td role="cell" data-label="Periodo"><span class="when flip">2014 – 2022</span></td>
+                        <td role="cell" data-label="Titulación">Grado en Ingeniería Informática</td>
+                        <td role="cell" data-label="Centro">Universidad de Málaga</td>
+                        <td role="cell" data-label="Ubicación">Málaga</td>
                     </tr>
                 </tbody>
             </table>
@@ -222,10 +222,14 @@
 
         <section class="close" aria-labelledby="contact-title">
             <div class="close__inner">
-                <div class="board__bar"><h2 class="board__title" id="contact-title">Contacto <span class="board__alt" lang="en">Contact</span></h2></div>
-                <a class="close__mail" href="mailto:mail@aruizdlt.com">mail@aruizdlt.com</a>
+                <div class="board__bar"><h2 class="board__title" id="contact-title">Contacto</h2></div>
+                <div class="close__mailrow">
+                    <a class="close__mail" href="mailto:mail@aruizdlt.com">mail@aruizdlt.com</a>
+                    <button class="ticket close__copy" type="button" data-copy="mail@aruizdlt.com" data-copied="Copiado" hidden>Copiar correo</button>
+                    <span class="sr-only" role="status" data-copy-status data-message="Correo copiado"></span>
+                </div>
                 <ul class="close__links">
-                    <li><a class="ticket ticket--primary" href="../cv/es.pdf" type="application/pdf" hreflang="es"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Descargar CV</span><span class="ticket__short">CV</span> <span class="ticket__meta">PDF</span></span></a></li>
+                    <li><a class="ticket ticket--primary" href="../cv/es.pdf" download="Antonio-Ruiz-de-la-Torre-CV-ES.pdf" type="application/pdf" hreflang="es"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Descargar CV</span><span class="ticket__short">CV</span> <span class="ticket__meta">PDF</span></span></a></li>
                     <li><a class="ticket ticket--primary" href="mailto:mail@aruizdlt.com?subject=Proyecto%20freelance&amp;body=Alcance%3A%0D%0AStack%3A%0D%0APlazos%3A%0D%0A"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span><span class="ticket__long">Empezar un proyecto</span><span class="ticket__short">Proyecto</span></span></a></li>
                     <li><a class="ticket" href="https://linkedin.com/in/aruizdlt" rel="noopener">LinkedIn</a></li>
                     <li><a class="ticket" href="https://github.com/aruizdlt" rel="noopener">GitHub</a></li>

@@ -1,5 +1,6 @@
 // Station board behaviour. The page is complete without this file;
-// it only adds the Málaga clock and the split-flap updates.
+// it adds the Málaga clock, the split-flap updates, copy-email and the
+// language switch that keeps your place.
 (function () {
     'use strict';
 
@@ -27,6 +28,59 @@
         clock.hidden = false;
         setInterval(tick, 15000);
     }
+
+    // ---- copy email: mailto fails silently without a mail app ----
+    var copyBtn = document.querySelector('[data-copy]');
+    var copyStatus = document.querySelector('[data-copy-status]');
+    if (copyBtn && navigator.clipboard && window.isSecureContext) {
+        var copyLabel = copyBtn.textContent;
+        var copyTimer;
+        copyBtn.hidden = false;
+        copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(copyBtn.dataset.copy).then(function () {
+                copyBtn.textContent = copyBtn.dataset.copied;
+                copyBtn.dataset.state = 'done';
+                if (copyStatus) {
+                    copyStatus.textContent = '';
+                    setTimeout(function () { copyStatus.textContent = copyStatus.dataset.message; }, 50);
+                }
+                clearTimeout(copyTimer);
+                copyTimer = setTimeout(function () {
+                    copyBtn.textContent = copyLabel;
+                    delete copyBtn.dataset.state;
+                }, 2500);
+            }, function () {
+                // clipboard denied: select the address so Ctrl/Cmd+C copies it
+                var mail = document.querySelector('.close__mail');
+                if (!mail || !window.getSelection) return;
+                var range = document.createRange();
+                range.selectNodeContents(mail);
+                var sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            });
+        });
+    }
+
+    // ---- language switch keeps the reader's place ----
+    // Both pages share section ids; carry the section in view to the other page.
+    var headings = Array.prototype.slice.call(document.querySelectorAll('main h2[id], main h3[id]'));
+    document.querySelectorAll('[data-switch]').forEach(function (link) {
+        var base = link.getAttribute('href').split('#')[0];
+        link.addEventListener('click', function (ev) {
+            if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+            var here = null;
+            if (window.scrollY > 200) {
+                headings.forEach(function (h) {
+                    if (h.getBoundingClientRect().top <= window.innerHeight * 0.35) here = h.id;
+                });
+            }
+            link.setAttribute('href', here ? base + '#' + here : base);
+            if (!reduceMotion) {
+                try { sessionStorage.setItem(FLIP_KEY, '1'); } catch (e) { /* ignore */ }
+            }
+        });
+    });
 
     if (!board) return;
 
@@ -89,14 +143,7 @@
     if (arrivedBySwitch) {
         var root = document.documentElement;
         root.classList.add('is-flipping');
-        // longest delay is ~4 rows x 70ms + 3 x 40ms, plus 520ms of flip
-        setTimeout(function () { root.classList.remove('is-flipping'); }, 1100);
+        // longest delay: row 5 x 70ms + column 3 x 40ms = 470ms, plus 520ms of flip
+        setTimeout(function () { root.classList.remove('is-flipping'); }, 1050);
     }
-
-    document.querySelectorAll('[data-switch]').forEach(function (link) {
-        link.addEventListener('click', function (ev) {
-            if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
-            try { sessionStorage.setItem(FLIP_KEY, '1'); } catch (e) { /* ignore */ }
-        });
-    });
 })();

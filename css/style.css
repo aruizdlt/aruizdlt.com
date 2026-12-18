@@ -297,12 +297,6 @@ input {
     text-transform: uppercase;
 }
 
-.board__alt {
-    margin-left: 0.4em;
-    font-weight: 500;
-    color: var(--board-muted);
-}
-
 .board__clock {
     font-family: var(--display);
     font-weight: 600;
@@ -343,17 +337,7 @@ input {
     padding-right: 0;
 }
 
-.rows th span {
-    display: block;
-    font-weight: 500;
-    font-size: 1rem;
-}
-
 .board .rows th {
-    color: var(--signal);
-}
-
-.board .rows th span {
     color: var(--board-muted);
 }
 
@@ -406,7 +390,7 @@ input {
 .flaps {
     display: inline-flex;
     gap: 3px;
-    color: var(--signal);
+    color: var(--board-ink);
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.5rem, 2.3vw, 2.25rem);
@@ -533,8 +517,7 @@ input {
     font-family: var(--display);
     font-weight: 600;
     font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.1;
-    text-transform: uppercase;
+    line-height: 1.2;
     text-wrap: balance;
 }
 
@@ -554,9 +537,8 @@ input {
 }
 
 .proof li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
     column-gap: calc(var(--u) * 3);
     row-gap: calc(var(--u) * 0.5);
@@ -677,6 +659,24 @@ input {
     color: var(--signal);
 }
 
+.close__mailrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--u) * 2) calc(var(--u) * 3);
+}
+
+.close__copy {
+    cursor: pointer;
+    background: transparent;
+}
+
+.close__copy[data-state="done"] {
+    border-color: var(--board-ink);
+    background: var(--board-ink);
+    color: var(--board);
+}
+
 .close__links {
     list-style: none;
     display: flex;
@@ -723,9 +723,7 @@ input {
     .is-flipping .sign__status { --i: 0; --j: 1; }
     .is-flipping .board .rows th { --i: 0; --j: 1; }
     .is-flipping .board .flip { display: inline-block; }
-    .is-flipping .board tbody tr { --i: 1; }
-    .is-flipping .board tbody tr + tr { --i: 2; }
-    .is-flipping .board tbody tr + tr + tr { --i: 3; }
+    /* each service row carries its own --i (1-5) inline; heads are row 0 */
     .is-flipping .board td:nth-child(2) .flip { --j: 1; }
     .is-flipping .board td:nth-child(3) .flip { --j: 2; }
     .is-flipping .board td:nth-child(4) .flip { --j: 3; }
@@ -758,6 +756,10 @@ input {
 /* ---------- small screens: rows become flap cards ---------- */
 
 @media (max-width: 760px) {
+    .proof li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     /* the sign regrids so the action row can take the full width under the switch */
     .sign__inner {
         display: grid;
@@ -853,7 +855,7 @@ input {
     .board .c-service { grid-area: service; }
     .board .c-tools { grid-area: tools; font-size: 1rem; }
     .board .c-op { grid-area: op; font-size: 1rem; color: var(--board-ink); }
-    .board .c-op::before { content: attr(data-label) " "; font-weight: 500; color: var(--board-muted); }
+    .board .c-op::before { content: attr(data-label); display: block; font-weight: 500; color: var(--board-muted); }
 
     .flaps {
         font-size: 1.125rem;
@@ -925,6 +927,11 @@ input {
         gap: var(--u);
     }
 
+    /* copy-email takes one column of the ticket grid below it */
+    .close__copy {
+        width: calc(50% - var(--u) / 2);
+    }
+
     .close__links .ticket {
         width: 100%;
     }
@@ -933,5 +940,46 @@ input {
 @media (max-width: 360px) {
     .sign__name {
         font-size: 2.5rem;
+    }
+}
+
+/* ---------- 404: one board, both languages ---------- */
+
+.lost {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding-block: calc(var(--u) * 6);
+}
+
+.lost .close {
+    margin-top: 0;
+    max-width: 60rem;
+    width: calc(100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+.lost__code {
+    margin: calc(var(--u) * 2) 0 0;
+    cursor: default;
+}
+
+.lost__langs {
+    display: grid;
+    gap: calc(var(--u) * 1.5);
+    margin-top: calc(var(--u) * 3);
+    max-width: 64ch;
+    color: var(--board-muted);
+}
+
+.lost__msg {
+    color: var(--board-ink);
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .lost .close {
+        width: 100%;
     }
 }

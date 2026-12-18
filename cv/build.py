@@ -29,7 +29,7 @@ CV_DIR = ROOT / "cv"
 WORK = CV_DIR / ".build"
 LANGS = ("en", "es")
 
-PUBLIC = ["index.html", "es", "css", "js", "fonts", "favicon.svg", "CNAME"]
+PUBLIC = ["index.html", "404.html", "es", "css", "js", "fonts", "favicon.svg", "CNAME"]
 
 TEXT = {
     "en": {
@@ -298,11 +298,11 @@ def history_html(cv, lang):
             continue
         heads = T["heads"][kind]
         out.append(f'            <h3 class="timetable__group" id="{kind}-title">{T["groups"][kind]}</h3>')
-        out.append('            <table class="rows rows--light">')
+        out.append('            <table class="rows rows--light" role="table">')
         out.append(f'                <caption class="sr-only">{T["captions"][kind]}</caption>')
-        out.append("                <thead>\n                    <tr>")
-        out += [f'                        <th scope="col">{h}</th>' for h in heads]
-        out.append("                    </tr>\n                </thead>\n                <tbody>")
+        out.append('                <thead role="rowgroup">\n                    <tr role="row">')
+        out += [f'                        <th scope="col" role="columnheader">{h}</th>' for h in heads]
+        out.append('                    </tr>\n                </thead>\n                <tbody role="rowgroup">')
         for job in items:
             role = html.escape(t(job["position"], lang))
             # English job titles on the Spanish page are marked as English.
@@ -314,9 +314,9 @@ def history_html(cv, lang):
                 html.escape(str(t(job["company"], lang))),
                 html.escape(str(place(job["location"], lang))),
             ]
-            out.append("                    <tr>")
+            out.append('                    <tr role="row">')
             out += [
-                f'                        <td data-label="{h}">{c}</td>'
+                f'                        <td role="cell" data-label="{h}">{c}</td>'
                 for h, c in zip(heads, cells)
             ]
             out.append("                    </tr>")
