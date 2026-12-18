@@ -41,11 +41,15 @@ experience:
   # ---------- freelance ----------
   - type: freelance
     company: El Corte Inglés
-    position: {en: DevOps Architect, es: Arquitecto DevOps}
+    position: DevOps Architect
     location: remote
     start: 2026-04
     end: present
-    highlights: []  # TODO: add what you do here, in {en, es}
+    highlights:
+      - en: Design and building of CI/CD pipelines with GitHub Actions.
+        es: Diseño y construcción de pipelines de CI/CD con GitHub Actions.
+      - en: Development of GitHub Actions workflows that integrate AI.
+        es: Desarrollo de workflows de GitHub Actions que integran IA.
 
   - type: freelance
     company: Alquanto Digital
@@ -53,7 +57,13 @@ experience:
     location: remote
     start: 2026-02
     end: 2026-07
-    highlights: []  # TODO: add highlights (e.g. your AWS work), in {en, es}
+    highlights:
+      - en: Development of a REST API.
+        es: Desarrollo de una API REST.
+      - en: Design of the CI/CD pipelines.
+        es: Diseño de los pipelines de CI/CD.
+      - en: Design and deployment of the infrastructure on AWS.
+        es: Diseño y despliegue de la infraestructura en AWS.
 
   - type: freelance
     company: {en: Various clients, es: Varios clientes}
