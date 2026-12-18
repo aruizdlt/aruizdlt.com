@@ -362,10 +362,14 @@ input {
     color: var(--board-muted);
 }
 
-.board .rows th:nth-child(1) { width: 13%; }
-.board .rows th:nth-child(2) { width: 37%; }
-.board .rows th:nth-child(3) { width: 20%; }
-.board .rows th:nth-child(4) { width: 30%; }
+/* the code column fits the longest code (5 flaps of ~0.84em, 3px apart) plus the cell gap */
+.board {
+    --flap-size: clamp(1.5rem, 2.3vw, 2.25rem);
+}
+
+.board .rows th:nth-child(1) { width: calc(var(--flap-size) * 3.8 + 12px + var(--u) * 2.5); }
+.board .rows th:nth-child(3) { width: 22%; }
+.board .rows th:nth-child(4) { width: 32%; }
 
 .nowrap {
     white-space: nowrap;
@@ -414,7 +418,7 @@ input {
     color: var(--board-ink);
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    font-size: var(--flap-size);
     line-height: 1;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
@@ -809,6 +813,16 @@ input {
     to { transform: none; }
 }
 
+/* ---------- tablets and small laptops: the action row becomes a 2x2 grid ---------- */
+
+@media (min-width: 761px) and (max-width: 1180px) {
+    .tickets {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        gap: calc(var(--u) * 1.5);
+    }
+}
+
 /* ---------- small screens: rows become flap cards ---------- */
 
 @media (max-width: 760px) {
@@ -901,8 +915,8 @@ input {
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "code service"
-            "code tools"
-            "code op";
+            "tools tools"
+            "op op";
         column-gap: calc(var(--u) * 1.5);
         row-gap: calc(var(--u) * 0.5);
         align-items: center;
@@ -916,7 +930,7 @@ input {
         font-size: 1.25rem;
     }
 
-    .board .c-code { grid-area: code; align-self: start; width: 6rem; }
+    .board .c-code { grid-area: code; align-self: start; width: 5.5rem; }
     .board .c-service { grid-area: service; }
     .board .c-tools { grid-area: tools; font-size: 1rem; }
     .board .c-op { grid-area: op; font-size: 1rem; color: var(--board-ink); }
