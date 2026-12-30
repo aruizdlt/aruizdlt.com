@@ -44,7 +44,7 @@ pip install -r cv/requirements.txt
 
 python cv/build.py            # render both PDFs and update the history lists
 python cv/build.py --no-pdf   # only update the history lists (no RenderCV needed)
-python cv/build.py --site _site && npx wrangler dev   # preview at http://localhost:8787; emails are simulated
+python cv/build.py --site _site && npx wrangler dev --var MAIL_TO:test@example.com   # preview at http://localhost:8787; emails are simulated
 ```
 
 Commit the updated `index.html` and `es/index.html` along with `cv/cv.yaml`. If you forget, the deploy still regenerates them and shows a warning. The PDFs and `_site/` are git-ignored.
