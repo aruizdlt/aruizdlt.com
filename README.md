@@ -78,7 +78,7 @@ The version is worked out from the Conventional Commits since the last release:
 
 Other types are deployed without a release. The next release lists them.
 
-Code has no comments: names, tests and this file explain it. CI refuses new ones, docstrings included. The only exceptions are the ones tools read: `#!`, `shellcheck`, `noqa`, `biome-ignore`, the versions next to pinned actions, and the `cv:` markers that `cv/build.py` fills in.
+Code has no comments: names, tests and this file explain it. CI refuses new ones, docstrings included. It also refuses kinds of file it does not know, until they are added to `ci/comments.py`. The only exceptions are the ones tools read: `#!` on the first line, `shellcheck`, `noqa`, `biome-ignore`, the versions next to pinned actions, and the `cv:` markers that `cv/build.py` fills in.
 
 Once per clone, turn on the commit checks: `git config core.hooksPath .githooks`
 
