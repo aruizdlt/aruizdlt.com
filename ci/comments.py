@@ -4,34 +4,52 @@ import ast
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
+from typing import ClassVar
 
 import yaml
+from pygments.lexer import RegexLexer
 from pygments.lexers import (
     BashLexer,
     CssLexer,
     HtmlLexer,
     JavascriptLexer,
     PythonLexer,
+    TOMLLexer,
+    TypeScriptLexer,
     YamlLexer,
 )
-from pygments.token import Comment
+from pygments.token import Comment, Text
+
+
+class HashLexer(RegexLexer):
+    tokens: ClassVar = {"root": [(r"(?<!\S)#.*", Comment), (r"[^#\n]+|[#\n]", Text)]}
+
 
 LEXERS = {
+    ".cjs": JavascriptLexer,
     ".css": CssLexer,
     ".html": HtmlLexer,
+    ".in": HashLexer,
     ".js": JavascriptLexer,
     ".jsonc": JavascriptLexer,
     ".mjs": JavascriptLexer,
     ".py": PythonLexer,
     ".sh": BashLexer,
     ".svg": HtmlLexer,
+    ".toml": TOMLLexer,
+    ".ts": TypeScriptLexer,
+    ".txt": HashLexer,
     ".yaml": YamlLexer,
     ".yml": YamlLexer,
 }
+NAMES = {".gitignore": HashLexer, ".semgrepignore": HashLexer}
+SHEBANGS = {"bash": BashLexer, "node": JavascriptLexer, "python": PythonLexer, "sh": BashLexer}
+WITHOUT_COMMENTS = {".json", ".md"}
+GENERATED = {Path("ci/requirements.txt")}
 ALLOWED = re.compile(
-    r"#!.*"
-    r"|# shellcheck (disable|shell|source)=\S+"
+    r"# shellcheck (disable|shell|source)=\S+"
     r"|# noqa: [A-Z]+\d+"
     r"|/\* biome-ignore lint/\S+: .+ \*/"
     r"|<!-- /?cv:[a-z]+ -->"
@@ -40,11 +58,8 @@ ALLOWED = re.compile(
 
 
 def lexer_for(path, text):
-    if path.suffix in LEXERS:
-        return LEXERS[path.suffix]
-    if re.match(r"#!.*\b(ba)?sh\b", text):
-        return BashLexer
-    return None
+    shebang = re.match(r"#!.*\b(bash|node|python|sh)", text)
+    return NAMES.get(path.name) or LEXERS.get(path.suffix) or (shebang and SHEBANGS.get(shebang[1]))
 
 
 def comments(lexer, text):
@@ -52,7 +67,7 @@ def comments(lexer, text):
     for start, kind, value in lexer(stripnl=False, ensurenl=False).get_tokens_unprocessed(text):
         if kind not in Comment or kind in Comment.Preproc:
             continue
-        if lexer is BashLexer and text[max(start - 1, 0):start].strip(" \t\n;&|()"):
+        if lexer is BashLexer and text[max(start - 1, 0):start].strip(" \t\n;&|()`"):
             continue
         if found and found[-1][1] == start and not value.startswith("#"):
             found[-1][1] = start + len(value)
@@ -61,42 +76,63 @@ def comments(lexer, text):
     return [
         (text.count("\n", 0, start) + 1, text[start:end].strip())
         for start, end in found
-        if text[start:end].strip() and not ALLOWED.fullmatch(text[start:end].strip())
+        if text[start:end].strip()
+        and not ALLOWED.fullmatch(text[start:end].strip())
+        and not (start == 0 and re.fullmatch(r"#!.*\n?", text[start:end]))
     ]
 
 
-def docstrings(text):
-    kinds = (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+def loose_strings(text):
     for node in ast.walk(ast.parse(text)):
-        if isinstance(node, kinds) and ast.get_docstring(node):
-            yield node.body[0].lineno, ast.get_docstring(node)
+        if not isinstance(node, ast.Expr):
+            continue
+        if isinstance(node.value, ast.JoinedStr) or isinstance(getattr(node.value, "value", None), (str, bytes)):
+            yield node.lineno, ast.get_source_segment(text, node)
 
 
 def scripts(node):
-    if isinstance(node, dict):
-        for key, value in node.items():
-            if key == "run" and isinstance(value, str):
-                yield value
+    if isinstance(node, yaml.MappingNode):
+        for key, value in node.value:
+            if key.value == "run" and isinstance(value, yaml.ScalarNode):
+                yield value.start_mark.line + (value.style in ("|", ">")), value.value
             else:
                 yield from scripts(value)
-    elif isinstance(node, list):
-        for value in node:
+    elif isinstance(node, yaml.SequenceNode):
+        for value in node.value:
             yield from scripts(value)
+
+
+class Attributes(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.found = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            lexer = CssLexer if name == "style" else JavascriptLexer if name.startswith("on") else None
+            if lexer and value:
+                code = f"a{{{value}}}" if name == "style" else value
+                self.found += [(self.getpos()[0], comment) for _, comment in comments(lexer, code)]
 
 
 def check(path):
     text = path.read_text(encoding="utf-8")
+    if not text.strip() or path.suffix in WITHOUT_COMMENTS or path in GENERATED:
+        return None
     lexer = lexer_for(path, text)
     if not lexer:
-        return None
+        return [(1, "unknown kind of file: add it to ci/comments.py")]
     found = comments(lexer, text)
     if lexer is PythonLexer:
-        found += docstrings(text)
+        found += loose_strings(text)
+    if lexer is HtmlLexer:
+        found += Attributes(text).found
     if lexer is YamlLexer:
-        for script in scripts(yaml.safe_load(text)):
-            at = text.count("\n", 0, max(text.find(script.splitlines()[0]), 0))
-            found += [(at + line, comment) for line, comment in comments(BashLexer, script)]
-    return sorted(found)
+        for document in yaml.compose_all(text, yaml.SafeLoader):
+            for at, script in scripts(document):
+                found += [(at + line, comment) for line, comment in comments(BashLexer, script)]
+    return sorted(set(found))
 
 
 def main():

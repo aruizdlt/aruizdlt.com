@@ -10,4 +10,10 @@ if ! python3 -c 'import pygments, yaml' 2>/dev/null; then
     command -v uv >/dev/null || { echo 'Comment check skipped: install pygments and pyyaml, or uv. CI will run it.'; exit 0; }
     python=(uv run --quiet --no-project --with pygments --with pyyaml python)
 fi
-"${python[@]}" ci/comments.py "${files[@]}"
+
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+git checkout-index --prefix="$staged/" -- "${files[@]}"
+checker=$PWD/ci/comments.py
+cd "$staged"
+"${python[@]}" "$checker" "${files[@]}"

@@ -27,6 +27,9 @@ check 'Home, English' same / index.html
 check 'Home, Spanish' same /es/ es/index.html
 check 'Form, English' same /project/ project/index.html
 check 'Form, Spanish' same /es/proyecto/ es/proyecto/index.html
+check 'Styles' same /css/style.css css/style.css
+check 'Script, menu and motion' same /js/main.js js/main.js
+check 'Script, form' same /js/project.js js/project.js
 check 'CV, English' same /cv/en.pdf cv/en.pdf
 check 'CV, Spanish' same /cv/es.pdf cv/es.pdf
 check 'Missing pages answer 404' status 404 "$base/this-page-does-not-exist"
