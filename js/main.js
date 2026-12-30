@@ -79,7 +79,7 @@
             }
             link.setAttribute('href', here ? base + '#' + here : base);
             if (!reduceMotion) {
-                try { sessionStorage.setItem(FLIP_KEY, '1'); } catch (e) { /* ignore */ }
+                try { sessionStorage.setItem(FLIP_KEY, '1'); } catch (_e) { /* ignore */ }
             }
         });
     });
@@ -140,7 +140,7 @@
     try {
         arrivedBySwitch = sessionStorage.getItem(FLIP_KEY) === '1';
         sessionStorage.removeItem(FLIP_KEY);
-    } catch (e) { /* storage blocked: no flip, page still correct */ }
+    } catch (_e) { /* storage blocked: no flip, page still correct */ }
 
     if (arrivedBySwitch) {
         var root = document.documentElement;

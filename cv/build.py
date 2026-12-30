@@ -18,9 +18,9 @@ import datetime as dt
 import html
 import re
 import shutil
-import unicodedata
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -36,7 +36,7 @@ TEXT = {
     "en": {
         "remote": "Remote",
         "present": "now",
-        "months": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
+        "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         "sections": {
             "summary": "Summary",
             "freelance": "Freelance",
@@ -64,13 +64,13 @@ TEXT = {
             "year": "year",
             "years": "years",
             "present": "present",
-            "month_abbreviations": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
+            "month_abbreviations": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         },
     },
     "es": {
         "remote": "Remoto",
         "present": "hoy",
-        "months": "Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(),
+        "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
         "sections": {
             "summary": "Resumen",
             "freelance": "Freelance",
@@ -98,7 +98,7 @@ TEXT = {
             "year": "año",
             "years": "años",
             "present": "presente",
-            "month_abbreviations": "Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(),
+            "month_abbreviations": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
         },
     },
 }
@@ -331,7 +331,7 @@ def history_html(cv, lang):
     return "\n".join(out)
 
 
-MARK = re.compile(r"(<!-- cv:history -->\n).*?(\n\s*<!-- /cv:history -->)", re.S)
+MARK = re.compile(r"(<!-- cv:history -->\n).*?(\n\s*<!-- /cv:history -->)", re.DOTALL)
 
 
 MONTHS = {
@@ -340,7 +340,7 @@ MONTHS = {
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
            "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
 }
-STAMP = re.compile(r"(<!-- cv:updated -->).*?(<!-- /cv:updated -->)", re.S)
+STAMP = re.compile(r"(<!-- cv:updated -->).*?(<!-- /cv:updated -->)", re.DOTALL)
 
 
 def updated_html(lang):
@@ -354,10 +354,10 @@ def updated_html(lang):
 def write_history(cv):
     for lang, page in (("en", ROOT / "index.html"), ("es", ROOT / "es" / "index.html")):
         text = page.read_text(encoding="utf-8")
-        new, n = MARK.subn(lambda m: m.group(1) + history_html(cv, lang) + m.group(2), text)
+        new, n = MARK.subn(lambda m: m.group(1) + history_html(cv, lang) + m.group(2), text)  # noqa: B023 (called right away)
         if n != 1:
             sys.exit(f"{page.relative_to(ROOT)}: expected one <!-- cv:history --> block, found {n}")
-        new, n = STAMP.subn(lambda m: m.group(1) + updated_html(lang) + m.group(2), new)
+        new, n = STAMP.subn(lambda m: m.group(1) + updated_html(lang) + m.group(2), new)  # noqa: B023 (called right away)
         if n != 1:
             sys.exit(f"{page.relative_to(ROOT)}: expected one <!-- cv:updated --> stamp, found {n}")
         if new != text:

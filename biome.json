@@ -1,0 +1,20 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+    "files": { "includes": ["**", "!**/*.html", "!**/*.svg"] },
+    "formatter": { "enabled": false },
+    "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } },
+    "overrides": [
+        {
+            "includes": ["js/**"],
+            "linter": {
+                "rules": {
+                    "complexity": { "useArrowFunction": "off" },
+                    "correctness": { "noInnerDeclarations": "off" },
+                    "style": { "useTemplate": "off" },
+                    "suspicious": { "noRedundantUseStrict": "off" }
+                }
+            }
+        }
+    ]
+}

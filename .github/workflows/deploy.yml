@@ -1,48 +1,53 @@
-name: Build CV and deploy site
+name: Deploy
 
-# Every push to main renders both CV PDFs from cv/cv.yaml, regenerates the
-# service history in the pages, and deploys the site and its Worker to Cloudflare.
+# Every push to main goes through CI, which also renders both CV PDFs from
+# cv/cv.yaml and builds the site. If it passes, that same build is deployed to
+# Cloudflare and the live site is checked.
 # Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: deploy
   cancel-in-progress: false # never stop a deploy halfway
 
 jobs:
+  ci:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   deploy:
+    name: Deploy
+    needs: ci
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # the CV's "last updated" date comes from git history
-
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: cv/requirements.txt
-
-      - name: Install RenderCV
-        run: pip install -r cv/requirements.txt
-
-      - name: Build CV and site
-        run: python cv/build.py --site _site
-
-      - name: Check the history in the repo is current
-        run: |
-          if ! git diff --quiet -- index.html es/index.html; then
-            echo "::warning::index.html or es/index.html differ from cv/cv.yaml. The deployed site uses the regenerated version; run 'python cv/build.py --no-pdf' locally and commit to keep the repo in sync."
-          fi
-
-      - name: Deploy
-        run: npx --yes wrangler@4.177.0 deploy
+          node-version: 24
+          package-manager-cache: false # nothing cached reaches the job that holds the token
+      - run: npm ci
+      - name: Get the site CI built
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: _site
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Check the live site
+        run: ci/smoke.sh https://aruizdlt.com _site

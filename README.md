@@ -6,13 +6,13 @@ Personal site of Antonio Ruiz de la Torre, Freelance DevOps Engineer. Static HTM
 
 Everything about the CV lives in one file: **`cv/cv.yaml`**.
 
-1. Edit `cv/cv.yaml`. GitHub's web editor works fine, even from a phone.
+1. Edit `cv/cv.yaml`. GitHub's web editor works fine, even from a phone: choose "Create a new branch and start a pull request", and name both the commit and the pull request like `docs(cv): add the new project`.
    - Facts (dates, companies, tools) are written once.
    - Translatable text is written as `{en: ..., es: ...}`.
    - `type: freelance` or `type: employed` decides which list a job goes in.
-2. Push to `main`.
+2. Merge the pull request once **CI** passes.
 
-The **Build CV and deploy site** workflow then:
+The **Deploy** workflow then:
 
 - renders `cv/en.pdf` and `cv/es.pdf` with [RenderCV](https://docs.rendercv.com/);
 - regenerates the Freelance and Employment lists on both pages;
@@ -47,8 +47,29 @@ python cv/build.py --no-pdf   # only update the history lists (no RenderCV neede
 python cv/build.py --site _site && npx wrangler dev --var MAIL_TO:test@example.com   # preview at http://localhost:8787; emails are simulated
 ```
 
-Commit the updated `index.html` and `es/index.html` along with `cv/cv.yaml`. If you forget, the deploy still regenerates them and shows a warning. The PDFs and `_site/` are git-ignored.
+Commit the updated `index.html` and `es/index.html` along with `cv/cv.yaml`. If you forget, CI warns about it and the deploy regenerates them anyway. The PDFs and `_site/` are git-ignored.
 
-## Design
+## Changes and CI/CD
 
-`PRODUCT.md` records who the site is for and what it must do. `DESIGN.md` records the visual system (the station departures board).
+Work on a branch and open a pull request. **CI** runs on every pull request, and its report is on the run's Summary page:
+
+| Job | What it checks |
+|---|---|
+| Commits | [Conventional Commits](https://www.conventionalcommits.org/) in every commit and in the pull request title |
+| Linters | Biome (JS, CSS, JSON), html-validate, Ruff, ShellCheck, actionlint, and that the pages match `cv/cv.yaml` |
+| Build and tests | the full build with both PDFs, the Worker's tests, internal links, and a deploy rehearsal |
+| Security | Semgrep (code), Gitleaks (secrets in the whole history), zizmor (workflows), npm audit and pip-audit (packages) |
+
+**Deploy** runs on `main`: the same checks, then it publishes that exact build and checks the live site. Dependabot proposes updates once a month.
+
+In the report, ❌ blocks the merge and ⚠️ is only a warning.
+
+Once per clone, turn on the commit message check: `git config core.hooksPath .githooks`
+
+To run the checks locally: `npm ci`, then `pip install -r ci/requirements.txt` in a virtual environment, then `npm run lint`, `npm run security` and, with `_site` built, `npm test`.
+
+The rules for `main` are active and kept in `.github/rulesets/main.json`: changes go through a pull request with **CI** passing, and history cannot be rewritten. After editing that file, apply it with:
+
+```bash
+gh api --method PUT repos/aruizdlt/aruizdlt.com/rulesets/30923763 --input .github/rulesets/main.json
+```

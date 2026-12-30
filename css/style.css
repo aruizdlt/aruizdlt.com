@@ -1093,6 +1093,7 @@ textarea {
 
 .lost {
     min-height: 100vh;
+    /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is for browsers without svh */
     min-height: 100svh;
     display: grid;
     align-content: center;

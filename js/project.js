@@ -54,14 +54,14 @@
         link.addEventListener('click', function () {
             var draft = {};
             typed.forEach(function (input) { draft[input.name] = input.value; });
-            try { sessionStorage.setItem(DRAFT, JSON.stringify(draft)); } catch (e) { /* ignore */ }
+            try { sessionStorage.setItem(DRAFT, JSON.stringify(draft)); } catch (_e) { /* ignore */ }
         });
     });
     try {
         var saved = JSON.parse(sessionStorage.getItem(DRAFT) || '{}');
         sessionStorage.removeItem(DRAFT);
         typed.forEach(function (input) { if (saved[input.name] && !input.value) input.value = saved[input.name]; });
-    } catch (e) { /* storage blocked: the form just starts empty */ }
+    } catch (_e) { /* storage blocked: the form just starts empty */ }
 
     // coming back with the browser's back button must not leave it stuck
     window.addEventListener('pageshow', function () { setSending(false); });
