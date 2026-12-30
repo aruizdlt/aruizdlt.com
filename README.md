@@ -49,6 +49,29 @@ python cv/build.py --site _site && npx wrangler dev --var MAIL_TO:test@example.c
 
 Commit the updated `index.html` and `es/index.html` along with `cv/cv.yaml`. If you forget, the deploy still regenerates them and shows a warning. The PDFs and `_site/` are git-ignored.
 
+## Changes and CI/CD
+
+Work on a branch and open a pull request. **CI** runs on every pull request, and its report is on the run's Summary page:
+
+| Job | What it checks |
+|---|---|
+| Commits | [Conventional Commits](https://www.conventionalcommits.org/) in every commit and in the pull request title |
+| Linters | Biome (JS, CSS, JSON), html-validate, Ruff, ShellCheck, actionlint, and that the pages match `cv/cv.yaml` |
+| Build and tests | the full build with both PDFs, the Worker's tests, internal links, and a deploy rehearsal |
+| Security | Semgrep (code), Gitleaks (secrets in the whole history), zizmor (workflows), npm audit and pip-audit (packages) |
+
+**Deploy** runs on `main`: the same checks, then it publishes that exact build and checks the live site. Dependabot proposes updates once a month.
+
+Once per clone, turn on the commit message check: `git config core.hooksPath .githooks`
+
+To run the checks locally: `npm ci`, then `pip install -r ci/requirements.txt` in a virtual environment, then `npm run lint`, `npm run security` and, with `_site` built, `npm test`.
+
+The rules for `main` are in `.github/rulesets/main.json`. GitHub needs a Pro plan or a public repository to enforce them. To turn them on:
+
+```bash
+gh api --method POST repos/aruizdlt/aruizdlt.com/rulesets --input .github/rulesets/main.json
+```
+
 ## Design
 
 `PRODUCT.md` records who the site is for and what it must do. `DESIGN.md` records the visual system (the station departures board).

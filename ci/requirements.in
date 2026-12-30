@@ -1,0 +1,6 @@
+actionlint-py==1.7.12.25
+pip-audit==2.10.1
+ruff==0.17.8
+semgrep==1.190.0
+shellcheck-py==0.12.0.1
+zizmor==1.34.0

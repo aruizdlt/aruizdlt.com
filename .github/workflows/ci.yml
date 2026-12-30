@@ -1,0 +1,154 @@
+name: CI
+
+# Runs on every pull request, and before every deploy (deploy.yml calls it).
+# Each job adds its report to the run's Summary page. The last job, "CI", is
+# the only check the ruleset has to require.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited] # edited: the title is checked too
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  commits:
+    name: Commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check Conventional Commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          source ci/check.sh
+          # a manual run or a rewritten history has no usable base: check the last commit
+          git merge-base --is-ancestor "$BASE" "$HEAD" 2>/dev/null || [[ -n $TITLE ]] || BASE="$HEAD~1"
+          check 'Conventional Commits' ci/commit-msg.sh --range "$BASE..$HEAD"
+          if [[ -n $TITLE ]]; then
+            check 'Pull request title' ci/commit-msg.sh --title "$TITLE"
+          fi
+          finish 'Commits'
+
+  lint:
+    name: Linters
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the CV's "last updated" date comes from git history
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ci/requirements.txt
+      - run: npm ci --ignore-scripts
+      - run: pip install --quiet --require-hashes -r ci/requirements.txt
+      - run: ci/lint.sh
+
+  test:
+    name: Build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cv/requirements.txt
+      - run: npm ci
+      - run: pip install --quiet -r cv/requirements.txt
+      - name: Build CV and site
+        run: python cv/build.py --site _site
+      - run: ci/test.sh
+      - name: Keep the built site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: _site
+          retention-days: 7
+          if-no-files-found: error
+
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # secrets are searched in every commit
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ci/requirements.txt
+      - run: npm ci --ignore-scripts
+      - run: pip install --quiet --require-hashes -r ci/requirements.txt
+      - run: ci/security.sh
+
+  result:
+    name: CI
+    needs: [commits, lint, test, security]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Report
+        env:
+          COMMITS: ${{ needs.commits.result }}
+          LINT: ${{ needs.lint.result }}
+          TEST: ${{ needs.test.result }}
+          SECURITY: ${{ needs.security.result }}
+        run: |
+          failed=0
+          row() {
+            if [[ $2 == success ]]; then echo "| ✅ | $1 | passed |"; else failed=1; echo "| ❌ | $1 | $2 |"; fi
+          }
+          {
+            echo '## Result'
+            echo
+            echo '| | Area | Result |'
+            echo '|---|---|---|'
+            row 'Conventional Commits' "$COMMITS"
+            row 'Linters' "$LINT"
+            row 'Build and tests' "$TEST"
+            row 'Security' "$SECURITY"
+          } >>"$GITHUB_STEP_SUMMARY"
+          exit "$failed"
