@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linters. Needs: npm ci, and pip install -r ci/requirements.txt -r cv/requirements.txt
+# Linters. Needs: npm ci, and pip install -r ci/requirements.txt
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit
 source ci/check.sh
