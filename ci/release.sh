@@ -1,22 +1,52 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-last=$(git for-each-ref --count=1 --sort=-v:refname --format='%(refname:short)' 'refs/tags/v[0-9]*.[0-9]*.[0-9]*')
+last=$(git tag --list --sort=-v:refname | grep -xE 'v[0-9]+\.[0-9]+\.[0-9]+' || true)
+last=${last%%$'\n'*}
 range=HEAD
 if [[ -n $last ]]; then
     range=$last..HEAD
-    if ! git merge-base --is-ancestor "$last" HEAD || [[ -z $(git rev-list "$range") ]]; then
+    if git merge-base --is-ancestor HEAD "$last"; then
         echo "Nothing to release: this commit is already in $last"
         exit 0
     fi
+    if ! git merge-base --is-ancestor "$last" HEAD; then
+        echo "Cannot release: the highest version, $last, is not in the history of this commit. Delete that tag if it is a mistake." >&2
+        exit 1
+    fi
 fi
+
+declare -A undone=()
+undo() {
+    local what target
+    what=$(git show -s --format=%b "$1" | tr -d '\r' |
+        sed -nE 's/^This reverts commit ([0-9a-f]{40})\.?$/\1/p; s/^Reverts ([^ ]*)#([0-9]+)$/#\2/p')
+    while read -r target; do
+        if [[ $target == '#'* ]]; then
+            target=$(git log --format='%H %s' "$range" | sed -nE "s/^([0-9a-f]+) .*\($target\)\$/\1/p")
+            target=${target%%$'\n'*}
+        elif [[ -n $target ]]; then
+            target=$(git rev-list "$range" | grep -xF "$target" || true)
+        fi
+        [[ -n $target ]] || return 1
+        targets+=("$target")
+    done <<<"$what"
+}
 
 bump=''
 breaking='' features='' fixes='' others=''
 while read -r hash; do
+    [[ -z ${undone[$hash]:-} ]] || continue
     subject=$(git show -s --format=%s "$hash")
+    if [[ $subject =~ ^(revert(\(|!?:)|Revert\ \") ]]; then
+        targets=()
+        if undo "$hash"; then
+            for target in "${targets[@]}"; do undone[$target]=1; done
+            continue
+        fi
+    fi
     line="- ${subject#*: } (${hash:0:7})"$'\n'
-    if [[ $subject =~ ^[a-z]+(\([^\)]*\))?!: ]] || git show -s --format=%b "$hash" | grep -E '^BREAKING[ -]CHANGE: ' >/dev/null; then
+    if [[ $subject =~ ^[a-z]+(\([^\)]*\))?!: ]]; then
         bump=major
         breaking+=$line
     elif [[ $subject =~ ^feat(\(|:) ]]; then
@@ -28,7 +58,7 @@ while read -r hash; do
     else
         others+=$line
     fi
-done < <(git rev-list --no-merges "$range")
+done < <(git rev-list --topo-order --no-merges "$range")
 
 if [[ -z $bump ]]; then
     echo "Nothing to release: no feat, fix or breaking change since ${last:-the start}"
