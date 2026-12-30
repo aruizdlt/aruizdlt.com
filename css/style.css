@@ -692,6 +692,13 @@ textarea {
 .rows--light th:nth-child(2) { width: 42%; }
 .rows--light th:nth-child(3) { width: 34%; }
 
+/* the longest period needs more room on small tablets */
+@media (min-width: 761px) and (max-width: 900px) {
+    .rows--light th:nth-child(1) { width: 29%; }
+    .rows--light th:nth-child(2) { width: 39%; }
+    .rows--light th:nth-child(3) { width: 32%; }
+}
+
 .rows--light td {
     border-top: 0;
     border-bottom: 2px solid var(--ground-ink);

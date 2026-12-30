@@ -4,17 +4,25 @@
 // must be a verified destination address in Cloudflare Email Routing.
 
 const LIMITS = { name: 100, email: 200, company: 150, need: 5000, stack: 500, when: 300 };
+const MAX_BODY = 64 * 1024; // the longest valid form, percent-encoded, fits
+// keep in step with js/project.js
+const EMAIL = /^[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)*@[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)+$/;
+const FORM = { en: '/project/', es: '/es/proyecto/' };
 const SENT = { en: '/project/sent/', es: '/es/proyecto/enviado/' };
 const TEXT = {
     en: {
         invalid: 'Check your name, email and what you need to solve.',
         failed: 'Your message was not sent. Please write to mail@aruizdlt.com.',
         back: 'Go back with your browser to keep what you wrote.',
+        write: 'Write to mail@aruizdlt.com',
+        restart: 'Open an empty form',
     },
     es: {
         invalid: 'Revisa tu nombre, tu correo y qué necesitas resolver.',
         failed: 'El mensaje no se ha enviado. Escríbeme a mail@aruizdlt.com.',
         back: 'Vuelve atrás con el navegador para conservar lo que has escrito.',
+        write: 'Escribir a mail@aruizdlt.com',
+        restart: 'Abrir un formulario vacío',
     },
 };
 
@@ -31,7 +39,9 @@ async function submit(request, env) {
 
     let form;
     try {
-        form = await request.formData();
+        const body = await readBody(request);
+        if (!body) return problem('en', 'failed', 413, wantsJson);
+        form = await new Response(body, { headers: { 'Content-Type': request.headers.get('content-type') || '' } }).formData();
     } catch {
         return problem('en', 'invalid', 400, wantsJson);
     }
@@ -40,6 +50,9 @@ async function submit(request, env) {
     // only this site's own form may post here
     const origin = request.headers.get('origin');
     if (origin && !sameHost(origin, request)) return problem(lang, 'failed', 403, wantsJson);
+
+    const { success } = await env.LIMITER.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
+    if (!success) return problem(lang, 'failed', 429, wantsJson);
 
     // a person never sees this field: tell the bot it worked and send nothing
     if (form.get('extra')) return done(lang, wantsJson);
@@ -53,7 +66,7 @@ async function submit(request, env) {
     const oneLine = (s) => s.replace(/\s+/g, ' ');
     data.name = oneLine(data.name);
     data.company = oneLine(data.company);
-    if (!data.name || !data.need || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(data.email)) {
+    if (!data.name || !data.need || !EMAIL.test(data.email)) {
         return problem(lang, 'invalid', 400, wantsJson);
     }
 
@@ -65,6 +78,22 @@ async function submit(request, env) {
         return problem(lang, 'failed', 502, wantsJson);
     }
     return done(lang, wantsJson);
+}
+
+// the whole body, or null as soon as it passes MAX_BODY
+async function readBody(request) {
+    const chunks = [];
+    let size = 0;
+    if (Number(request.headers.get('content-length')) > MAX_BODY) return null;
+    const reader = request.body?.getReader(); // not for await: it would cancel the request and cut the reply
+    while (reader) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > MAX_BODY) return null;
+        chunks.push(value);
+    }
+    return new Blob(chunks);
 }
 
 function sameHost(origin, request) {
@@ -106,7 +135,7 @@ function done(lang, wantsJson) {
 function problem(lang, kind, status, wantsJson) {
     if (wantsJson) return Response.json({ ok: false, error: kind }, { status });
     const t = TEXT[lang];
-    return new Response(`<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${t[kind]}</title><link rel="stylesheet" href="/css/style.css"></head><body><main class="sign desk"><h1 class="section-title">${t[kind]}</h1><p>${t.back}</p></main></body></html>`, {
+    return new Response(`<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${t[kind]}</title><link rel="stylesheet" href="/css/style.css"></head><body><main class="sign desk"><h1 class="section-title">${t[kind]}</h1><p>${t.back}</p><p><a href="mailto:mail@aruizdlt.com">${t.write}</a></p><p><a href="${FORM[lang]}">${t.restart}</a></p></main></body></html>`, {
         status,
         headers: { 'Content-Type': 'text/html; charset=utf-8' },
     });

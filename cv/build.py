@@ -10,7 +10,7 @@ What it does:
      cv/en.pdf and cv/es.pdf (both git-ignored).
   2. Rewrites the "Service history" lists between the
      <!-- cv:history --> markers in index.html and es/index.html.
-  3. With --site, copies the public files into a clean folder for GitHub Pages.
+  3. With --site, copies the public files into a clean folder for Cloudflare.
 """
 
 import argparse

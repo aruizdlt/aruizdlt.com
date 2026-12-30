@@ -15,10 +15,17 @@
 
     form.noValidate = true;
 
+    // stricter than the browser, which accepts name@company; keep in step with worker/index.mjs
+    var EMAIL = /^[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)*@[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)+$/;
+
     function check(input) {
         var message = '';
         if (!input.value.trim()) message = input.dataset.missing;
-        else if (!input.validity.valid) message = input.dataset.invalid || input.validationMessage;
+        else if (!input.validity.valid || (input.type === 'email' && !EMAIL.test(input.value.trim()))) message = input.dataset.invalid || input.validationMessage;
+        return show(input, message);
+    }
+
+    function show(input, message) {
         var slot = document.getElementById(input.id + '-error');
         slot.textContent = message;
         slot.hidden = !message;
@@ -92,8 +99,14 @@
         }).then(function (data) {
             if (!data.ok) throw new Error('not sent');
             window.location.assign(form.dataset.sent);
-        }).catch(function () {
+        }).catch(function (error) {
             setSending(false);
+            // the server refused the data: only the email can fail there after passing here
+            if (error.message === '400') {
+                show(form.elements.email, form.elements.email.dataset.invalid);
+                form.elements.email.focus();
+                return;
+            }
             fallback.href = mailto();
             fail.hidden = false;
         }).then(function () { clearTimeout(timer); });
