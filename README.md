@@ -60,9 +60,17 @@ Work on a branch and open a pull request. **CI** runs on every pull request, and
 | Build and tests | the full build with both PDFs, the Worker's tests, internal links, and a deploy rehearsal |
 | Security | Semgrep (code), Gitleaks (secrets in the whole history), zizmor (workflows), npm audit and pip-audit (packages) |
 
-**Deploy** runs on `main`: the same checks, then it publishes that exact build and checks the live site. Dependabot proposes updates once a month.
+**Deploy** runs on `main`: the same checks, then it publishes that exact build and checks the live site. After that it publishes a [release](https://github.com/aruizdlt/aruizdlt.com/releases). Dependabot proposes updates once a month.
 
 In the report, ❌ blocks the merge and ⚠️ is only a warning.
+
+Every merge to `main` gets a version, worked out from its Conventional Commits:
+
+| Commit | Version | Example |
+|---|---|---|
+| `feat!:`, or `BREAKING CHANGE:` in the body | major | 1.4.2 → 2.0.0 |
+| `feat:` | minor | 1.4.2 → 1.5.0 |
+| any other type | patch | 1.4.2 → 1.4.3 |
 
 Once per clone, turn on the commit message check: `git config core.hooksPath .githooks`
 
