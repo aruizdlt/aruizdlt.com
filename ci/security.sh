@@ -25,5 +25,7 @@ check 'Code (Semgrep)' semgrep scan --error --metrics=off --disable-version-chec
 check 'Secrets in the whole history (Gitleaks)' gitleaks git --redact --no-banner .
 check 'Workflows (zizmor)' zizmor --offline --no-progress .github
 check 'npm packages (npm audit)' npm audit --audit-level=moderate
-check 'Python packages (pip-audit)' pip-audit --progress-spinner=off -r cv/requirements.txt
+check 'Python packages of the CV (pip-audit)' pip-audit --progress-spinner=off -r cv/requirements.txt
+# Only a warning: Semgrep pins its own dependencies, and none of this reaches the site.
+advise 'Python packages of CI (pip-audit)' pip-audit --progress-spinner=off --require-hashes --disable-pip -r ci/requirements.txt
 finish 'Security'

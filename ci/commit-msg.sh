@@ -10,6 +10,12 @@ pattern="^($types)(\([a-z0-9][a-z0-9._/-]*\))?!?: [^ ].*$"
 bad=0
 
 check() { # label, subject
+    # GitHub adds the number when it squashes, and writes reverts itself
+    set -- "$1" "$(sed -E 's/ \(#[0-9]+\)$//' <<<"$2")"
+    if [[ $1 != 'PR title' && $2 =~ ^Revert\ \" ]]; then
+        printf '✓ %s: %s\n' "$1" "$2"
+        return
+    fi
     if [[ ! $2 =~ $pattern ]]; then
         printf '✗ %s: %s\n' "$1" "$2"
         bad=1

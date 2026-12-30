@@ -6,6 +6,11 @@ rows=''
 details=''
 failed=0
 
+# like check, but a failure is only a warning
+advise() {
+    fail_icon='⚠️' check "$@"
+}
+
 check() {
     local name=$1 log status=0 start=$SECONDS
     shift
@@ -16,8 +21,8 @@ check() {
     if ((status == 0)); then
         rows+="| ✅ | $name | $((SECONDS - start)) s |"$'\n'
     else
-        failed=1
-        rows+="| ❌ | $name | $((SECONDS - start)) s |"$'\n'
+        [[ -n ${fail_icon:-} ]] || failed=1
+        rows+="| ${fail_icon:-❌} | $name | $((SECONDS - start)) s |"$'\n'
         details+=$'\n'"<details open><summary><b>$name</b></summary>"$'\n\n``````text\n'
         details+=$(sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$log" | tail -n 80 | cut -c1-400)
         details+=$'\n``````\n\n</details>\n'
