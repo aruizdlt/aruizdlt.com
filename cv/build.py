@@ -232,7 +232,7 @@ def rendercv_doc(cv, lang):
         },
         "design": cv["design"],
         "locale": TEXT[lang]["locale"],
-        "rendercv_settings": {"date": last_updated()},
+        "settings": {"current_date": last_updated()},
     }
 
 
