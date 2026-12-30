@@ -1,7 +1,8 @@
 name: Build CV and deploy site
 
 # Every push to main renders both CV PDFs from cv/cv.yaml, regenerates the
-# service history in the pages, and publishes the site to GitHub Pages.
+# service history in the pages, and deploys the site and its Worker to Cloudflare.
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
     branches: [main]
@@ -9,15 +10,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -42,18 +41,8 @@ jobs:
             echo "::warning::index.html or es/index.html differ from cv/cv.yaml. The deployed site uses the regenerated version; run 'python cv/build.py --no-pdf' locally and commit to keep the repo in sync."
           fi
 
-      - uses: actions/configure-pages@v6
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Deploy
+        run: npx --yes wrangler@4.177.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

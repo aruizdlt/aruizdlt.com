@@ -1,0 +1,22 @@
+{
+    "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
+    "name": "aruizdlt-com",
+    "main": "worker/index.mjs",
+    "compatibility_date": "2026-12-01",
+    "routes": [
+        { "pattern": "aruizdlt.com", "custom_domain": true },
+        { "pattern": "www.aruizdlt.com", "custom_domain": true }
+    ],
+    "workers_dev": false,
+    // The static site, assembled by: python cv/build.py --site _site
+    "assets": {
+        "directory": "./_site",
+        "binding": "ASSETS",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*"]
+    },
+    // Sends the project form. MAIL_TO is a secret: a verified destination address.
+    "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["web@aruizdlt.com"] }],
+    "vars": { "MAIL_FROM": "web@aruizdlt.com" },
+    "observability": { "enabled": true }
+}

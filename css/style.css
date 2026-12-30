@@ -149,7 +149,8 @@ a:hover {
 }
 
 button,
-input {
+input,
+textarea {
     font: inherit;
 }
 
@@ -222,6 +223,16 @@ input {
 
 .sign__place {
     white-space: nowrap;
+}
+
+/* the promise, in the first person: a voice, so never uppercase */
+.sign__lede {
+    margin-top: calc(var(--u) * 2.5);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.625rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    text-wrap: balance;
 }
 
 /* status: a live state, so it takes the signal as a solid fill */
@@ -578,15 +589,7 @@ input {
     margin-top: calc(var(--u) * 2);
 }
 
-.lede {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.2;
-    text-wrap: balance;
-}
-
-.notice__body p:not(.lede) {
+.notice__body p {
     color: var(--ground-muted);
     text-wrap: pretty;
 }
@@ -908,6 +911,7 @@ input {
     .sign__side .lang { width: 100%; }
     .sign__side .lang__opt { flex: 1; min-width: 0; }
     .sign__role { grid-column: 1; grid-row: 2; justify-self: start; }
+    .sign__lede,
     .sign__status,
     .sign__mail,
     .tickets { grid-column: 1 / -1; justify-self: start; }
@@ -916,6 +920,10 @@ input {
     .lang__opt {
         min-width: 2.75rem;
         font-size: 1.125rem;
+    }
+
+    .sign__lede {
+        margin-top: calc(var(--u) * 1.5);
     }
 
     .sign__place {
@@ -1181,5 +1189,258 @@ input {
 @media (max-width: 760px) {
     .lost .close__links li:last-child {
         grid-column: 1 / -1;
+    }
+}
+
+/* ---------- project form: a sign over the counter ---------- */
+
+.desk {
+    padding: calc(var(--u) * 3) var(--gutter) calc(var(--u) * 4);
+}
+
+.desk__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--u) * 2);
+}
+
+.desk__home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--u);
+    min-height: 2.75rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration-color: transparent;
+}
+
+.desk__home:hover {
+    text-decoration-color: currentColor;
+}
+
+.desk__title {
+    margin-top: calc(var(--u) * 5);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 7.2vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.desk__intro {
+    max-width: var(--measure);
+    margin-top: calc(var(--u) * 2);
+    color: var(--ground-muted);
+    text-wrap: pretty;
+}
+
+.counter {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: calc(var(--u) * 8);
+    align-items: start;
+    padding: calc(var(--u) * 3) var(--gutter) calc(var(--u) * 6);
+}
+
+.counter__board {
+    margin: 0;
+}
+
+.counter__next {
+    padding-top: calc(var(--u) * 3);
+}
+
+.field {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    column-gap: calc(var(--u) * 3);
+    padding-block: calc(var(--u) * 2);
+    border-top: 2px solid var(--board-rule);
+}
+
+.field__label {
+    padding-top: calc(var(--u) * 1.5);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+/* with a hint above the input, the label lines up with the hint */
+.field:has(.field__hint) .field__label {
+    padding-top: calc(var(--u) * 0.25);
+}
+
+.field__opt {
+    display: block;
+    margin-top: calc(var(--u) * 0.5);
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: var(--board-muted);
+}
+
+/* the visitor speaks here, so their words are in the text face */
+.field__input {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--u) calc(var(--u) * 1.5);
+    border: 2px solid var(--board-muted);
+    border-radius: 0;
+    background: var(--flap);
+    color: var(--board-ink);
+    caret-color: var(--signal);
+    color-scheme: dark;
+}
+
+textarea.field__input {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.field__input:hover {
+    border-color: var(--board-ink);
+}
+
+.field__input[aria-invalid="true"] {
+    border-color: var(--signal);
+}
+
+.field__input:-webkit-autofill {
+    -webkit-text-fill-color: var(--board-ink);
+    box-shadow: inset 0 0 0 100vmax var(--flap);
+}
+
+.field__hint {
+    margin-bottom: var(--u);
+    color: var(--board-muted);
+    text-wrap: pretty;
+}
+
+.field__error {
+    margin-top: var(--u);
+    font-weight: 600;
+}
+
+.form__end {
+    padding-top: calc(var(--u) * 3);
+    border-top: 2px solid var(--board-rule);
+}
+
+.form__fail {
+    max-width: var(--measure);
+    margin-bottom: calc(var(--u) * 3);
+    padding: calc(var(--u) * 2);
+    border: 2px solid var(--signal);
+}
+
+.form__send {
+    cursor: pointer;
+}
+
+.form__send[aria-disabled="true"] {
+    background: var(--flap);
+    border-color: var(--board-muted);
+    color: var(--board-ink);
+    cursor: progress;
+}
+
+.form__privacy {
+    margin-top: calc(var(--u) * 2);
+    color: var(--board-muted);
+    text-wrap: pretty;
+}
+
+/* the next stops, in order */
+.steps {
+    list-style: none;
+    border-top: 3px solid var(--ground-ink);
+}
+
+.steps li {
+    padding-block: calc(var(--u) * 2);
+    border-bottom: 2px solid var(--ground-ink);
+}
+
+.steps__what {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.steps__how {
+    display: block;
+    margin-top: calc(var(--u) * 0.5);
+    color: var(--ground-muted);
+    text-wrap: pretty;
+}
+
+.counter__mail {
+    margin-top: calc(var(--u) * 3);
+    color: var(--ground-muted);
+}
+
+.counter__mail a {
+    color: var(--ground-ink);
+    font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+    .counter {
+        grid-template-columns: minmax(0, 1fr);
+        gap: calc(var(--u) * 5);
+    }
+}
+
+@media (max-width: 760px) {
+    .desk {
+        padding-block: calc(var(--u) * 2) calc(var(--u) * 3);
+    }
+
+    .desk__home {
+        font-size: 1.125rem;
+    }
+
+    .desk__title {
+        margin-top: calc(var(--u) * 3);
+    }
+
+    .counter {
+        padding-top: calc(var(--u) * 2);
+    }
+
+    .counter__board {
+        margin-inline: calc(var(--gutter) * -1);
+    }
+
+    .field {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--u);
+    }
+
+    .field__label {
+        padding-top: 0;
+    }
+
+    .field__opt {
+        display: inline;
+    }
+
+    .form__send {
+        width: 100%;
     }
 }

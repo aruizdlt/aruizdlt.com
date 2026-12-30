@@ -30,7 +30,7 @@ CV_DIR = ROOT / "cv"
 WORK = CV_DIR / ".build"
 LANGS = ("en", "es")
 
-PUBLIC = ["index.html", "404.html", "es", "img", "css", "js", "fonts", "favicon.svg", "CNAME"]
+PUBLIC = ["index.html", "404.html", "es", "project", "img", "css", "js", "fonts", "favicon.svg"]
 
 TEXT = {
     "en": {

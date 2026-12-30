@@ -1,6 +1,6 @@
 # aruizdlt.com
 
-Personal site of Antonio Ruiz de la Torre, Freelance DevOps Engineer. Static HTML/CSS/JS in English (`/`) and Spanish (`/es/`), deployed to GitHub Pages by GitHub Actions.
+Personal site of Antonio Ruiz de la Torre, Freelance DevOps Engineer. Static HTML/CSS/JS in English (`/`) and Spanish (`/es/`), deployed to Cloudflare by GitHub Actions.
 
 ## Updating the CV
 
@@ -22,6 +22,20 @@ The PDFs' "last updated" date is the date of the last commit that changed `cv/cv
 
 Not generated from the CV: the **Services** board and the **How I work** text on the home page. Edit those in `index.html` and `es/index.html` directly.
 
+## Project form
+
+**Start a project** opens `/project/` (`/es/proyecto/`). The form posts to `/api/project`, handled by the Worker in `worker/index.mjs`, which emails it with [Cloudflare Email Service](https://developers.cloudflare.com/email-service/); replying to that email answers the client. Nothing is stored on the site.
+
+Settings live in `wrangler.jsonc`. One value is a secret, because the repository should not show it:
+
+| Secret | Value |
+|---|---|
+| `MAIL_TO` | the inbox that receives the form. It must be a **verified destination address** in Cloudflare Email Routing, not `mail@aruizdlt.com`, which only forwards |
+
+Set it with `npx wrangler secret put MAIL_TO`.
+
+Repository secrets for the deploy: `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID`.
+
 ## Working locally
 
 ```bash
@@ -30,7 +44,7 @@ pip install -r cv/requirements.txt
 
 python cv/build.py            # render both PDFs and update the history lists
 python cv/build.py --no-pdf   # only update the history lists (no RenderCV needed)
-python -m http.server         # preview at http://localhost:8000
+python cv/build.py --site _site && npx wrangler dev   # preview at http://localhost:8787; emails are simulated
 ```
 
 Commit the updated `index.html` and `es/index.html` along with `cv/cv.yaml`. If you forget, the deploy still regenerates them and shows a warning. The PDFs and `_site/` are git-ignored.

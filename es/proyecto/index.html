@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empezar un proyecto · Antonio Ruiz de la Torre</title>
+    <meta name="description" content="Cuéntale tu proyecto a Antonio Ruiz de la Torre, freelance DevOps engineer en Málaga.">
+    <link rel="canonical" href="https://aruizdlt.com/es/proyecto/">
+    <link rel="alternate" hreflang="en" href="https://aruizdlt.com/project/">
+    <link rel="alternate" hreflang="es" href="https://aruizdlt.com/es/proyecto/">
+    <link rel="alternate" hreflang="x-default" href="https://aruizdlt.com/project/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Empezar un proyecto · Antonio Ruiz de la Torre">
+    <meta property="og:description" content="Cuéntale tu proyecto a Antonio Ruiz de la Torre, freelance DevOps engineer en Málaga.">
+    <meta property="og:url" content="https://aruizdlt.com/es/proyecto/">
+    <meta property="og:image" content="https://github.com/aruizdlt.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#16181b">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="sign desk">
+        <div class="desk__bar">
+            <a class="desk__home" href="/es/"><svg class="ticket__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span>Antonio Ruiz de la Torre<span class="sr-only">: Volver al inicio</span></span></a>
+            <nav class="lang" aria-label="Idioma">
+                <a class="lang__opt" href="/project/" hreflang="en" lang="en" data-switch>EN</a>
+                <a class="lang__opt" href="/es/proyecto/" hreflang="es" lang="es" aria-current="page">ES</a>
+            </nav>
+        </div>
+        <h1 class="desk__title">Empezar un proyecto</h1>
+        <p class="desk__intro">Cuéntame qué quieres resolver. Con unas líneas basta.</p>
+    </header>
+
+    <main id="main" class="counter">
+        <section class="board counter__board" aria-labelledby="form-title">
+            <div class="board__bar"><h2 class="board__title" id="form-title">Tu proyecto</h2></div>
+            <form class="form" action="/api/project" method="post" data-project data-sent="/es/proyecto/enviado/" data-sending="Enviando…">
+                <input type="hidden" name="lang" value="es">
+                <div class="sr-only" aria-hidden="true">
+                    <label for="extra">Deja este campo vacío</label>
+                    <input id="extra" name="extra" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                    <div class="field">
+                        <label class="field__label" for="name">Nombre</label>
+                        <div class="field__body">
+                            <input class="field__input" id="name" name="name" type="text" autocomplete="name" maxlength="100" required data-missing="Escribe tu nombre." aria-describedby="name-error">
+                            <p class="field__error" id="name-error" hidden></p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="email">Correo</label>
+                        <div class="field__body">
+                            <input class="field__input" id="email" name="email" type="email" autocomplete="email" maxlength="200" spellcheck="false" required data-missing="Escribe tu correo para que pueda responderte." data-invalid="Revisa el correo: debe ser como nombre@empresa.com." aria-describedby="email-error">
+                            <p class="field__error" id="email-error" hidden></p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="company">Empresa <span class="field__opt">(opcional)</span></label>
+                        <div class="field__body">
+                            <input class="field__input" id="company" name="company" type="text" autocomplete="organization" maxlength="150">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="need">¿Qué necesitas resolver?</label>
+                        <div class="field__body">
+                            <p class="field__hint" id="need-hint">Por ejemplo: los despliegues son manuales y nos llevan una mañana.</p>
+                            <textarea class="field__input" id="need" name="need" rows="5" maxlength="5000" required data-missing="Cuéntame brevemente qué necesitas resolver." aria-describedby="need-hint need-error"></textarea>
+                            <p class="field__error" id="need-error" hidden></p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="stack">Stack actual <span class="field__opt">(opcional)</span></label>
+                        <div class="field__body">
+                            <p class="field__hint" id="stack-hint">Cloud, CI, lenguajes: lo que uséis hoy.</p>
+                            <input class="field__input" id="stack" name="stack" type="text" maxlength="500" aria-describedby="stack-hint">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="when">Plazos <span class="field__opt">(opcional)</span></label>
+                        <div class="field__body">
+                            <p class="field__hint" id="when-hint">Cuándo quieres empezar, o una fecha límite.</p>
+                            <input class="field__input" id="when" name="when" type="text" maxlength="300" aria-describedby="when-hint">
+                        </div>
+                    </div>
+                <div class="form__end">
+                    <p class="form__fail" role="alert" data-fail hidden>El mensaje no se ha enviado. Lo que has escrito sigue aquí: inténtalo de nuevo o <a href="mailto:mail@aruizdlt.com" data-fallback>envíalo desde tu correo</a>.</p>
+                    <button class="ticket ticket--primary form__send" type="submit">Enviar proyecto</button>
+                    <p class="form__privacy">Solo uso estos datos para responderte y preparar la propuesta.</p>
+                </div>
+            </form>
+        </section>
+
+        <section class="counter__next" aria-labelledby="next-title">
+            <h2 class="section-title" id="next-title">Qué pasa después</h2>
+            <ol class="steps">
+                <li><span class="steps__what">Me escribes</span> <span class="steps__how">Leo tu mensaje yo mismo.</span></li>
+                <li><span class="steps__what">Hablamos</span> <span class="steps__how">Una llamada para entender el problema y qué usáis hoy.</span></li>
+                <li><span class="steps__what">Propuesta</span> <span class="steps__how">Te envío una propuesta con el alcance. Tú decides.</span></li>
+            </ol>
+            <p class="counter__mail">¿Prefieres el correo? <a href="mailto:mail@aruizdlt.com">mail@aruizdlt.com</a></p>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p><a href="/es/">Volver al inicio</a></p>
+        <p><a href="/project/" hreflang="en" lang="en" data-switch>View in English</a></p>
+    </footer>
+
+    <script src="/js/main.js" defer></script>
+    <script src="/js/project.js" defer></script>
+</body>
+</html>
