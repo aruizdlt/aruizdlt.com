@@ -1,11 +1,5 @@
-// Cloudflare Worker for aruizdlt.com. Static files are served before it runs;
-// it handles POST /api/project, which emails the project form.
-// Env (wrangler.jsonc): EMAIL binding, MAIL_FROM, and the secret MAIL_TO, which
-// must be a verified destination address in Cloudflare Email Routing.
-
 const LIMITS = { name: 100, email: 200, company: 150, need: 5000, stack: 500, when: 300 };
-const MAX_BODY = 64 * 1024; // the longest valid form, percent-encoded, fits
-// keep in step with js/project.js
+const MAX_BODY = 64 * 1024;
 const EMAIL = /^[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)*@[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)+$/;
 const FORM = { en: '/project/', es: '/es/proyecto/' };
 const SENT = { en: '/project/sent/', es: '/es/proyecto/enviado/' };
@@ -28,7 +22,7 @@ const TEXT = {
 
 export default {
     async fetch(request, env) {
-        if (new URL(request.url).pathname !== '/api/project') return env.ASSETS.fetch(request); // 404 page
+        if (new URL(request.url).pathname !== '/api/project') return env.ASSETS.fetch(request);
         if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
         return submit(request, env);
     },
@@ -47,14 +41,12 @@ async function submit(request, env) {
     }
     const lang = form.get('lang') === 'es' ? 'es' : 'en';
 
-    // only this site's own form may post here
     const origin = request.headers.get('origin');
     if (origin && !sameHost(origin, request)) return problem(lang, 'failed', 403, wantsJson);
 
     const { success } = await env.LIMITER.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
     if (!success) return problem(lang, 'failed', 429, wantsJson);
 
-    // a person never sees this field: tell the bot it worked and send nothing
     if (form.get('extra')) return done(lang, wantsJson);
 
     const data = {};
@@ -73,19 +65,17 @@ async function submit(request, env) {
     try {
         await send(data, lang, env);
     } catch (error) {
-        // never log the visitor's data: email errors carry a code, and their message may quote an address
         console.error('project form not sent:', error.code || error.name);
         return problem(lang, 'failed', 502, wantsJson);
     }
     return done(lang, wantsJson);
 }
 
-// the whole body, or null as soon as it passes MAX_BODY
 async function readBody(request) {
     const chunks = [];
     let size = 0;
     if (Number(request.headers.get('content-length')) > MAX_BODY) return null;
-    const reader = request.body?.getReader(); // not for await: it would cancel the request and cut the reply
+    const reader = request.body?.getReader();
     while (reader) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -131,7 +121,6 @@ function done(lang, wantsJson) {
     return new Response(null, { status: 303, headers: { Location: SENT[lang] } });
 }
 
-// without JS the visitor lands here, so it has to be a readable page
 function problem(lang, kind, status, wantsJson) {
     if (wantsJson) return Response.json({ ok: false, error: kind }, { status });
     const t = TEXT[lang];

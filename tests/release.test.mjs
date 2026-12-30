@@ -7,7 +7,6 @@ import { test } from 'node:test';
 
 const script = resolve('ci/release.sh');
 
-// a throwaway repository: 'tag v1.2.3' tags, anything else is a commit message
 function release(t, steps) {
     const cwd = mkdtempSync(join(tmpdir(), 'release-'));
     t.after(() => rmSync(cwd, { recursive: true }));

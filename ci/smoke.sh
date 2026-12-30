@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# After a deploy: does the live site serve the build? Sends no email.
-#   ci/smoke.sh https://aruizdlt.com _site
 set -uo pipefail
 base=$1
 site=$(realpath "$2")
 cd "$(dirname "$0")/.." || exit
 source ci/check.sh
 
-# shellcheck disable=SC2329 # called through check
-same() { # path, file: retries while the new version spreads
+# shellcheck disable=SC2329
+same() {
     local try
     for try in {1..12}; do
         curl -fsS -m 10 "$base$1" | cmp - "$site/$2" && return
@@ -17,8 +15,8 @@ same() { # path, file: retries while the new version spreads
     done
     return 1
 }
-# shellcheck disable=SC2329 # called through check
-status() { # expected, curl arguments
+# shellcheck disable=SC2329
+status() {
     local got
     got=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' "${@:2}")
     echo "expected $1, got $got"

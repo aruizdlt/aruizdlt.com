@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Worker tests, links between pages, and a deploy rehearsal. Needs _site.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit
 source ci/check.sh

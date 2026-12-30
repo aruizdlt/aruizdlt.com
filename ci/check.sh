@@ -1,12 +1,8 @@
 # shellcheck shell=bash
-# Sourced by the other scripts. `check NAME COMMAND...` runs a check and keeps
-# going if it fails, so one run shows every problem. `finish TITLE` prints the
-# result, adds it to the report on the GitHub Actions run page, and exits.
 rows=''
 details=''
 failed=0
 
-# like check, but a failure is only a warning
 advise() {
     fail_icon='⚠️' check "$@"
 }

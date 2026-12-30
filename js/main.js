@@ -1,6 +1,3 @@
-// Station board behaviour. The page is complete without this file;
-// it adds the Málaga clock, the split-flap updates, copy-email and the
-// language switch that keeps your place.
 (function () {
     'use strict';
 
@@ -8,7 +5,6 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var FLIP_KEY = 'aruizdlt:flip';
 
-    // ---- Málaga clock: useful to a recruiter in another time zone ----
     var clock = document.querySelector('[data-clock]');
     var clockTime = document.querySelector('[data-clock-time]');
     if (clock && clockTime && window.Intl) {
@@ -29,8 +25,6 @@
         setInterval(tick, 15000);
     }
 
-    // ---- copy email: mailto fails silently without a mail app ----
-    // Each [data-copy] button copies its address; the shared status announces it.
     var copyStatus = document.querySelector('[data-copy-status]');
     if (navigator.clipboard && window.isSecureContext) {
         document.querySelectorAll('[data-copy]').forEach(function (btn) {
@@ -52,7 +46,6 @@
                         delete btn.dataset.state;
                     }, 2500);
                 }, function () {
-                    // clipboard denied: select the address so Ctrl/Cmd+C copies it
                     if (!source || !window.getSelection) return;
                     var range = document.createRange();
                     range.selectNodeContents(source);
@@ -64,8 +57,6 @@
         });
     }
 
-    // ---- language switch keeps the reader's place ----
-    // Both pages share section ids; carry the section in view to the other page.
     var headings = Array.prototype.slice.call(document.querySelectorAll('main h2[id], main h3[id]'));
     document.querySelectorAll('[data-switch]').forEach(function (link) {
         var base = link.getAttribute('href').split('#')[0];
@@ -79,14 +70,13 @@
             }
             link.setAttribute('href', here ? base + '#' + here : base);
             if (!reduceMotion) {
-                try { sessionStorage.setItem(FLIP_KEY, '1'); } catch (_e) { /* ignore */ }
+                try { sessionStorage.setItem(FLIP_KEY, '1'); } catch (_e) {}
             }
         });
     });
 
     if (!board) return;
 
-    // ---- split each result into individual flaps ----
     var flapGroups = Array.prototype.slice.call(board.querySelectorAll('[data-flaps]'));
     flapGroups.forEach(function (group) {
         var text = group.textContent.trim();
@@ -103,15 +93,12 @@
 
     if (reduceMotion) return;
 
-    // ---- the one authored moment: the board settles its results ----
-    // Like a real split-flap: each cell steps forward through its character
-    // set in order (digits from 0, letters from A) and stops on its value.
     var SETS = ['0123456789', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
     function settle(cell, delay) {
         var final = cell.dataset.final;
         var upper = final.toUpperCase();
         var set = SETS.filter(function (s) { return s.indexOf(upper) !== -1; })[0];
-        if (!set) return; // symbols stay put
+        if (!set) return;
         var target = set.indexOf(upper);
         var n = 0;
         cell.textContent = set[0];
@@ -135,17 +122,15 @@
         });
     });
 
-    // ---- language switch: the destination board flips its rows in ----
     var arrivedBySwitch = false;
     try {
         arrivedBySwitch = sessionStorage.getItem(FLIP_KEY) === '1';
         sessionStorage.removeItem(FLIP_KEY);
-    } catch (_e) { /* storage blocked: no flip, page still correct */ }
+    } catch (_e) {}
 
     if (arrivedBySwitch) {
         var root = document.documentElement;
         root.classList.add('is-flipping');
-        // longest delay: row 5 x 70ms + column 3 x 40ms = 470ms, plus 520ms of flip
         setTimeout(function () { root.classList.remove('is-flipping'); }, 1050);
     }
 })();

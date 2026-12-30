@@ -6,7 +6,6 @@ _site/
 __pycache__/
 
 # design-tool scratch (screenshots, decision sketches, live-mode config)
-# internal notes, kept in Obsidian
 .impeccable/
 /PRODUCT.md
 /DESIGN.md

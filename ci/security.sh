@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Security review of the code. Needs: npm ci, and pip install -r ci/requirements.txt
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit
 source ci/check.sh
@@ -7,7 +6,7 @@ source ci/check.sh
 GITLEAKS_VERSION=8.30.1
 GITLEAKS_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
 
-# shellcheck disable=SC2329 # called through check
+# shellcheck disable=SC2329
 gitleaks() {
     local dir=node_modules/.cache/gitleaks-$GITLEAKS_VERSION
     if [[ ! -x $dir/gitleaks ]]; then
@@ -26,6 +25,5 @@ check 'Secrets in the whole history (Gitleaks)' gitleaks git --redact --no-banne
 check 'Workflows (zizmor)' zizmor --offline --no-progress .github
 check 'npm packages (npm audit)' npm audit --audit-level=moderate
 check 'Python packages of the CV (pip-audit)' pip-audit --progress-spinner=off -r cv/requirements.txt
-# Only a warning: Semgrep pins its own dependencies, and none of this reaches the site.
 advise 'Python packages of CI (pip-audit)' pip-audit --progress-spinner=off --require-hashes --disable-pip -r ci/requirements.txt
 finish 'Security'
