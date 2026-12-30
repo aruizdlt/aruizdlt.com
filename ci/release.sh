@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Tag the current commit and publish a GitHub release, with the version worked
 # out from the Conventional Commits since the last one:
-#   feat!: or BREAKING CHANGE  major    feat  minor    anything else  patch
+#   any type with ! or BREAKING CHANGE  major    feat  minor    fix  patch
+# Other types do not release; the next release lists them.
 #
 #   ci/release.sh            publish (needs GH_TOKEN with contents: write)
 #   ci/release.sh --dry-run  only print the version and the notes
@@ -17,7 +18,7 @@ if [[ -n $last ]]; then
     fi
 fi
 
-bump='patch'
+bump=''
 breaking='' features='' fixes='' others=''
 while read -r hash; do
     subject=$(git show -s --format=%s "$hash")
@@ -29,11 +30,17 @@ while read -r hash; do
         [[ $bump == major ]] || bump=minor
         features+=$line
     elif [[ $subject =~ ^fix(\(|:) ]]; then
+        [[ -n $bump ]] || bump='patch'
         fixes+=$line
     else
         others+=$line
     fi
 done < <(git rev-list --no-merges "$range")
+
+if [[ -z $bump ]]; then
+    echo "Nothing to release: no feat, fix or breaking change since ${last:-the start}"
+    exit 0
+fi
 
 if [[ -z $last ]]; then
     version=v1.0.0

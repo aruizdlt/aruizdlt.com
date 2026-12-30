@@ -28,12 +28,22 @@ test('starts at v1.0.0', (t) => {
 test('the biggest change since the last release decides the version', (t) => {
     const from = ['chore: old', 'tag v1.4.2'];
     assert.equal(version(t, [...from, 'fix(form): a']), 'v1.4.3');
-    assert.equal(version(t, [...from, 'docs(cv): a']), 'v1.4.3');
+    assert.equal(version(t, [...from, 'fix: a', 'docs: b']), 'v1.4.3');
+    assert.equal(version(t, [...from, 'feat: a', 'fix: b', 'ci: c']), 'v1.5.0');
+    assert.equal(version(t, [...from, 'refactor!: a']), 'v2.0.0');
     assert.equal(version(t, [...from, 'feat(form): a', 'fix: b']), 'v1.5.0');
     assert.equal(version(t, [...from, 'feat!: a', 'feat: b']), 'v2.0.0');
     assert.equal(version(t, [...from, 'fix(api)!: a']), 'v2.0.0');
     assert.equal(version(t, [...from, 'fix: a\n\nBREAKING CHANGE: b']), 'v2.0.0');
     assert.equal(version(t, [...from, 'fix: explain what a BREAKING CHANGE: is']), 'v1.4.3');
+});
+
+test('other types do not release, and the next release lists them', (t) => {
+    const from = ['feat: a', 'tag v1.0.0'];
+    for (const type of ['docs(cv)', 'style', 'refactor', 'perf', 'test', 'build', 'ci', 'chore', 'revert']) {
+        assert.match(release(t, [...from, `${type}: b`]), /^Nothing to release/, type);
+    }
+    assert.match(release(t, [...from, 'docs: guide', 'fix: b']), /^v1\.0\.1\n.*## Other changes\n\n- guide/s);
 });
 
 test('compares versions as numbers', (t) => {
