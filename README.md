@@ -71,7 +71,3 @@ The rules for `main` are in `.github/rulesets/main.json`. GitHub needs a Pro pla
 ```bash
 gh api --method POST repos/aruizdlt/aruizdlt.com/rulesets --input .github/rulesets/main.json
 ```
-
-## Design
-
-`PRODUCT.md` records who the site is for and what it must do. `DESIGN.md` records the visual system (the station departures board).
