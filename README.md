@@ -72,9 +72,11 @@ The version is worked out from the Conventional Commits since the last release:
 
 | Commit | Version | Example |
 |---|---|---|
-| any type with `!`, like `feat!:`, or `BREAKING CHANGE:` in the body | major | 1.4.2 → 2.0.0 |
+| any type with `!` in the title, like `feat!:` | major | 1.4.2 → 2.0.0 |
 | `feat:` | minor | 1.4.2 → 1.5.0 |
 | `fix:` | patch | 1.4.2 → 1.4.3 |
+
+Only the title counts: `BREAKING CHANGE:` in the body does nothing. A change that is reverted before its release is left out of it. To undo something already released, use `fix:`, because `revert:` alone does not publish a version.
 
 Other types are deployed without a release. The next release lists them.
 
