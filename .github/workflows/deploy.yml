@@ -2,7 +2,8 @@ name: Deploy
 
 # Every push to main goes through CI, which also renders both CV PDFs from
 # cv/cv.yaml and builds the site. If it passes, that same build is deployed to
-# Cloudflare and the live site is checked.
+# Cloudflare, the live site is checked, and a release is published if there is a feat, a fix or
+# a breaking change.
 # Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
@@ -51,3 +52,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Check the live site
         run: ci/smoke.sh https://aruizdlt.com _site
+
+  release:
+    name: Release
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # create the tag and the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the version comes from the commits since the last tag
+          persist-credentials: false
+      - run: ci/release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
