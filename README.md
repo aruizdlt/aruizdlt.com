@@ -9,7 +9,11 @@ Everything about the CV lives in one file: **`cv/cv.yaml`**.
 1. Edit `cv/cv.yaml`. GitHub's web editor works fine, even from a phone: choose "Create a new branch and start a pull request", and name both the commit and the pull request like `docs(cv): add the new project`.
    - Facts (dates, companies, tools) are written once.
    - Translatable text is written as `{en: ..., es: ...}`.
-   - `type: freelance` or `type: employed` decides which list a job goes in.
+   - A plain value is used for both languages.
+   - Dates are `YYYY-MM`; `present` means ongoing.
+   - `type: freelance` or `type: employed` decides which list a job goes in, on the site and in the PDF.
+   - `location` is `remote` or a place name.
+   - `design` sets how both PDFs look.
 2. Merge the pull request once **CI** passes.
 
 The **Deploy** workflow then:
@@ -56,7 +60,7 @@ Work on a branch and open a pull request. **CI** runs on every pull request, and
 | Job | What it checks |
 |---|---|
 | Commits | [Conventional Commits](https://www.conventionalcommits.org/) in every commit and in the pull request title |
-| Linters | Biome (JS, CSS, JSON), html-validate, Ruff, ShellCheck, actionlint, and that the pages match `cv/cv.yaml` |
+| Linters | Biome (JS, CSS, JSON), html-validate, Ruff, ShellCheck, actionlint, no comments in the code, and that the pages match `cv/cv.yaml` |
 | Build and tests | the full build with both PDFs, the Worker's tests, internal links, and a deploy rehearsal |
 | Security | Semgrep (code), Gitleaks (secrets in the whole history), zizmor (workflows), npm audit and pip-audit (packages) |
 
@@ -74,7 +78,9 @@ The version is worked out from the Conventional Commits since the last release:
 
 Other types are deployed without a release. The next release lists them.
 
-Once per clone, turn on the commit message check: `git config core.hooksPath .githooks`
+Code has no comments: names, tests and this file explain it. CI refuses new ones, docstrings included. The only exceptions are the ones tools read: `#!`, `shellcheck`, `noqa`, `biome-ignore`, the versions next to pinned actions, and the `cv:` markers that `cv/build.py` fills in.
+
+Once per clone, turn on the commit checks: `git config core.hooksPath .githooks`
 
 To run the checks locally: `npm ci`, then `pip install -r ci/requirements.txt` in a virtual environment, then `npm run lint`, `npm run security` and, with `_site` built, `npm test`.
 

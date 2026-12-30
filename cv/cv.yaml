@@ -1,17 +1,3 @@
-# Antonio Ruiz de la Torre: CV, single source.
-#
-# This one file produces both PDFs (cv/en.pdf, cv/es.pdf) and the
-# "Service history" lists on aruizdlt.com. Edit it, push, and GitHub
-# Actions publishes everything in a couple of minutes.
-#
-# Rules:
-#   - Facts are written once: dates, companies, tools, links.
-#   - Text that needs translating is written as {en: ..., es: ...}.
-#     A plain value is used for both languages.
-#   - Dates are YYYY-MM. Use `present` for ongoing work.
-#   - type: freelance | employed  -> which list it goes in, on the site and in the PDF.
-#   - location: remote, or a place name.
-
 person:
   name: Antonio Ruiz de la Torre
   location: {en: "Málaga, Spain", es: "Málaga, España"}
@@ -38,7 +24,6 @@ summary:
     en la nube y la optimización de los procesos de despliegue.
 
 experience:
-  # ---------- freelance ----------
   - type: freelance
     company: El Corte Inglés
     position: DevOps Architect
@@ -79,7 +64,6 @@ experience:
       - en: Collaboration with frontend teams to integrate RESTful APIs, improving end-user experience.
         es: Colaboración con equipos frontend para integrar APIs RESTful, mejorando la experiencia del usuario final.
 
-  # ---------- employed ----------
   - type: employed
     company: Arelance – Indra
     position: DevOps Engineer
@@ -165,7 +149,6 @@ skills:
   - label: {en: Languages, es: Idiomas}
     details: {en: "Spanish (Native), English (Fluent - B2 APTIS)", es: "Español (Nativo), Inglés (Fluido - B2 APTIS)"}
 
-# PDF look (RenderCV). Shared by both languages.
 design:
   theme: classic
   page:

@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Check that every internal link, asset and #anchor in the built site exists.
-
-    python ci/links.py _site
-"""
 
 import sys
 from html.parser import HTMLParser
@@ -10,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 HOME = "https://aruizdlt.com"
-WORKER = {"/api/project"}  # answered by worker/index.mjs, not by a file
+WORKER = {"/api/project"}
 
 
 class Page(HTMLParser):

@@ -1,5 +1,3 @@
-/* aruizdlt.com — station board */
-
 @font-face {
     font-family: "Barlow Condensed";
     font-style: normal;
@@ -65,36 +63,28 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------- tokens ---------- */
-
 :root {
-    /* concourse */
     --ground: #d8dbd5;
     --ground-ink: #16181b;
     --ground-muted: #474c47;
-    /* board */
     --board: #16181b;
     --flap: #25282c;
     --flap-split: #0b0c0d;
     --board-ink: #f3f3ee;
     --board-muted: #a8ada6;
     --board-rule: #000;
-    /* signal: only what acts or changes */
     --signal: #f2c12e;
     --signal-ink: #16181b;
 
     --display: "Barlow Condensed", "Arial Narrow", sans-serif;
     --text: "Public Sans", system-ui, sans-serif;
 
-    /* one flap cell governs spacing */
     --u: 0.5rem;
     --gutter: clamp(1rem, 4.5vw, 4rem);
     --measure: 64ch;
 
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-/* ---------- base ---------- */
 
 *,
 *::before,
@@ -183,8 +173,6 @@ textarea {
     top: var(--u);
 }
 
-/* ---------- station sign ---------- */
-
 .sign {
     border-bottom: calc(var(--u) * 1.25) solid var(--signal);
 }
@@ -225,7 +213,6 @@ textarea {
     white-space: nowrap;
 }
 
-/* the promise, in the first person: a voice, so never uppercase */
 .sign__lede {
     margin-top: calc(var(--u) * 2.5);
     font-family: var(--display);
@@ -235,7 +222,6 @@ textarea {
     text-wrap: balance;
 }
 
-/* status: a live state, so it takes the signal as a solid fill */
 .sign__status {
     display: inline-block;
     margin-top: calc(var(--u) * 2);
@@ -255,7 +241,6 @@ textarea {
     flex-shrink: 0;
 }
 
-/* the address under the actions: visible, and copyable when mailto has no app */
 .sign__mail {
     display: flex;
     flex-wrap: wrap;
@@ -295,7 +280,6 @@ textarea {
     color: var(--board-ink);
 }
 
-/* the side column: language switch over a staff-card portrait */
 .sign__side {
     order: 2;
     align-self: stretch;
@@ -343,8 +327,6 @@ textarea {
     background: var(--signal);
 }
 
-/* ---------- the board ---------- */
-
 .board {
     margin: calc(var(--u) * 3) var(--gutter) 0;
     background: var(--board);
@@ -384,8 +366,6 @@ textarea {
     margin-left: 0.3em;
 }
 
-/* rows: shared by the board and the timetable */
-
 .rows {
     width: 100%;
     border-collapse: collapse;
@@ -413,7 +393,6 @@ textarea {
     color: var(--board-muted);
 }
 
-/* the code column fits the longest code (5 flaps of ~0.84em, 3px apart) plus the cell gap */
 .board {
     --flap-size: clamp(1.5rem, 2.3vw, 2.25rem);
 }
@@ -455,7 +434,6 @@ textarea {
     letter-spacing: 0.01em;
 }
 
-/* the flap: a cell split across the middle, no shadow, no glow */
 .flap-cell {
     display: inline-block;
     background:
@@ -475,7 +453,6 @@ textarea {
     font-variant-numeric: tabular-nums;
 }
 
-/* without js the whole value sits in one flap */
 .flaps:not(.is-split) {
     padding: calc(var(--u) * 0.5) calc(var(--u) * 0.75);
     background:
@@ -488,8 +465,6 @@ textarea {
     padding: calc(var(--u) * 0.5) 0.06em;
     text-align: center;
 }
-
-/* tickets: the actions. In the sign they stand on the ground; in the close, on the board */
 
 .tickets {
     display: flex;
@@ -563,8 +538,6 @@ textarea {
     display: none;
 }
 
-/* ---------- below the board ---------- */
-
 .section-title {
     font-family: var(--display);
     font-weight: 700;
@@ -580,7 +553,6 @@ textarea {
     padding: calc(var(--u) * 12) var(--gutter) 0;
 }
 
-
 .notice__body {
     max-width: var(--measure);
 }
@@ -594,7 +566,6 @@ textarea {
     text-wrap: pretty;
 }
 
-/* proof: three things from the CV, posted on a small board beside the words */
 .notice__words {
     max-width: var(--measure);
 }
@@ -667,8 +638,6 @@ textarea {
     font-weight: 600;
 }
 
-/* timetable: the board's grammar printed on the concourse wall */
-
 .timetable__group {
     margin: calc(var(--u) * 6) 0 calc(var(--u) * 2);
     font-family: var(--display);
@@ -692,7 +661,6 @@ textarea {
 .rows--light th:nth-child(2) { width: 42%; }
 .rows--light th:nth-child(3) { width: 34%; }
 
-/* the longest period needs more room on small tablets */
 @media (min-width: 761px) and (max-width: 900px) {
     .rows--light th:nth-child(1) { width: 29%; }
     .rows--light th:nth-child(2) { width: 39%; }
@@ -733,8 +701,6 @@ textarea {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
-
-/* contact close */
 
 .close {
     margin: calc(var(--u) * 12) var(--gutter) 0;
@@ -825,8 +791,6 @@ textarea {
     }
 }
 
-/* ---------- motion: the board updates ---------- */
-
 @media (prefers-reduced-motion: no-preference) {
     .is-flipping .sign__role,
     .is-flipping .sign__status,
@@ -845,7 +809,6 @@ textarea {
     .is-flipping .sign__status { --i: 0; --j: 1; }
     .is-flipping .board .rows th { --i: 0; --j: 1; }
     .is-flipping .board .flip { display: inline-block; }
-    /* each service row carries its own --i (1-5) inline; heads are row 0 */
     .is-flipping .board td:nth-child(2) .flip { --j: 1; }
     .is-flipping .board td:nth-child(3) .flip { --j: 2; }
     .is-flipping .board td:nth-child(4) .flip { --j: 3; }
@@ -875,8 +838,6 @@ textarea {
     to { transform: none; }
 }
 
-/* ---------- tablets and small laptops: the action row becomes a 2x2 grid ---------- */
-
 @media (min-width: 761px) and (max-width: 1180px) {
     .tickets {
         display: grid;
@@ -885,20 +846,16 @@ textarea {
     }
 }
 
-/* ---------- small screens: rows become flap cards ---------- */
-
 @media (max-width: 760px) {
     .proof li {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* full bleed on phones, like the services board */
     .proof {
         margin-inline: calc(var(--gutter) * -1);
         padding-inline: var(--gutter);
     }
 
-    /* the sign regrids so the action row can take the full width under the switch */
     .sign__inner {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -1073,7 +1030,6 @@ textarea {
         gap: var(--u);
     }
 
-    /* copy-email takes one column of the ticket grid below it */
     .close__copy {
         width: calc(50% - var(--u) / 2);
     }
@@ -1088,8 +1044,6 @@ textarea {
         font-size: 2.5rem;
     }
 }
-
-/* ---------- 404: one board, both languages ---------- */
 
 .lost {
     min-height: 100vh;
@@ -1154,8 +1108,6 @@ textarea {
     }
 }
 
-/* ---------- proven-at names link to their history row ---------- */
-
 .board .op-link {
     color: inherit;
     text-decoration: underline dotted;
@@ -1184,7 +1136,6 @@ textarea {
     }
 }
 
-/* the row you jumped to lights up like a platform edge, then settles */
 @keyframes row-arrive {
     from { background: var(--signal); }
     to { background: transparent; }
@@ -1199,8 +1150,6 @@ textarea {
         grid-column: 1 / -1;
     }
 }
-
-/* ---------- project form: a sign over the counter ---------- */
 
 .desk {
     padding: calc(var(--u) * 3) var(--gutter) calc(var(--u) * 4);
@@ -1284,7 +1233,6 @@ textarea {
     text-wrap: balance;
 }
 
-/* with a hint above the input, the label lines up with the hint */
 .field:has(.field__hint) .field__label {
     padding-top: calc(var(--u) * 0.25);
 }
@@ -1297,7 +1245,6 @@ textarea {
     color: var(--board-muted);
 }
 
-/* the visitor speaks here, so their words are in the text face */
 .field__input {
     display: block;
     width: 100%;
@@ -1369,7 +1316,6 @@ textarea.field__input {
     text-wrap: pretty;
 }
 
-/* the next stops, in order */
 .steps {
     list-style: none;
     border-top: 3px solid var(--ground-ink);

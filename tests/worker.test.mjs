@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import worker from '../worker/index.mjs';
 
@@ -84,4 +85,9 @@ test('only POST /api/project is handled; the rest gets the 404 page', async () =
     const { env } = setup();
     assert.equal((await worker.fetch(new Request(URL_), env)).status, 405);
     assert.equal((await worker.fetch(new Request('https://aruizdlt.com/api/nope'), env)).status, 404);
+});
+
+test('the page and the Worker use the same email rule', () => {
+    const rule = (file) => readFileSync(file, 'utf8').match(/EMAIL = (\/.+\/);/)[1];
+    assert.equal(rule('js/project.js'), rule('worker/index.mjs'));
 });

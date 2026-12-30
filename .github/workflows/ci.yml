@@ -1,11 +1,8 @@
 name: CI
 
-# Runs on every pull request, and before every deploy (deploy.yml calls it).
-# Each job adds its report to the run's Summary page. The last job, "CI", is
-# the only check the ruleset has to require.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, edited] # edited: the title is checked too
+    types: [opened, reopened, synchronize, edited]
   workflow_call:
 
 permissions: {}
@@ -33,7 +30,6 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           source ci/check.sh
-          # a manual run or a rewritten history has no usable base: check the last commit
           git merge-base --is-ancestor "$BASE" "$HEAD" 2>/dev/null || [[ -n $TITLE ]] || BASE="$HEAD~1"
           check 'Conventional Commits' ci/commit-msg.sh --range "$BASE..$HEAD"
           if [[ -n $TITLE ]]; then
@@ -50,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # the CV's "last updated" date comes from git history
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -107,7 +103,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # secrets are searched in every commit
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

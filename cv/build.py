@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""Build the CV and the site from cv/cv.yaml.
-
-    python cv/build.py               # PDFs + history lists in the pages
-    python cv/build.py --no-pdf      # history lists only (no RenderCV needed)
-    python cv/build.py --site _site  # also assemble the deployable site in _site/
-
-What it does:
-  1. Splits cv/cv.yaml into one RenderCV file per language and renders
-     cv/en.pdf and cv/es.pdf (both git-ignored).
-  2. Rewrites the "Service history" lists between the
-     <!-- cv:history --> markers in index.html and es/index.html.
-  3. With --site, copies the public files into a clean folder for Cloudflare.
-"""
 
 import argparse
 import datetime as dt
@@ -104,10 +91,7 @@ TEXT = {
 }
 
 
-# ---------- helpers ----------
-
 def t(value, lang):
-    """A plain value is shared; {en, es} picks the language."""
     if isinstance(value, dict) and set(value) <= set(LANGS):
         if lang not in value:
             sys.exit(f"cv.yaml: missing '{lang}' text in {value!r}")
@@ -125,7 +109,6 @@ def place(value, lang):
 
 
 def ym(value):
-    """'2026-04' -> (2026, 4); 2014 -> (2014, None)."""
     s = str(value)
     if "-" in s:
         y, m = s.split("-")[:2]
@@ -151,17 +134,13 @@ def validate(cv):
 
 
 def jobs(cv, kind):
-    """Jobs of one type, newest start first (reads as a timeline)."""
     def key(j):
         return tuple(v or 0 for v in ym(j["start"]))
     items = [j for j in cv["experience"] if j["type"] == kind]
     return sorted(items, key=key, reverse=True)
 
 
-# ---------- 1. RenderCV ----------
-
 def last_updated():
-    """Date of the last commit that changed cv.yaml; today if uncommitted."""
     try:
         dirty = subprocess.run(
             ["git", "status", "--porcelain", "--", "cv/cv.yaml"],
@@ -260,8 +239,6 @@ def render_pdfs(cv):
         )
 
 
-# ---------- 2. history lists in the pages ----------
-
 def period(job, lang):
     months = TEXT[lang]["months"]
     sy, sm = ym(job["start"])
@@ -276,7 +253,6 @@ def period(job, lang):
 
 
 def education_rows(cv, lang):
-    """Education entries shaped like jobs, for the timetable."""
     join = TEXT[lang]["degree_join"]
     rows = []
     for e in cv.get("education", []):
@@ -307,7 +283,6 @@ def history_html(cv, lang):
         out.append('                    </tr>\n                </thead>\n                <tbody role="rowgroup">')
         for job in items:
             role = html.escape(t(job["position"], lang))
-            # English job titles on the Spanish page are marked as English.
             if lang != "en" and not translated(job["position"]):
                 role = f'<span lang="en">{role}</span>'
             org = html.escape(str(t(job["company"], lang)))
@@ -354,18 +329,16 @@ def updated_html(lang):
 def write_history(cv):
     for lang, page in (("en", ROOT / "index.html"), ("es", ROOT / "es" / "index.html")):
         text = page.read_text(encoding="utf-8")
-        new, n = MARK.subn(lambda m: m.group(1) + history_html(cv, lang) + m.group(2), text)  # noqa: B023 (called right away)
+        new, n = MARK.subn(lambda m: m.group(1) + history_html(cv, lang) + m.group(2), text)  # noqa: B023
         if n != 1:
             sys.exit(f"{page.relative_to(ROOT)}: expected one <!-- cv:history --> block, found {n}")
-        new, n = STAMP.subn(lambda m: m.group(1) + updated_html(lang) + m.group(2), new)  # noqa: B023 (called right away)
+        new, n = STAMP.subn(lambda m: m.group(1) + updated_html(lang) + m.group(2), new)  # noqa: B023
         if n != 1:
             sys.exit(f"{page.relative_to(ROOT)}: expected one <!-- cv:updated --> stamp, found {n}")
         if new != text:
             page.write_text(new, encoding="utf-8")
             print(f"updated history in {page.relative_to(ROOT)}")
 
-
-# ---------- 3. deployable site ----------
 
 def assemble(site):
     site = (ROOT / site).resolve()
@@ -390,7 +363,7 @@ def assemble(site):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description="Build the CV and the site from cv/cv.yaml.")
     ap.add_argument("--no-pdf", action="store_true", help="skip RenderCV; only update the pages")
     ap.add_argument("--site", metavar="DIR", help="also assemble the deployable site in DIR")
     args = ap.parse_args()

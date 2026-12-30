@@ -8,18 +8,15 @@
         { "pattern": "www.aruizdlt.com", "custom_domain": true }
     ],
     "workers_dev": false,
-    // The static site, assembled by: python cv/build.py --site _site
     "assets": {
         "directory": "./_site",
         "binding": "ASSETS",
         "not_found_handling": "404-page",
         "run_worker_first": ["/api/*"]
     },
-    // Sends the project form. MAIL_TO is a secret: a verified destination address.
     "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["web@aruizdlt.com"] }],
     "vars": { "MAIL_FROM": "web@aruizdlt.com" },
     "secrets": { "required": ["MAIL_TO"] },
-    // Project form: at most 5 posts a minute from one address.
     "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
     "observability": { "enabled": true }
 }

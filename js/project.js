@@ -1,5 +1,3 @@
-// Project form. Without JS it posts and the server redirects or explains;
-// with JS, errors appear beside each field and nothing typed is ever lost.
 (function () {
     'use strict';
 
@@ -15,7 +13,6 @@
 
     form.noValidate = true;
 
-    // stricter than the browser, which accepts name@company; keep in step with worker/index.mjs
     var EMAIL = /^[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)*@[^\s@<>,;:"()[\]\\.]+(\.[^\s@<>,;:"()[\]\\.]+)+$/;
 
     function check(input) {
@@ -34,7 +31,6 @@
         return !message;
     }
 
-    // once a field is marked, clear it as soon as it is right
     required.forEach(function (input) {
         input.addEventListener('input', function () {
             if (input.hasAttribute('aria-invalid')) check(input);
@@ -47,26 +43,23 @@
         button.textContent = on ? form.dataset.sending : label;
     }
 
-    // switching language carries the draft to the other page (this tab only)
     var DRAFT = 'aruizdlt:project';
     var typed = Array.prototype.slice.call(form.querySelectorAll('.field__input'));
     document.querySelectorAll('[data-switch]').forEach(function (link) {
         link.addEventListener('click', function () {
             var draft = {};
             typed.forEach(function (input) { draft[input.name] = input.value; });
-            try { sessionStorage.setItem(DRAFT, JSON.stringify(draft)); } catch (_e) { /* ignore */ }
+            try { sessionStorage.setItem(DRAFT, JSON.stringify(draft)); } catch (_e) {}
         });
     });
     try {
         var saved = JSON.parse(sessionStorage.getItem(DRAFT) || '{}');
         sessionStorage.removeItem(DRAFT);
         typed.forEach(function (input) { if (saved[input.name] && !input.value) input.value = saved[input.name]; });
-    } catch (_e) { /* storage blocked: the form just starts empty */ }
+    } catch (_e) {}
 
-    // coming back with the browser's back button must not leave it stuck
     window.addEventListener('pageshow', function () { setSending(false); });
 
-    // the way out if the server fails: the same message, in their own mail app
     function mailto() {
         var lines = [];
         ['company', 'need', 'stack', 'when'].forEach(function (id) {
@@ -101,7 +94,6 @@
             window.location.assign(form.dataset.sent);
         }).catch(function (error) {
             setSending(false);
-            // the server refused the data: only the email can fail there after passing here
             if (error.message === '400') {
                 show(form.elements.email, form.elements.email.dataset.invalid);
                 form.elements.email.focus();

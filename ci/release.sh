@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-# Tag the current commit and publish a GitHub release, with the version worked
-# out from the Conventional Commits since the last one:
-#   any type with ! or BREAKING CHANGE  major    feat  minor    fix  patch
-# Other types do not release; the next release lists them.
-#
-#   ci/release.sh            publish (needs GH_TOKEN with contents: write)
-#   ci/release.sh --dry-run  only print the version and the notes
 set -euo pipefail
 
 last=$(git for-each-ref --count=1 --sort=-v:refname --format='%(refname:short)' 'refs/tags/v[0-9]*.[0-9]*.[0-9]*')
